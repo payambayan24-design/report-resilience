@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="no-js" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظومه جریان‌شناسی جریان تحول (نسخه اصلاح‌شده و سازگار با ایتا، موبایل و لپ‌تاپ)</title>
+<style>
+:root {
+  --font: 'Vazirmatn', 'Vazir', 'Tahoma', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --scale: 1;
+  --bg: #070c1a;
+  --bg2: #0f172e;
+  --surface: #141f3d;
+  --surface2: #1a274c;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --gold: #f59e0b;
+  --strong: #10b981;
+  --strong-bg: rgba(16, 185, 129, 0.16);
+  --mid: #f59e0b;
+  --mid-bg: rgba(245, 158, 11, 0.16);
+  --gap: #f43f5e;
+  --gap-bg: rgba(244, 63, 94, 0.16);
+  --accent: #38bdf8;
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg2: #e2e8f0;
+  --surface: #ffffff;
+  --surface2: #f8fafc;
+  --border: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --muted: #475569;
+  --gold: #d97706;
+  --strong: #059669;
+  --strong-bg: rgba(5, 150, 105, 0.12);
+  --mid: #d97706;
+  --mid-bg: rgba(217, 119, 6, 0.12);
+  --gap: #e11d48;
+  --gap-bg: rgba(225, 29, 72, 0.12);
+  --accent: #0284c7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: calc(14.5px * var(--scale));
+  line-height: 1.65;
+  min-height: 100%;
+}
+
+/* Mode switching: if JS works, hide static fallback and show interactive app; if JS is blocked (Eitaa/HTMLViewer), static fallback displays cleanly! */
+.no-js #interactiveApp { display: none !important; }
+.js-ok #staticFallback { display: none !important; }
+
+/* ===== PURE HTML/CSS FALLBACK (ZERO-JS MODE) ===== */
+.st-wrap { max-width: 820px; margin: 0 auto; padding: 14px 12px 40px; }
+.st-hero {
+  background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(16,185,129,0.12));
+  border: 1px solid rgba(245,158,11,0.4); border-radius: 16px;
+  padding: 16px; text-align: center; margin-bottom: 14px;
+}
+.st-hero h1 { font-size: 1.15rem; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+.st-hero p { font-size: 0.84rem; color: var(--muted); }
+.st-note {
+  margin-top: 10px; font-size: 0.76rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; color: var(--text);
+}
+.st-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; margin-bottom: 10px; overflow: hidden;
+}
+.st-card.strong { border-right: 4px solid var(--strong); }
+.st-card.mid { border-right: 4px solid var(--mid); }
+.st-card.gap { border-right: 4px solid var(--gap); }
+.st-sum {
+  list-style: none; cursor: pointer; padding: 12px 13px;
+  display: flex; align-items: center; gap: 10px;
+}
+.st-sum::-webkit-details-marker { display: none; }
+.st-ico { font-size: 1.45rem; flex-shrink: 0; }
+.st-meta { flex: 1; display: flex; flex-direction: column; }
+.st-title { font-size: 0.94rem; font-weight: 800; }
+.st-sub { font-size: 0.75rem; color: var(--muted); }
+.st-badge {
+  font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.st-badge.strong { background: var(--strong-bg); color: var(--strong); }
+.st-badge.mid { background: var(--mid-bg); color: var(--mid); }
+.st-badge.gap { background: var(--gap-bg); color: var(--gap); }
+.st-body { padding: 4px 13px 14px; border-top: 1px solid var(--border); }
+.st-layer { margin-top: 11px; }
+.st-layer h4 { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-chip {
+  font-size: 0.78rem; padding: 4px 9px; border-radius: 8px;
+  background: var(--bg2); border: 1px solid var(--border);
+}
+.st-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.st-b {
+  font-size: 0.81rem; padding: 8px 11px; border-radius: 10px;
+  background: var(--bg2); border: 1px solid var(--border); border-right: 3px solid var(--accent);
+}
+.st-b.gold { border-right-color: var(--gold); }
+
+/* ===== FULL INTERACTIVE APP (DESKTOP + MOBILE RESPONSIVE) ===== */
+#interactiveApp { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.brand-orb {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b 65%, #b45309);
+  display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(245,158,11,0.45);
+}
+.brand h1 { font-size: 0.98rem; font-weight: 900; line-height: 1.25; }
+.brand p { font-size: 0.7rem; color: var(--muted); }
+
+.nav-pills { display: flex; gap: 5px; background: var(--bg2); padding: 4px; border-radius: 11px; }
+.nav-btn {
+  font-family: var(--font); font-size: 0.78rem; font-weight: 700;
+  padding: 6px 11px; border-radius: 8px; border: none; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.nav-btn.active { background: var(--surface); color: var(--gold); box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+
+.tools { display: flex; align-items: center; gap: 6px; }
+.search-in {
+  font-family: var(--font); font-size: 0.8rem; width: 175px;
+  padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--bg2); color: var(--text); outline: none;
+}
+.search-in:focus { border-color: var(--gold); }
+.t-btn {
+  font-family: var(--font); font-size: 0.78rem; font-weight: 800;
+  padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--bg2); color: var(--text); cursor: pointer;
+}
+
+.filter-strip {
+  display: flex; align-items: center; gap: 7px; overflow-x: auto;
+  padding: 8px 16px; border-bottom: 1px solid var(--border); background: var(--bg2);
+}
+.f-chip {
+  font-family: var(--font); font-size: 0.76rem; font-weight: 700;
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.f-chip.active { color: var(--text); border-color: var(--gold); }
+.f-chip[data-tier="strong"].active { color: var(--strong); border-color: var(--strong); }
+.f-chip[data-tier="mid"].active { color: var(--mid); border-color: var(--mid); }
+.f-chip[data-tier="gap"].active { color: var(--gap); border-color: var(--gap); }
+
+.main-split {
+  flex: 1; display: flex; min-height: 0;
+}
+.orbit-pane {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 18px; min-height: 460px; position: relative;
+}
+.orbit-box {
+  position: relative;
+  width: min(620px, 72vh, 92vw);
+  height: min(620px, 72vh, 92vw);
+  flex-shrink: 0;
+}
+.ring {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  border-radius: 50%; border: 1.5px dashed var(--border); pointer-events: none;
+}
+.ring-1 { width: 42%; height: 42%; border-color: rgba(16,185,129,0.4); }
+.ring-2 { width: 69%; height: 69%; border-color: rgba(245,158,11,0.36); }
+.ring-3 { width: 96%; height: 96%; border-color: rgba(244,63,94,0.34); }
+.ring-lbl {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  font-size: 0.65rem; font-weight: 800; background: var(--bg);
+  padding: 1px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--border);
+}
+.ring-1 .ring-lbl { color: var(--strong); }
+.ring-2 .ring-lbl { color: var(--mid); }
+.ring-3 .ring-lbl { color: var(--gap); }
+
+.sun {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 108px; height: 108px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 58%, #b45309);
+  box-shadow: 0 0 40px rgba(245,158,11,0.45);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #1c190a; text-align: center; cursor: pointer; z-index: 10; font-weight: 900;
+}
+.sun strong { font-size: 0.92rem; }
+.sun span { font-size: 0.65rem; }
+
+.planet {
+  position: absolute; transform: translate(-50%,-50%);
+  width: 104px; padding: 7px 6px; border-radius: 14px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  text-align: center; cursor: pointer; z-index: 8;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  transition: transform 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.planet:hover, .planet.active { transform: translate(-50%,-50%) scale(1.1); z-index: 15; }
+.planet.dimmed { opacity: 0.2; }
+.planet[data-tier="strong"] { border-color: var(--strong); }
+.planet[data-tier="mid"] { border-color: var(--mid); }
+.planet[data-tier="gap"] { border-color: var(--gap); }
+.planet .p-ico { font-size: 1.15rem; display: block; line-height: 1.2; }
+.planet .p-name { font-size: 0.7rem; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+
+.detail-pane {
+  width: 490px; max-width: 46vw;
+  background: var(--surface); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+.dp-head { padding: 14px 18px 10px; border-bottom: 1px solid var(--border); }
+.dp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.dp-btns { display: flex; gap: 6px; }
+.dp-btns button {
+  font-family: var(--font); font-size: 0.74rem; font-weight: 700;
+  padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg2); color: var(--text); cursor: pointer;
+}
+.dp-title { display: flex; align-items: center; gap: 9px; }
+.dp-title .ico { font-size: 1.65rem; }
+.dp-title h2 { font-size: 1.12rem; font-weight: 900; }
+.dp-sub { font-size: 0.78rem; color: var(--muted); }
+
+.dp-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 8px 16px; border-bottom: 1px solid var(--border); background: var(--bg2);
+}
+.tab-btn {
+  font-family: var(--font); font-size: 0.76rem; font-weight: 800;
+  padding: 7px 4px; border-radius: 9px; border: 1px solid transparent;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.tab-btn.active { background: var(--surface); color: var(--gold); border-color: rgba(245,158,11,0.45); }
+.dp-body { padding: 14px 16px 24px; overflow-y: auto; flex: 1; }
+
+.l-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 13px; padding: 11px 12px; margin-bottom: 10px;
+}
+.l-card h3 { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 7px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 0.77rem; padding: 4px 9px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.chip.hl { border-color: var(--gold); background: rgba(245,158,11,0.2); }
+
+.matrix-pane, .macro-pane { display: none; padding: 16px; overflow: auto; flex: 1; }
+.matrix-pane.active, .macro-pane.active { display: block; }
+.m-tbl {
+  width: 100%; border-collapse: collapse; min-width: 980px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.m-tbl th, .m-tbl td {
+  border: 1px solid var(--border); padding: 9px; vertical-align: top;
+  font-size: 0.75rem; text-align: right;
+}
+.m-tbl th { background: var(--bg2); color: var(--gold); font-weight: 800; }
+.m-tag { display: block; padding: 3px 6px; margin-bottom: 4px; border-radius: 6px; background: var(--bg2); }
+
+.macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.m-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px;
+}
+.m-box h3 { font-size: 0.92rem; font-weight: 800; margin-bottom: 8px; }
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 900px) {
+  .main-split { flex-direction: column; }
+  .orbit-pane { min-height: 360px; padding: 12px 6px; }
+  .orbit-box { width: min(350px, 92vw); height: min(350px, 92vw); }
+  .sun { width: 68px; height: 68px; }
+  .sun strong { font-size: 0.7rem; }
+  .sun span { display: none; }
+  .planet { width: 64px; padding: 4px 3px; border-radius: 11px; }
+  .planet .p-ico { font-size: 1rem; }
+  .planet .p-name { font-size: 0.57rem; }
+  .ring-lbl { display: none; }
+  .detail-pane { width: 100%; max-width: 100%; border-right: none; border-top: 2px solid var(--border); }
+  .search-in { width: 130px; }
+  .macro-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+
+<div id="staticFallback" class="st-wrap">
+  <div class="st-hero">
+    <h1>☀️ منظومه جریان‌شناسی «جریان تحول (آرمان‌گرا)»</h1>
+    <p>ماتریس ۶۰ سلولی (۱۲ خوشه × ۵ لایه) — برای باز شدن هر خوشه روی آن ضربه بزنید</p>
+    <div class="st-note">💡 این نسخه بدون نیاز به اینترنت و حتی در نمایشگر داخلی ایتا/موبایل کار می‌کند. برای نمای منظومه‌ای مداری و جستجو، فایل را با مرورگر <b>Chrome</b> یا <b>Firefox</b> باز کنید.</div>
+  </div>
+  
+    <details class="st-card strong">
+      <summary class="st-sum">
+        <span class="st-ico">🕌</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 7: مناسک دینی</span>
+          <span class="st-sub">قوی‌ترین پایگاه اجتماعی و اَبَربرندهای مردمی</span>
+        </span>
+        <span class="st-badge strong">پایگاه قدرت</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">نهضت «هیأت تراز انقلاب» (جامعه‌پرداز، سیاسی-تمدنی و مطالبه‌گر)</span><span class="st-chip">احیای «مسجد تراز» و گفتمان «امام محله»</span><span class="st-chip">اَبَرمناسک خیابانی و امت‌ساز (اربعین، نیمه‌شعبان جمکران، غدیر، تشییع شهدا)</span><span class="st-chip">بازطراحی مناسک عبادی-قرآنی نسل جدید (اعتکاف نوجوانی و زندگی با آیه‌ها)</span><span class="st-chip">پیوند منسک با عدالت اجتماعی، مواسات و زیارت تمدنی (زائر اولی‌ها)</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">رهبر معظم انقلاب (الگوسازی حسینیه امام خمینی، دیدار مادحین و شاعران آیینی)</span><span class="st-chip">آیت‌الله قوامی</span><span class="st-chip">حجت‌الاسلام محمد قمی</span><span class="st-chip">علیرضا پناهیان</span><span class="st-chip">میثم مطیعی</span><span class="st-chip">مهدی رسولی</span><span class="st-chip">ولی‌الله کلامی</span><span class="st-chip">سید محمد انجوی‌نژاد</span><span class="st-chip">مجید باباخانی</span><span class="st-chip">محمود کریمی و سعید حدادیان (وجه حماسی-سیاسی)</span><span class="st-chip">مرحوم حجت‌الاسلام جهانگیری (امام محله)</span><span class="st-chip">شهید حاج قاسم سلیمانی (محور تشییع)</span><span class="st-chip">عوامل برنامه «محفل»</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">پیاده‌روی اربعین و جاماندگان اربعین</span><span class="st-chip">مراسم نیمه‌شعبان جمکران و کمیته‌های مردمی میزبانی قم</span><span class="st-chip">مهمانی ۱۰ کیلومتری غدیر</span><span class="st-chip">منسک تشییع میلیونی شهدا</span><span class="st-chip">هیأت‌های الگو (میثاق با شهدا، ثارالله زنجان، رهپویان وصال، حسینیه دختران قم، هیأت هنر)</span><span class="st-chip">مهرواره‌های «هوای نو» و «محله همدل»</span><span class="st-chip">رویداد «مقام مجنون»</span><span class="st-chip">اعتکاف دانش‌آموزی و مادر-دختری</span><span class="st-chip">نهضت «زندگی با آیه‌ها» و اپ «آیه‌کوئیز»</span><span class="st-chip">محافل قرآنی آزادی و شب‌های قدر گفتمانی</span><span class="st-chip">پویش «ایران همدل»</span><span class="st-chip">طرح زائر اولی‌ها و «جوانه‌های انتظار»</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">تبدیل هیأت به کانون ۱۲گانه (رسانه، اقتصاد، خانواده، خدمت)</span><span class="st-chip">گذار از «امام جماعت» به «امام محله» با توانمندسازی خانواده امام</span><span class="st-chip">خُرد کردن کار میان مردم و تبدیل مخاطب به میزبان</span><span class="st-chip">بین‌المللی‌سازی اربعین (طریق‌الاقصی) و توسعه زندگی با آیه‌ها در محور مقاومت</span><span class="st-chip">دیجیتال‌سازی، بازی‌وارسازی و هوش مصنوعی در نهضت قرآنی</span><span class="st-chip">تبدیل نذر سنتی به نذر حل مسئله و زیارت عدالت‌محور</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">سازمان تبلیغات اسلامی (سازمان هیئت، بنیاد هدایت، دارالقرآن)</span><span class="st-chip">بنیاد دعبل خزاعی</span><span class="st-chip">جامعه ایمانی مشعر</span><span class="st-chip">قرارگاه ملی مسجد</span><span class="st-chip">ستادهای مردمی اربعین، غدیر، نیمه‌شعبان و اعتکاف</span><span class="st-chip">مرکز کودک و نوجوان مسجد جمکران و بنیاد مهدی موعود</span><span class="st-chip">شبکه هیأت‌های دانشجویی و بسیج</span><span class="st-chip">بنیاد کرامت رضوی (مهر درخشان)</span><span class="st-chip">شهرداری و سپاه (پشتیبانی لجستیکی)</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">جهت‌گیری تمدنی و آینده‌سازی در برابر پاسداری گذشته‌نگر (مرز با میراث)</li><li class="st-b">تولید کنشگر مسئول در برابر تخلیه هیجانی یا تعبد منفعل</li><li class="st-b">خروج از گفتاردرمانی به گره‌گشایی، مواسات و عمل اجتماعی</li><li class="st-b">مصونیت از کالایی‌سازی، تور VIP و سلبریتی‌سازی تجاری (مرز با بازار)</li><li class="st-b">تمایز زیارت تحولی (انتظار فعال و زائر اولی) از کاروان سنتی و تفریحی</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">قوی‌ترین اَبَربرندهای اجتماعی جریان تحول در خیابان (اربعین، غدیر، جمکران) با مدل مردم‌سپاری شکل گرفته‌اند.</li><li class="st-b gold">بخش بزرگی از بدنه رسمی مساجد و هیأت‌های سنتی همچنان در مدار «جریان میراث» باقی مانده‌اند.</li><li class="st-b gold">رخنه اقتصاد غیرشفاف، لاکچری‌گرایی و کیش شخصیت مداح تهدید استحاله هیأت به «جریان بازار» است.</li><li class="st-b gold">معماری و مدیریت بخش عمده هیأت‌ها و مساجد هنوز با «الگوی سوم زن» فاصله دارد و نیازمند بازطراحی است.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card strong">
+      <summary class="st-sum">
+        <span class="st-ico">📚</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 5: کتاب، رمان و ادبیات داستانی</span>
+          <span class="st-sub">منسجم‌ترین زنجیره از کادرسازی تا پویش و توزیع</span>
+        </span>
+        <span class="st-badge strong">پایگاه قدرت</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">تاریخ شفاهی و ادبیات پایداری نوین (دفاع مقدس، مدافعان حرم و شهدای علمی)</span><span class="st-chip">رمان متعهد و ادبیات آیینی مدرن</span><span class="st-chip">شعر انقلاب، شعر آیینی-تمدنی و شعر مقاومت</span><span class="st-chip">ادبیات کودک و نوجوان هویتی و ضدسلطه</span><span class="st-chip">ادبیات خداشناسی، فلسفه‌ورزی و تربیت دینی مدرن کودک (مکتب نشر جمال)</span><span class="st-chip">شبکه پویش‌محور ترویج کتاب‌خوانی و توزیع بدیل (نشر جبهه‌ای)</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">سیده اعظم حسینی، بهناز ضرابی‌زاده، گلعلی بابایی، حمید حسام، معصومه سپهری، گلستان جعفریان، محمدرسول ملاحسنی، معصومه میرابوطالبی</span><span class="st-chip">سید مهدی شجاعی، صادق کرمیار، محمدرضا شرفی خبوشان، علی‌اصغر عزتی‌پاک، مهرداد صدقی، احمد دهقان (رضا امیرخانی: مرزی)</span><span class="st-chip">قیصر امین‌پور و سید حسن حسینی (الگوهای مادر)، علی‌محمد مؤدب، محمدمهدی سیار، میلاد عرفان‌پور، فاضل نظری، ناصر فیض</span><span class="st-chip">حجت‌الاسلام علیرضا سبحانی‌نسب، غلامرضا حیدری ابهری، کلر ژوبرت، مجید ملامحمدی (مکتب جمال)</span><span class="st-chip">داوود امیریان، محمدرضا سرشار</span><span class="st-chip">میثم نیلی، مهدی سلیمانی، احسان عسگری</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">تاریخ شفاهی: «دا»، «دختر شینا»، «پایی که جا ماند»، «سلام بر ابراهیم»، «پاییز آمد»، «یادت باشد»، «هواتو دارم»، «معبد زیرزمینی»</span><span class="st-chip">رمان و آیینی: «کشتی پهلو گرفته»، «دموکراسی یا دموقراضه»، «نامیرا»، «بی‌کتابی»، مجموعه «آبنبات»</span><span class="st-chip">شعر: دوره کادرسازی «آفتابگردان‌ها» و دیدار نیمه رمضان شاعران</span><span class="st-chip">مکتب جمال: برند «نشر بین‌المللی جمال»، «خدایا اجازه!»، «چت با جناب شیطان»، «فکر، کودک، فلسفه»، «به من بگو خدا کیست؟» (با AR) و نسخه‌های چندزبانه</span><span class="st-chip">نوجوان: نشر «مهرک»، مجموعه «سرگذشت استعمار»، «رفاقت به سبک تانک»</span><span class="st-chip">پویش و توزیع: پویش «کتاب و زندگی»، تقریظ‌های رهبری، شبکه «پاتوق کتاب»، جایزه شهید اندرزگو و جایزه جهانی فلسطین</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">تبدیل تقریظ‌های رهبری به موتور موج‌سازی و پویش ملی</span><span class="st-chip">تاریخ شفاهی زنان و همسران شهدا برای جذب مخاطب جریان زندگی</span><span class="st-chip">استعدادیابی و کادرسازی پیوسته شاعران و نویسندگان جوان (آفتابگردان‌ها)</span><span class="st-chip">اقتباس سینمایی-سریالی از آثار ادبی پرفروش</span><span class="st-chip">مهندسی محتوا، واقعیت افزوده (AR)، صدور چندزبانه و اقتصاد نشر خصوصی غیررانتی (جمال)</span><span class="st-chip">سفارش‌گذاری هدفمند محتوایی و توزیع زنجیره‌ای بدیل (پاتوق کتاب و شیرازه)</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">مجمع ناشران انقلاب اسلامی و مرکز رسانه‌ای شیرازه</span><span class="st-chip">انتشارات سوره مهر (و نشر مهرک)</span><span class="st-chip">مؤسسه فرهنگی هنری شهرستان ادب</span><span class="st-chip">انتشارات بین‌المللی جمال و انجمن ناشران کتاب کودک قم</span><span class="st-chip">انتشارات شهید کاظمی، کتابستان معرفت و کتاب نیستان</span><span class="st-chip">انتشارات انقلاب اسلامی و به‌نشر</span><span class="st-chip">گروه فرهنگی شهید ابراهیم هادی</span><span class="st-chip">شبکه کتاب‌فروشی‌های پاتوق کتاب</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">انسان برساخته از متن (مجاهد و مسئول) در برابر مطالعه صرفاً آرامش‌بخش (کتاب‌باز / زندگی)</li><li class="st-b">روایت‌گری مدرن و داستانی در برابر چاپ خشک حدیث و موعظه‌گری سنتی (مرز با میراث)</li><li class="st-b">استقلال از پرفروش‌سازی زرد، روان‌شناسی موفقیت مالی و رمان‌های عاشقانه سطحی (مرز با بازار)</li><li class="st-b">اعمال قاعده غلبه معنایی در نویسندگان مرزی (مثل رضا امیرخانی) و فضاهایی مثل باغ کتاب</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">برتری بی‌رقیب در تاریخ شفاهی دفاع مقدس و شهدا، اما ضعف مشهود در خلق رمان معاصر شهری و قهرمان امروز.</li><li class="st-b gold">وابستگی شدید بخشی از ناشران به تقریظ و خرید سازمانی، در حالی که مدل خصوصی «نشر جمال» الگوی خودکفایی و پل به جریان زندگی است.</li><li class="st-b gold">شکاف سنگین در پلتفرم‌های کتاب صوتی-دیجیتال (سلطه طاقچه و فیدیبو) و نبود پادکست خلاصه‌کتاب فراگیر.</li><li class="st-b gold">سبد مطالعه نوجوانان در بازار عمومی همچنان تحت سیطره رمان‌های ترجمه‌ای فانتزی جریان شهروند جهانی است.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card strong">
+      <summary class="st-sum">
+        <span class="st-ico">🎓</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 8: آموزش و تعلیم و تربیت</span>
+          <span class="st-sub">خوشه مادر و کارخانه کادرسازی انسان مطلوب</span>
+        </span>
+        <span class="st-badge strong">پایگاه قدرت</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">نهضت کودکستان و مدرسه تراز انقلاب (یادگیری اکتشافی و هویت‌محور)</span><span class="st-chip">تربیت غیررسمی، تشکیلاتی و همسال‌سازی نوجوان</span><span class="st-chip">جنبش دانشجویی آرمان‌گرا، عدالت‌خواه و کادرساز</span><span class="st-chip">نهضت تحول علوم انسانی، دانشگاه‌های مأموریت‌محور و دانشگاه‌های حوزوی-آکادمیک</span><span class="st-chip">نهضت «علم نافع»، فناوری راهبردی و نخبه‌پروری متعهد</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">مدرسه و کودکستان: حجت‌الاسلام علی ذوعلم، مجتبی همتی‌فر، حمیدرضا شیخ‌الاسلام، طراحان روش میزان و راهبران صدرا و مدار</span><span class="st-chip">تشکیلات: حجت‌الاسلام حاج‌علی‌اکبری، حسین تاریخی، اسماعیل جانعلی‌پور، سردار مجتبی باستان، دبیران ادوار جنبش عدالت‌خواه</span><span class="st-chip">علوم انسانی و حوزه تحولی: آیت‌الله مصباح یزدی، آیت‌الله مهدوی کنی، استاد حسینی الهاشمی، آیت‌الله میرباقری، اصغر افتخاری</span><span class="st-chip">محور باقرالعلوم: حجت‌الاسلام حمید پارسانیا، دکتر نجف لک‌زایی، دکتر احمد مبلغی، دکتر احمد واعظی</span><span class="st-chip">علم نافع: شهدای هسته‌ای و علمی (علیمحمدی، شهریاری، احمدی‌روشن، فخری‌زاده، طهرانی‌مقدم)</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">شبکه مدارس صدرا (طلاب امین و بعثت نوجوانی)</span><span class="st-chip">مدارس هدایت میزان (روش ۱۱ اصلی و حکومت میزان) و شبکه مدار</span><span class="st-chip">سند تحول بنیادین آموزش و پرورش</span><span class="st-chip">نمایشگاه «مدرسه انقلاب»، هیأت انصارالمهدی، «لشکر فرشتگان» و دوره‌های یاوران ولایت</span><span class="st-chip">دوره‌های کشوری «طرح ولایت» و «طرح حامیم» (حلقه‌های میانی)</span><span class="st-chip">دانشگاه امام صادق (ع) و دانشگاه باقرالعلوم (ع) (فصلنامه‌های علوم سیاسی و تاریخ اسلام)</span><span class="st-chip">مؤسسه آموزشی پژوهشی امام خمینی (ره) و فرهنگستان علوم اسلامی قم (مدارس درایه، نگاه و معنا)</span><span class="st-chip">دانشگاه جامع امام حسین (ع) و دانشگاه صنعتی مالک اشتر</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">انتقال و ساماندهی پیش‌دبستانی‌ها در سازمان ملی تعلیم و تربیت کودک</span><span class="st-chip">پیاده‌سازی مدرسه تراز و روش‌های اکتشافی-اختیارمحور در برابر کنکورزدگی</span><span class="st-chip">همسال‌سازی و کادرسازی حلقه‌های میانی (حامیم و ولایت)</span><span class="st-chip">تحول علوم انسانی، تربیت استاد دووجهی (حوزه+دانشگاه) و دیپلماسی علمی-تقریبی</span><span class="st-chip">هدایت پایان‌نامه‌ها و نخبگان فنی به «علم نافع» در برابر فرار مغزها</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">سازمان مدارس صدرا، مؤسسه هدایت میزان و مرکز مدار</span><span class="st-chip">سازمان ملی تعلیم و تربیت کودک</span><span class="st-chip">اتحادیه انجمن‌های اسلامی دانش‌آموزان، بسیج دانش‌آموزی و بنیاد ملی نوجوان</span><span class="st-chip">بسیج دانشجویی، جنبش عدالت‌خواه دانشجویی و نهاد نمایندگی رهبری در دانشگاه‌ها</span><span class="st-chip">دانشگاه امام صادق (ع) و دانشگاه باقرالعلوم (ع) (وابسته به دفتر تبلیغات اسلامی حوزه علمیه قم و هم‌افزا با پژوهشگاه علوم و فرهنگ اسلامی)</span><span class="st-chip">مؤسسه امام خمینی (ره)، فرهنگستان علوم اسلامی قم و پژوهشگاه حوزه و دانشگاه</span><span class="st-chip">شورای تحول و ارتقای علوم انسانی</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">خروجی انسانی واقعی به جای نام مذهبی و نیت مدیر (پرهیز از خطای مدارس مذهبیِ ریزش‌زا)</li><li class="st-b">علم نافع و مأموریت‌محور در برابر تربیت نیروی کار تکنوکراتیک (نوسازی) یا نردبان ثروت (بازار)</li><li class="st-b">تربیت کنشگر اختیارمحور در برابر محافظه‌کاری گلخانه‌ای (مرز با میراث)</li><li class="st-b">تفکیک مدارس غیرانتفاعی کنکوری (سلام/علوی در وجه بازار-نوسازی) و حوزه سنتی از جریان تحول</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">پارادوکس کلان: جریان تحول «سند تحول» را نوشته اما میدان واقعی کلاس‌ها در تسخیر مافیای کنکور (مدرسان شریف، قلم‌چی / بازار) است.</li><li class="st-b gold">خلأ سرنوشت‌ساز در سنین پیش‌دبستان (۰ تا ۷ سال) و نبود برند کودکستانی جذاب و فراگیر در مقیاس ملی.</li><li class="st-b gold">خطر جزیره‌ای‌شدن، رانت استخدامی در دانشگاه‌های خاص و گسست میان نظریه‌پردازی قم و متون درسی دانشگاه‌های عمومی.</li><li class="st-b gold">دانشگاه باقرالعلوم (ع) با رویکرد آکادمیک-گفت‌وگومحور پل مهمی با دانشگاه مدرن است اما در مرز سیال میان تحول و نوسازی قرار دارد.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card strong">
+      <summary class="st-sum">
+        <span class="st-ico">🧭</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 1: گردشگری، فراغت و تغذیه</span>
+          <span class="st-sub">قدرتمند در سفر مأموریتی، خادمیاری و مکان سوم اصیل</span>
+        </span>
+        <span class="st-badge strong">پایگاه قدرت</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">گردشگری هویتی و حافظه دفاع مقدس (راهیان نور)</span><span class="st-chip">گردشگری «روایت پیشرفت» و اقتدار علمی-صنعتی</span><span class="st-chip">فراغت جهادی، محرومیت‌زدایی و تبلیغ جهادی-معرفتی در تفرجگاه‌ها و روستاها</span><span class="st-chip">شبکه خادمیاری رضوی (تبدیل فراغت و تخصص فردی به خدمت محله‌محور)</span><span class="st-chip">بازآفرینی «مکان سوم» شهری اصیل (موکب، چایخانه رضوی، باغ‌موزه تعاملی)</span><span class="st-chip">تغذیه ضدسلطه، حاکمیت غذایی و اقتصاد مقاومتی (قطب روستا)</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">شهید سید مرتضی آوینی (بنیان‌گذار ادبیات سرزمین نور)</span><span class="st-chip">حاج حسین یکتا (راهیان نور و جمعیت امام‌رضایی‌ها)</span><span class="st-chip">سردار یعقوب سلیمانی، سردار نادر ادیبی، سردار مجتبی باستان، سردار سوری</span><span class="st-chip">حاج عبدالله والی (بشاگرد) و سردار محمد زهرایی</span><span class="st-chip">شهید آیت‌الله سید ابراهیم رئیسی (بنیان‌گذار خادمیاری)، محمدحسین استادآقا، احمد میرزاده</span><span class="st-chip">دکتر علی کرمی (امنیت زیستی و حاکمیت غذایی)</span><span class="st-chip">شهید طهرانی‌مقدم و شهدای هسته‌ای (الگوهای راهیان پیشرفت)؛ حسن شمشادی و راویان میدانی</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">اردوهای راهیان نور، یادمان‌های شلمچه و فکه، شبکه خادمان افتخاری شهدا</span><span class="st-chip">تورهای «راهیان پیشرفت»، نمایشگاه هوافضا و «ایران پیشرو»، طرح «ایران سرای امید»</span><span class="st-chip">اردوهای جهادی نوروزی و تابستانی و قرارگاه‌های امداد بحران</span><span class="st-chip">شبکه ۶ هزار کانون خدمت رضوی، چایخانه‌های دائمی حضرت رضا (ع)، زائرسراهای ارزان، «خادمیاران نوجوان» و «چهارشنبه‌های امام‌رضایی»</span><span class="st-chip">باغ‌موزه ملی دفاع مقدس، اتاق‌های فرار (Escape Room) دفاع مقدس و موکب‌های شهری</span><span class="st-chip">جنبش تحریم «قرنطینه»، شبکه‌های عرضه مستقیم روستایی («روستاکالا» و «فروشگاه شمسا»)</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">تلفیق راهیان نور با راهیان پیشرفت و جذب مخاطب جریان زندگی</span><span class="st-chip">تخصصی‌سازی اردوهای جهادی و شبکه‌سازی زنجیره‌های انسانی نخبگانی-جهادی</span><span class="st-chip">پیوند سرمایه عاطفی امام رضا (ع) به خدمت محله‌ای در ۵۰ عرصه تخصصی</span><span class="st-chip">گسترش الگوی موکب و چایخانه صلواتی در برابر کافه‌سازی عاریتی</span><span class="st-chip">سیاسی‌کردن سبد مصرف، مقابله علمی با تراریخته و مردمی‌سازی اقتصاد در قطب روستا</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">ستاد و قرارگاه مرکزی راهیان نور و راهیان پیشرفت</span><span class="st-chip">سازمان بسیج سازندگی، بسیج دانشجویی/دانش‌آموزی و جمعیت امام‌رضایی‌ها</span><span class="st-chip">بنیاد کرامت رضوی، مرکز خادمیاری و آستان قدس رضوی</span><span class="st-chip">قرارگاه‌های جهادی حوزه علمیه، سازمان تبلیغات و اوقاف</span><span class="st-chip">بنیاد حفظ آثار، نیروی هوافضای سپاه و جهاد دانشگاهی</span><span class="st-chip">جنبش‌های مردمی تحریم (قرنطینه) و بنیاد علوی/برکت</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">اصل هویت مکان و نفی کالبد عاریتی (رد کافه‌سازی مذهبی و توجیه مال‌های سرمایه‌داری)</li><li class="st-b">خروجی انسانی مأموریت‌محور به جای صرفاً «حلال بودن» یا تفریح خانوادگی (مرز با زندگی)</li><li class="st-b">چفت‌وبست اقتصادی عادلانه در برابر چرخه «مال ← بانک خصوصی ← خلق پول» (مرز با بازار)</li><li class="st-b">مرزگذاری با طب سنتی غیرعلمی (میراث) و تفکیک زیارت تحولی از تور تجاری</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">شبکه خادمیاری رضوی و تورهای «روایت پیشرفت» قوی‌ترین پل‌های نرم جریان تحول برای جذب بدنه جریان «زندگی» هستند.</li><li class="st-b gold">خلأ مطلق در گردشگری روزمره خانوادگی و پلتفرم‌های اقامت (سلطه جاباما، اتاقک و ۶۰٪ تورهای غیرمجاز).</li><li class="st-b gold">تقلید شکلی از کافه و مال، جریان تحول را در نظام معنایی رقیب هضم می‌کند؛ بدیل اصیل «موکب و چایخانه رضوی» است.</li><li class="st-b gold">در تغذیه روزمره، کنشگری عمدتاً سلبی-تحریمی یا مناسبتی است و برند زنجیره‌ای روزمره شهری وجود ندارد.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card mid">
+      <summary class="st-sum">
+        <span class="st-ico">🎨</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 6: هنرهای تجسمی و معماری</span>
+          <span class="st-sub">بسیار قوی در تصویر و گرافیک؛ شکاف عمیق در معماری واقعی شهر</span>
+        </span>
+        <span class="st-badge mid">عرصه میانی و دوپاره</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">گرافیک انقلابی، نهضت پوستر و تایپوگرافی آیینی-معاصر</span><span class="st-chip">مکتب نقاشی انقلاب و نقاشی روایی-عاشورایی معاصر</span><span class="st-chip">کاریکاتور ضدسلطه (دیپلماسی بصری مقاومت) و عکاسی میدانی</span><span class="st-chip">هنر محیطی، دیوارنگاری و هویت‌بخشی به فضاهای شهری و مترو</span><span class="st-chip">معماری ایرانی-اسلامی معاصر، یادمان‌سازی و گفتمان هویت شهر (بال دانشگاهی)</span><span class="st-chip">فقه نظام شهرسازی و شهرسازی افقی/اسلامی (بال حوزوی-فقهی)</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">گرافیک: مسعود نجابتی (شاخص محوری)، محمدرضا دوست‌محمدی، عباس صانعی، سید محمدرضا میری، حامد مغروری، میکائیل براتی</span><span class="st-chip">نقاشی: حسن روح‌الامین، عبدالحمید قدیریان، کاظم چلیپا، زنده‌یاد حبیب صادقی</span><span class="st-chip">کاریکاتور و عکاسی: سید مسعود شجاعی طباطبایی، محمدحسین نیرومند، مازیار بیژنی، سعید صادقی، محمدحسین حیدری</span><span class="st-chip">معماری (بال دانشگاهی): زنده‌یاد عبدالحمید نقره‌کار و معماران یادمان‌ساز</span><span class="st-chip">شهرسازی اسلامی (بال حوزوی): آیت‌الله محسن اراکی و کارگروه‌های فقه شهرسازی قم</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">دیوارنگاره میدان ولی‌عصر (عج) («خون تو حریف می‌طلبد»، «ایرانمرد» با بازتاب جهانی در نظام سلطه)</span><span class="st-chip">نهضت مردمی پوستر انقلاب، جشنواره هنر مقاومت و سالانه «اسماءالحسنی»</span><span class="st-chip">تابلوهای «عرش بر زمین افتاد» و «شهید حججی» (روح‌الامین) و نمایشگاه‌های رم و برلین</span><span class="st-chip">مسابقات بین‌المللی کاریکاتور «هولوکاست»، «غزه»، «داعش» و «ترامپیسم»</span><span class="st-chip">ایستگاه‌های هویتی مترو (نظیر ایستگاه مریم مقدس) و یادمان‌های دفاع مقدس</span><span class="st-chip">جشنواره معماری عمار و جایزه «چهره سال هنر انقلاب»</span><span class="st-chip">کتاب مرجع «فقه عمران شهری»، درس خارج فقه نظام شهرسازی و گفتمان مسکن ویلایی</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">تولید کارگاهی و واکنش ۲۴ ساعته به رخدادها و انتشار فایل‌های لایه‌باز مردمی</span><span class="st-chip">دیپلماسی هنری ضدسلطه در کارتون بین‌المللی و نقاشی روایی برون‌مرزی</span><span class="st-chip">هویت‌بخشی بصری به فضاهای ترانزیتی (مترو و میادین)</span><span class="st-chip">تحول نظام آموزش معماری در دانشگاه‌ها</span><span class="st-chip">پیگیری شهرک پایلوت اسلامی، سیاست‌گذاری مسکن افقی/ویلایی و پیوند فقه با نظام مهندسی</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">خانه طراحان انقلاب اسلامی (سازمان اوج)</span><span class="st-chip">مرکز هنرهای تجسمی، مرکز معماری اسلامی و خانه عکاسان حوزه هنری</span><span class="st-chip">انجمن هنرهای تجسمی انقلاب و دفاع مقدس و بنیاد روایت فتح</span><span class="st-chip">خانه کاریکاتور ایران و مجتمع فرهنگی سرچشمه</span><span class="st-chip">قطب علمی معماری اسلامی دانشگاه علم و صنعت</span><span class="st-chip">پژوهشگاه فقه نظام (قم)، انتشارات مجمع‌الفکر الاسلامی و کارگروه فقه شهرسازی حوزه</span><span class="st-chip">سازمان زیباسازی شهرداری و شرکت مترو (پروژه‌های همسو)</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">انسان برخاسته از فضا و تصویر در برابر زیبایی‌شناسی خنثی</li><li class="st-b">نوآفرینی مدرن (تایپوگرافی و نقاشی روایی) و نگاه تمدنی به نگارگری/خوشنویسی (مرز با میراث)</li><li class="st-b">هویت مکان و ضدیت با کالبد عاریتی و تراکم‌فروشی سوداگرانه (مرز با بازار)</li><li class="st-b">پرونده «مسجد ولی‌عصر کنار تئاتر شهر» به‌عنوان نماد نزاع تحول/میراث با نوسازی پست‌مدرن</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">ناترازی شدید: پیروزی در «تصویر دوبعدی» (دیوارنگاره و پوستر)، اما شکست در «کالبد واقعی شهر» (برج‌سازی، نمای رومی و مال).</li><li class="st-b gold">هر دو بال دانشگاهی (نقره‌کار) و حوزوی (فقه شهرسازی آیت‌الله اراکی) هنوز در لایه نظریه مانده و مدل اقتصادی جایگزین تراکم‌فروشی نساخته‌اند.</li><li class="st-b gold">حاشیه‌نشینی در اقتصاد گالری‌ها و حراج تهران؛ وابستگی تقریباً کامل به سفارش‌گذاری نهادی و بودجه‌ای.</li><li class="st-b gold">آفت شتاب‌زدگی و تقلیل برخی دیوارنگاره‌ها به اطلاعیه سیاسی موقت موجب افت کیفیت هنری شده است.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card mid">
+      <summary class="st-sum">
+        <span class="st-ico">🎬</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 2: سینما، تلویزیون و نمایش خانگی</span>
+          <span class="st-sub">قوی در سینما و انیمیشن؛ خلأ سنگین در نمایش خانگی (VOD)</span>
+        </span>
+        <span class="st-badge mid">عرصه میانی و دوپاره</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">جریان عدالت‌خواهی رسانه‌ای و مستندسازی مطالبه‌گر</span><span class="st-chip">سینمای راهبردی، دفاع مقدس نوین و اقتدار علمی-امنیتی</span><span class="st-chip">مستندسازی میدانی بحران و جبهه بین‌المللی مقاومت</span><span class="st-chip">پویانمایی (انیمیشن) هویتی و قهرمان‌پروری کودک و نوجوان</span><span class="st-chip">مداخله گفتمانی در کالبد آثار جریان زندگی و نمایش خانگی</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">وحید جلیلی (راهبر جریان عمار و سند تحول) و پیمان جبلی</span><span class="st-chip">ابراهیم حاتمی‌کیا (با معیار غلبه معنایی کل کارنامه)</span><span class="st-chip">حبیب‌الله والی‌نژاد و هادی حجازی‌فر (موج بیوگرافی دفاع مقدس)</span><span class="st-chip">سید محمود رضوی و حسین دارابی</span><span class="st-chip">محسن اسلام‌زاده، کمیل سوهانی، حسین شمقدری، محسن مقصودی و زنده‌یاد نادر طالب‌زاده</span><span class="st-chip">حامد جعفری (پیشران انیمیشن هویتی)</span><span class="st-chip">مرحوم فرج‌الله سلحشور (مکتب فیلم‌سازی قرآنی)</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">جشنواره مردمی فیلم عمار و پلتفرم «عماریار»</span><span class="st-chip">فیلم‌ها: «ماجرای نیمروز ۱»، «موقعیت مهدی / عاشورا»، «آسمان غرب»، «خدای جنگ»، «موسی کلیم‌الله»</span><span class="st-chip">سریال‌ها: «طوبی»، «آقای قاضی» (درام حقوقی-قضایی)، «سنجرخان»، «سوران»، «سلمان فارسی»، «آتش و باد» (مرزی با میراث)</span><span class="st-chip">مستند و برنامه‌ها: «ثریا»، «جهان‌آرا»، «شیوه»، «مادرکشی»، «میراث آلبرتا»، «تنها میان طالبان»</span><span class="st-chip">پویانمایی: «بچه زرنگ»، «لوپتو» (غیرمستقیم و عامه‌پسند) و «شهر موشکی» (صریح و اقتداری)</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">جنبش اکران مردمی و «سینما خیابان» (شکستن انحصار پردیس‌های تجاری)</span><span class="st-chip">اجرای سند تحول صداوسیما، عدالت رسانه‌ای و پروژه‌های الف ویژه</span><span class="st-chip">الگوی «سینما-سریال» برای تکثیر اثرگذاری</span><span class="st-chip">فرنچایزینگ انیمیشن کودک به نوشت‌افزار و بازی</span><span class="st-chip">توسعه فناوری تولید مجازی (موسی کلیم‌الله) و کادرسازی جوان</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">سازمان هنری رسانه‌ای اوج (و مرکز کودک و نوجوان اوج)</span><span class="st-chip">سازمان سینمایی و باشگاه فیلم سوره (حوزه هنری)</span><span class="st-chip">دفتر مطالعات جبهه فرهنگی انقلاب (حسینیه هنر) و شبکه عماریار</span><span class="st-chip">صداوسیما (سیمافیلم، شبکه افق، ستاد تحول، مرکز پویانمایی صبا)</span><span class="st-chip">گروه هنر پویا، بنیاد فرهنگی روایت فتح و مرکز مستند سفیرفیلم</span><span class="st-chip">استودیوی دانش‌بنیان تولیدات خلاق مانا</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">خروجی انسانی اثر به جای معیار بسیط «مشکل شرعی نداشتن» یا نیت سازنده</li><li class="st-b">قاعده غلبه معنایی در کارنامه کارگردانان (حاتمی‌کیا) و شبکه‌ها</li><li class="st-b">رصد چرخش جریانی و مداخله هدفمند (پایتخت ۵ در برابر لغزش «رد خون» به نوسازی)</li><li class="st-b">تفکیک الگوی غیرمستقیم کودک (بچه زرنگ) از الگوی صریح سیاسی (شهر موشکی)</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">خلأ مطلق در شبکه نمایش خانگی (VOD)؛ هلدینگ کورش، فیلیمو و فیلم‌نت نبض گفت‌وگوی فصلی جامعه را در دست دارند.</li><li class="st-b gold">تجربه صداوسیما نشان داد داشتن آنتن و بودجه بدون قدرت روایت و جذب مخاطب (افت مخاطب و رویکرد سلبی) انسان تحول‌خواه نمی‌سازد.</li><li class="st-b gold">آسیب‌پذیری دائم در برابر لغزش به «میراث» (آثار کلیشه‌ای) یا «نوسازی» (عرفی‌سازی قهرمان در رد خون).</li><li class="st-b gold">انیمیشن هویتی (بچه زرنگ و شهر موشکی) موفق‌ترین نقطه ورود جریان تحول به زیست روزمره نسل جدید است.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card mid">
+      <summary class="st-sum">
+        <span class="st-ico">🏅</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 3: ورزش</span>
+          <span class="st-sub">موفق در کشتی و پارالمپیک؛ بلاتکلیف در فوتبال و ورزش زنان</span>
+        </span>
+        <span class="st-badge mid">عرصه میانی و دوپاره</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">گفتمان‌سازی توحیدی و پهلوانی در ورزش قهرمانی (الگوی فدراسیون کشتی)</span><span class="st-chip">ورزش ضدسلطه و کنشگری ارزشی در میادین بین‌المللی</span><span class="st-chip">ورزش زنان بر مدار «الگوی سوم» (عفاف، نجابت و افتخارآفرینی)</span><span class="st-chip">عدالت ورزشی، ورزش محلات و محرومیت‌زدایی زیرساختی</span><span class="st-chip">بازی‌های بومی-محلی و احیای هویت ورزشی ایرانی-اسلامی</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">کشتی و پهلوانی: علیرضا دبیر (شاخص محوری)، پوریای ولی و جهان‌پهلوان تختی (الگوهای مرجع)</span><span class="st-chip">ضدسلطه و پارالمپیک: علیرضا کریمی، ساره جوانمردی، سیامند رحمان</span><span class="st-chip">ورزش زنان (الگوی سوم): نجمه خدمتی، الهه احمدی، زهرا نعمتی، ناهید کیانی، مبینا نعمت‌زاده، فرزانه توسلی</span><span class="st-chip">محلات و بومی: خیرین و جهادگران ورزش‌ساز، مربیان مسجدی و قهرمانان کشتی‌های محلی</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">الگوی فرهنگی فدراسیون کشتی (دوره علیرضا دبیر)</span><span class="st-chip">جام بین‌المللی تختی و مکتب کشتی جویبار</span><span class="st-chip">پویش‌های حمایت از غزه و آیین تقدیم مدال‌ها به خانواده‌های شهدا</span><span class="st-chip">تیم‌های ملی بانوان با حجاب کامل (تیراندازی، تکواندو، فوتسال، پارالمپیک)</span><span class="st-chip">لیگ‌های محلات، «جام پرچم» (روستا و عشایر) و جام‌های شهدا</span><span class="st-chip">جشنواره‌های سراسری کشتی باچوخه و بازی‌های بومی-محلی</span><span class="st-chip">باشگاه‌های تیراندازی و سوارکاری نوجوانان و پویش‌های نذر ورزشی</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">تزریق پیوست فرهنگی-اعتقادی در اردوها و اعزام‌های تیم‌های ملی</span><span class="st-chip">تبدیل سکوهای جهانی به تریبون ضدسلطه و حمایت از ورزشکاران محروم‌شده</span><span class="st-chip">طراحی و استانداردسازی پوشش ورزشی حرفه‌ای و عفیفانه بانوان</span><span class="st-chip">نهضت احداث چمن مصنوعی و خانه ورزش روستایی در مناطق محروم</span><span class="st-chip">پیوند مسجد و پایگاه بسیج با تربیت بدنی نوجوانان محله</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">فدراسیون کشتی جمهوری اسلامی ایران (در دوره تحول فرهنگی)</span><span class="st-chip">کمیته ملی پارالمپیک جمهوری اسلامی ایران</span><span class="st-chip">فدراسیون ورزش‌های زورخانه‌ای و کشتی پهلوانی</span><span class="st-chip">فدراسیون ورزش روستایی، عشایری و بازی‌های بومی-محلی</span><span class="st-chip">سازمان ورزش بسیج و معاونت توسعه ورزش بانوان</span><span class="st-chip">بسیج سازندگی و بنیاد برکت (زیرساخت‌های مناطق محروم)</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">انسان برساخته از میدان ورزش (جوانمرد و خداجو) به جای صرفاً تندرستی (زندگی) یا مدال تکنوکراتیک (نوسازی)</li><li class="st-b">تلفیق پهلوانی مدرن با گفتمان توحیدی در برابر انجماد زورخانه سنتی (مرز با میراث)</li><li class="st-b">استقلال از دلالی، قراردادهای نجومی و شرط‌بندی (مرز با بازار)</li><li class="st-b">سنجش موردبه‌مورد «ورزش زنان» بر مدار الگوی سوم در برابر ماراتن کیش (شهروند جهانی)</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">نبود نظریه و سیاست‌گذاری واحد درباره «ورزش زنان» (پیشران بزرگ تغییر تلقی زن از بدن و خانواده) مهم‌ترین شکاف این خوشه است.</li><li class="st-b gold">سلطه مطلق جریان بازار، دلالی و سلبریتی‌سالاری بر فوتبال؛ جریان تحول فاقد الگوی باشگاه‌داری در فوتبال است.</li><li class="st-b gold">بحران مهاجرت قهرمانان و ریزش هویتی نخبگان ورزشی به دلیل ضعف کار معرفتی در سنین پایه.</li><li class="st-b gold">محدود ماندن بدنه زورخانه‌ها در فرم سنتی (میراث) و ناتوانی در جذب نوجوان دهه هشتادی و نودی.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card mid">
+      <summary class="st-sum">
+        <span class="st-ico">🎵</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 4: موسیقی</span>
+          <span class="st-sub">موفق در سرود جمعی و نماهنگ مقاومت؛ غایب در اقتصاد نشر روزمره</span>
+        </span>
+        <span class="st-badge mid">عرصه میانی و دوپاره</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">نهضت سرود جمعی نوجوان‌محور و مردمی</span><span class="st-chip">موسیقی پاپ ارزشی، اجتماعی و حماسی-مقاومتی</span><span class="st-chip">نواها و نماهنگ‌های حماسی-آیینی و رجزخوانی استودیویی</span><span class="st-chip">موسیقی ارکسترال، سمفونیک و موسیقی متن آثار راهبردی</span><span class="st-chip">رپ و تلفیقیِ عدالت‌خواه و ضدسلطه (همراه با چالش کالبد عاریتی)</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">سرود: ابوذر روحی، سید مهدی بنی‌هاشمی، روح‌الله رفیعی، مهیار طالبی، قاسم صرافان، محمدمهدی سیار</span><span class="st-chip">پاپ و تنظیم: حامد زمانی، غلامرضا صنعتگر، امید رهبران، امیر جمال‌فرد، نیما نورمحمدی</span><span class="st-chip">حماسی-آیینی: حاج صادق آهنگران، سید رضا نریمانی، میثم مطیعی، محمود کریمی، محمدحسین پویانفر، حسین طاهری، حسین ستوده</span><span class="st-chip">ارکسترال و موسیقی فیلم: احمدعلی راغب، مجتبی میرزاده، مجید انتظامی، مسعود سخاوت‌دوست، حبیب خزایی‌فر</span><span class="st-chip">رپ و تلفیقی: هسته‌ها و رپرهای جوان عدالت‌خواه (نظیر مهدی سفیدگر)</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">اَبَربرند «سلام فرمانده»، «رفیق شهیدم»، گروه‌های سرود ماح و نجم‌الثاقب، جشنواره سرود فجر</span><span class="st-chip">پاپ ارزشی: «ایستاده»، «مرگ بر آمریکا»، «نحن صامدون»، «میشه ضامنم بشی»</span><span class="st-chip">آیینی-استودیویی: «منم باید برم»، نماهنگ‌های جنگ اخیر و نماهنگ‌های چندزبانه مقاومت</span><span class="st-chip">ارکسترال: سمفونی‌های مقاومت، ایثار و خرمشهر؛ موسیقی «از کرخه تا راین»، «ایستاده در غبار» و «موقعیت مهدی»</span><span class="st-chip">رپ/تلفیقی: نماهنگ‌های رپ ضدصهیونیستی و نقد فساد ساختاری</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">شکستن ستاره‌محوری بازار از طریق هم‌خوانی جمعی مردمی در مدارس و استادیوم‌ها</span><span class="st-chip">بین‌المللی‌سازی و چندزبانه‌سازی سرودها و نماهنگ‌ها در محور مقاومت</span><span class="st-chip">تولید نماهنگ (موزیک‌ویدیو) حرفه‌ای برای وایرال‌شدن در فضای مجازی</span><span class="st-chip">پیوند مکتب شعر انقلاب (شهرستان ادب) با آهنگسازان و تنظیم‌کنندگان جوان</span><span class="st-chip">هم‌افزایی موسیقی فاخر سمفونیک با سینمای راهبردی</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">مرکز موسیقی مأوا (سازمان اوج)</span><span class="st-chip">خانه سرود انقلاب اسلامی و باشگاه سرود ماح</span><span class="st-chip">مرکز موسیقی حوزه هنری و باشگاه ترانه و موسیقی راه</span><span class="st-chip">مرکز آفرینش‌های هنری بسیج</span><span class="st-chip">مرکز هنری رسانه‌ای نهضت (سازمان تبلیغات)</span><span class="st-chip">بنیاد فرهنگی روایت فتح و استودیوهای مستقل مردمی</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">انسان برساخته از فرم و ریتم به جای معیار صرفاً «مشکل شرعی نداشتن شعر»</li><li class="st-b">عبور از دام سفارشی‌خوانی «یک ترک برای شهدا» (ملاک: غلبه معنایی کل کارنامه)</li><li class="st-b">استقلال از اقتصاد استعماری ناشران (قرارداد ۸۰-۲۰) و مافیای کنسرت (مرز با بازار)</li><li class="st-b">هشدار «کالبد عاریتی» در رپ مقلّد و توجه کلیدی به نقش تنظیم‌کنندگان</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">غیبت سنگین در سبد شنیداری روزمره و شکست در اقتصاد نشر؛ کنترل بازار و تنظیم‌کنندگان برتر (مسعود جهانی و هلدینگ کورش) در دست رقباست.</li><li class="st-b gold">آفت مناسبتی‌زدگی و عمر کوتاه آثار بودجه‌ای؛ ناتوانی در ساخت پلی‌لیست روزمره برای مخاطب عام.</li><li class="st-b gold">موفقیت «سلام فرمانده» ثابت کرد سرمایه‌گذاری روی فرم بومی-جمعی (سرود) بسیار اثرگذارتر از تقلید پاپ و رپ تجاری است.</li><li class="st-b gold">انحصار پلتفرم‌های توزیع شنیداری (اسپاتیفای، یوتیوب، رادیو جوان) در دست جریان شهروند جهانی و بازار.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card gap">
+      <summary class="st-sum">
+        <span class="st-ico">🎙️</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 11: شهرت، بلاگری، پادکست و یوتیوب</span>
+          <span class="st-sub">جهش جدید در یوتیوب و مناظره؛ ضعف در پادکست عمومی و اینستاگرام</span>
+        </span>
+        <span class="st-badge gap">گلوگاه و شکاف</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">ویدیوکست‌ها و کانال‌های یوتیوبی تحلیل سیاسی، مقاومت و ضدنئولیبرالیسم</span><span class="st-chip">جریان مناظره‌گری فکری-اقناعی و تبیین علما در یوتیوب</span><span class="st-chip">پادکست‌های تاریخ معاصر، معارف توحیدی، شهدا و جهاد تبیین</span><span class="st-chip">چهره‌سازی تبیینی و رسانه‌های فردمحور (تغذیه شناختی در ایتا، X و اینستاگرام)</span><span class="st-chip">بلاگری سبک زندگی متعهد، مادری و جهادی (در تقابل با حجاب‌استایل)</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">یوتیوب و ویدیوکست: علی علیزاده، فواد ایزدی، سید یاسر جبرائیلی، عطا بهرامی، یوسف عزیزی، محمدرضا یزدی‌زاده، مهدی خراتیان، مجید شاکری، هادی معصومی زارع</span><span class="st-chip">علما و مناظره‌گران یوتیوبی: آیت‌الله میرباقری، حجت‌الاسلام عابدینی، علیرضا پناهیان، حامد کاشانی، سید حسین مومنی، سجاد صفار هرندی، مهدی جمشیدی، قیس قریشی، هادی صادقی، مهدی سلیمانیه</span><span class="st-chip">پادکست و تبیین مجازی: علی‌اکبر رائفی‌پور، استاد محمد شجاعی، مجتبی شایسته، ناصر تفرشی، وحید یامین‌پور، محمدرضا شهبازی، شهاب مرادی</span><span class="st-chip">بلاگری بومی و اجتماعی: حسین دارابی و بلاگرهای ایتا، بلاگرهای مادری، روستایی و جهادی</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">یوتیوب: «جدال فارسی»، «حکمران»، «سیاره رنج»، «خط انرژی»، «تحریریه پلاس»، «آن مدیا»، «کلیدواژه»، «تمام‌رخ»</span><span class="st-chip">مناظرات میلیونی یوتیوب در بسترهای میان‌جریانی («آزاد» و «ایران‌تاک»)</span><span class="st-chip">پادکست: «ایران و انقلاب» (رادیو هیواد)، «پادکست انقلاب اسلامی»، «رادیو مناهج»، «قلب آرام»، «رادیو شهدا»، «تبیینِ تبیان»، کانال‌های کست‌باکس رائفی‌پور و کاشانی</span><span class="st-chip">شبکه‌های اجتماعی: ابرکانال‌های ایتایی (مصاف، خط‌مدیا و بلاگرهای ایتا)، طوفان‌های توییتری (#Covid1948)، جشنواره ابوذر، رویداد «راه نصرالله»، صفحات «شهیدگرام»</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">خروج از اتاق پژواک و ورود به الگوریتم یوتیوب (لایو بلند + برش وایرال)</span><span class="st-chip">استراتژی «مناظره در زمین رقیب» و جایگزینی شهرت استدلالی به‌جای شعاری</span><span class="st-chip">الگوی تأمین مالی مردمی و دونیت (استقلال از بودجه رسمی)</span><span class="st-chip">پیوند آرامش روانی با معارف توحیدی در پادکست‌ها و تولید پادکست‌های تاریخی/خلاصه‌کتاب</span><span class="st-chip">نهضت «جهاد تبیین»، تغذیه فکری در ایتا و نقد و مرزبندی با «حجاب‌استایل»</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">استودیوهای مستقل یوتیوبی (جدال تی‌وی، حکمران، خط انرژی، تحریریه پلاس، تمام‌رخ، آن مدیا)</span><span class="st-chip">مؤسسه مصاف ایرانیان، رادیو هیواد و مؤسسه منتظران منجی</span><span class="st-chip">حوزه‌های علمیه و طلاب جهادی</span><span class="st-chip">سازمان فضای مجازی سراج، بسیج رسانه و مرکز متنا</span><span class="st-chip">جبهه مردمی زیست عفیفانه</span><span class="st-chip">پلتفرم‌های بومی (ایتا و ویراستی)</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">مرجعیت فکری و جهاد تبیین در برابر خودنمایی و کیش شخصیت</li><li class="st-b">خط قرمز و حذف «بلاگرهای حجاب‌استایل» (استحاله به جریان بازار)</li><li class="st-b">تفکیک پلتفرم میزبان میان‌جریانی (آزاد/ایران‌تاک) از کنشگر تحولی</li><li class="st-b">مرزبندی پادکست‌های تاریخ معاصر تحولی با پادکست‌های عمومی نوسازی/زندگی (بی‌پلاس، رادیو راه، رخ)</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">جهش چشمگیر در یوتیوب سیاسی-مناظره‌ای، اما ضعف جدی در فهرست پرشنونده‌ترین پادکست‌های عمومی و سبک زندگی کست‌باکس.</li><li class="st-b gold">آسیب استحاله در الگوریتم اینستاگرام: لغزش بلاگرهای مذهبی به «حجاب‌استایل» و لغزش برخی فعالان تبیینی به جنجال و فحاشی.</li><li class="st-b gold">چالش «اتاق پژواک ایتا»: انسجام درون‌جریانی ایجاد کرده اما خطر جهان موازی و جدایی از نسل Z در اینستاگرام را دارد.</li><li class="st-b gold">آفت فردمحوری، چالش شفافیت مالی برخی مؤسسات و شکاف‌های تند درون‌جریانی میان کنشگران مجازی.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card gap">
+      <summary class="st-sum">
+        <span class="st-ico">📣</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 12: تبلیغات و مارکتینگ</span>
+          <span class="st-sub">موفقیت‌های نقطه‌ای در کمپین ۳۶۰؛ ناترازی شدید برابر آژانس‌های بازار</span>
+        </span>
+        <span class="st-badge gap">گلوگاه و شکاف</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">کمپین‌سازی ۳۶۰ درجه ارزشی و بازاریابی اجتماعی (Social Marketing)</span><span class="st-chip">تبلیغات محیطی گفتمانی، نبرد روایت‌ها و تنظیم‌گری اکران شهری</span><span class="st-chip">بازاریابی اجتماعی حمایت از تولید ملی و کسب‌وکارهای خرد</span><span class="st-chip">اکوسیستم دیجیتال مارکتینگ و تبلیغات در پلتفرم‌های بومی</span><span class="st-chip">ضدتبلیغ (Counter-Marketing)، تحریم مصرفی و مطالبه‌گری علیه تبلیغات مخرب</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">کمپین‌سازی اجتماعی: حجت‌الاسلام محمد قمی، صادق روشن (مرکز نهضت)، احسان عسگری و میثم نیلی (شیرازه)، راهبران ستاد ایران همدل</span><span class="st-chip">محیطی و تنظیم‌گری شهری: دکتر علیرضا زاکانی (شهردار تهران)، مدیران تحولی سازمان زیباسازی و اعضای شورای شهر، مدیران خلاقیت خانه طراحان اوج</span><span class="st-chip">تولید ملی و دیجیتال بومی: محمدرضا آقایا (باسلام؛ وجه بازاریابی اجتماعی کسب‌وکارهای خرد)، راهبران ایران‌نوشت، مدیران تبلیغات بله و ایتا، پژوهشگران سواد تبلیغاتی</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">مدل کمپین ۳۶۰ درجه «زندگی با آیه‌ها» (۱۲.۶ میلیون مشارکت)</span><span class="st-chip">کمپین ملی «ایران همدل» (#۱۴*) و پویش‌های «کتاب و زندگی»</span><span class="st-chip">کمپین‌های محیطی «صداقت آمریکایی»، «شمر زمانه‌ات را بشناس»، اکران‌های مقاومت و جوانی جمعیت</span><span class="st-chip">بازاریابی قصه‌محور «باسلام» (مرزی)، برندینگ «ایران‌نوشت» و «ایران‌ساخت»</span><span class="st-chip">سامانه تبلیغات پیام‌رسان «بله»، شبکه تبلیغات «ایتا» و «بازار محتوای جبهه»</span><span class="st-chip">کارزارهای ضدبرند علیه شرکت‌های حامی رژیم صهیونیستی</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">تلفیق ابزارهای مدرن مارکتینگ (سوپراپ، کال‌سنتر، هوش مصنوعی، گیمیفیکیشن) با شبکه مردمی</span><span class="st-chip">تنظیم‌گری و مشروط‌سازی تابلوهای تجاری شهر به پیوست جوانی جمعیت</span><span class="st-chip">جایگزینی قصه‌گویی تولیدکننده خرد به‌جای تبلیغ لاکچری و برندسازی مشترک (Co-Branding)</span><span class="st-chip">ایجاد اقتصاد دیجیتال مارکتینگ بومی و ارزان برای مشاغل خانگی و ناشران</span><span class="st-chip">ارتقای سواد تبلیغاتی و مطالبه‌گری برای نظام‌نامه اخلاقی تبلیغات</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">مرکز هنری-رسانه‌ای نهضت (سازمان تبلیغات اسلامی)</span><span class="st-chip">خانه طراحان انقلاب اسلامی (اوج) و ستاد ملی ایران همدل</span><span class="st-chip">مرکز رسانه‌ای شیرازه و مجمع ایران‌نوشت</span><span class="st-chip">شهرداری و سازمان زیباسازی شهر تهران (ادوار همسو)</span><span class="st-chip">بازار اجتماعی باسلام (تعیّن کارآفرینانه مرزی)</span><span class="st-chip">واحدهای تبلیغات ایتا و بله، مرکز متنا و سراج</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">اصلاح رفتار و ارتقای معنا در برابر خلق نیاز کاذب و مصرف تظاهری (مرز با بازار)</li><li class="st-b">شرافت منبع درآمد در برابر چرخه «ایران‌مال ← بانک خصوصی ← خلق پول» و تبلیغات رانتی</li><li class="st-b">حفظ کرامت انسانی و پرهیز از کالایی‌سازی زن و کودک در آگهی‌ها</li><li class="st-b">شناخت بینش مخاطب در برابر بنرهای اداری میراثی و شعارهای معکوس‌ساز (بیلبوردهای غیرحرفه‌ای جمعیت)</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">فقدان کامل «آژانس تبلیغاتی تمام‌سرویس» در تراز رقبا (مقایسه با کانون ایران نوین با ۷۰۰ نیرو و ۱۷ دپارتمان).</li><li class="st-b gold">تناقض ساختاری صداوسیما: سخنرانی برای جریان «تحول»، اما پخش هر ۱۵ دقیقه آگهی بازرگانی به نفع تجمل و بانک‌های «بازار»!</li><li class="st-b gold">ضعف در تحقیقات بازار و شناخت بینش مخاطب (Consumer Insight) که باعث تولید شعارهای دافع مخاطب جریان زندگی می‌شود.</li><li class="st-b gold">مرز باریک مشوق‌های مادی (قرعه‌کشی و گردونه شانس) در کمپین‌های ارزشی با منطق پاداش بیرونی بازار.</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card gap">
+      <summary class="st-sum">
+        <span class="st-ico">🎮</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 10: بازی‌های رایانه‌ای، قمار و طنز</span>
+          <span class="st-sub">عقب‌ماندگی شدید در بازی دیجیتال؛ تقابل سلبی با قمار؛ ریشه‌دار در طنز ادبی</span>
+        </span>
+        <span class="st-badge gap">گلوگاه و شکاف</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">بازی‌سازی رایانه‌ای روایی-تاریخی، دفاع مقدس و مقاومت</span><span class="st-chip">بازی‌های رومیزی (بردگیم) و فرنچایزهای خانواده‌محور هویتی</span><span class="st-chip">تقابل سلبی، افشاگری رسانه‌ای و برخورد ساختاری با مافیای قمار آنلاین</span><span class="st-chip">مکتب طنز ادبی، محفلی و فاخر انقلاب (دفتر طنز حوزه هنری)</span><span class="st-chip">طنز سیاسی-رسانه‌ای، عدالت‌خواه و واکنش‌سریع</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">بازی دیجیتال و رومیزی: عماد رحمانی، مهدی جعفری جوزانی، سید ابوالفضل سجادی، حبیب داستانی بنیسی، مسلم معین، حامد جعفری</span><span class="st-chip">مقابله با قمار: مستندسازان افشاگر، پلیس فتا و بخش‌های مقابله‌گر امنیتی-قضایی</span><span class="st-chip">طنز فاخر: زنده‌یاد سید ابوالفضل زرویی نصرآباد (الگوی مادر)، ناصر فیض، امید مهدی‌نژاد، سعید بیابانکی، عباس حسین‌نژاد</span><span class="st-chip">طنز رسانه‌ای: تیم «دکتر سلام» خبرگزاری دانشجو، محمدرضا شهبازی (با قید نقد آسیب‌های جنجال‌گرایی)</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">بازی دیجیتال: «سفیر عشق»، «مختار: فصل قیام»، سری «عملیات انهدام» (نسخه ۳ و موبایل)، «فرمانده مقاومت: نبرد آمرلی»، رسانه «بازی‌نگار»</span><span class="st-chip">بردگیم: مجموعه ۵ بازی رومیزی «بچه زرنگ» (و گروه نجات جنگل)، بردگیم‌های حوزه هنری، اپ «آیه‌کوئیز»</span><span class="st-chip">مقابله با قمار: مستند «قمارباز»، پرونده‌های قضایی-امنیتی سرشبکه‌های شرط‌بندی و کارزار ضد اجاره کارت بانکی</span><span class="st-chip">طنز: محفل و پادکست «در حلقه رندان» («رندان تشنه‌لب»)، «فیض‌بوک»، «قند پهلو»، «دکتر سلام»، «پاورقی»، «سیدخندان»، «با عرض معذرت» و سایت «راه‌راه»</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">رویدادهای سرمایه‌گذاری بازی‌های مقاومت (۱۴۰۴) و «گیم‌باز» حوزه هنری (۱۴۰۵)</span><span class="st-chip">فرنچایزینگ و تبدیل انیمیشن هویتی به بردگیم خانوادگی</span><span class="st-chip">قطع شریان‌های مالی-بانکی و افشای الگوریتم فریب در قمار آنلاین</span><span class="st-chip">کادرسازی مستمر طنزپردازان ادبی در دفتر طنز حوزه هنری</span><span class="st-chip">واکنش‌سریع روزانه با ابزار طنز و میم به جنگ روایت‌ها</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">استودیو رسانا شکوه کویر، مؤسسه منادیان بصیرت و شرکت رسانه‌گستر بنیسی</span><span class="st-chip">سازمان فضای مجازی بسیج (متنا) و سراج</span><span class="st-chip">حوزه هنری (دفتر طنز، بخش جدید بازی‌سازی و سوره مهر)</span><span class="st-chip">گروه هنر پویا و خبرگزاری دانشجو</span><span class="st-chip">پلیس فتا، قوه قضائیه، بانک مرکزی و شاپرک (مقابله با قمار)</span><span class="st-chip">صداوسیما (تولیدات طنز تحولی)</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">انسان برساخته از گیم‌پلی و شوخی در برابر سرگرمی خنثی (خندوانه / زندگی) یا خشونت بی‌مرز (PS / شهروند جهانی)</li><li class="st-b">طنز مصلح و عدالت‌خواه در برابر لودگی یا هجو تخریبی و دوقطبی‌ساز</li><li class="st-b">استقلال از اقتصاد استعماری ناشران بازی (سهم ۷۰-۸۰٪) و مقابله با اقتصاد یک‌میلیون‌نفری قمار</li><li class="st-b">مرزگذاری بازی‌های مستقل ایرانی (فرزندان مورتا، آمیرزا) و طنزهای مرزی (دیرین‌دیرین) با جریان تحول</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">عقب‌ماندگی شدید فنی و اقتصادی برابر کنسول‌ها و بازی‌های AAA جهانی (لغو قسمت سوم مختار به‌دلیل باگ‌ها و ضعف گیم‌پلی).</li><li class="st-b gold">ناتوانی در ریشه‌کنی ساختاری اقتصاد یک‌میلیون‌نفری قمار بدون بستن حفره‌های بانکی و مهار مشوق‌های جامعه بازار.</li><li class="st-b gold">آسیب لغزش بخشی از طنز سیاسی (حواشی پاورقی و کانال‌های میم) از اقناع به تمسخر و دفع مخاطب جریان زندگی.</li><li class="st-b gold">خلأ جدی در استندآپ کمدی مدرن و رئالیتی‌شوهای سرگرم‌کننده خانوادگی (رقیب خندوانه، جوکر و مافیا).</li></ul></div>
+      </div>
+    </details>
+    <details class="st-card gap">
+      <summary class="st-sum">
+        <span class="st-ico">🧵</span>
+        <span class="st-meta">
+          <span class="st-title">خوشه 9: پوشش، مد و زیبایی</span>
+          <span class="st-sub">سنگین‌ترین شکاف اقتصادی-فرهنگی؛ غفلت کامل از صنعت زیبایی</span>
+        </span>
+        <span class="st-badge gap">گلوگاه و شکاف</span>
+      </summary>
+      <div class="st-body">
+        <div class="st-layer"><h4>۱. خرده‌جریان‌ها</h4><div class="st-chips"><span class="st-chip">صنعت پوشاک عفیفانه و بازطراحی کاربردی چادر و مانتو برای «الگوی سوم زن»</span><span class="st-chip">نهضت طراحی مد ایرانی-اسلامی و خودکفایی نساجی عفاف</span><span class="st-chip">زیرساخت‌های نمایشگاهی و مراکز خرید بدیل پوشاک ایرانی-اسلامی</span><span class="st-chip">کنشگری مردمی، گفتمان‌سازی و جبهه فرهنگی «زیست عفیفانه»</span><span class="st-chip">گفتمان نقد کالایی‌سازی بدن، اپیدمی جراحی زیبایی و آرایش افراطی</span></div></div><div class="st-layer"><h4>۲. شخصیت‌های محوری و بازیگران</h4><div class="st-chips"><span class="st-chip">طراحی و کارآفرینی عفاف: مؤسسان و طراحان برندهای نورا حجاب، حجاب برتر، حجاب موعود، ایرانا حجاب و برگزیدگان جشنواره فجر</span><span class="st-chip">سیاست‌گذاری و صنعت: دبیران ادوار کارگروه مد و لباس (محسن گرجی، سجاد لطفی، مرضیه شفاپور، حمید قبادی) و مدیران حجاب شهرکرد</span><span class="st-chip">گفتمان و کنشگری: اساتید و پژوهشگران زن نظریه‌پرداز «الگوی سوم زن»، راهبران جبهه زیست عفیفانه و منتقدان رسانه‌ای صنعت زیبایی</span></div></div><div class="st-layer"><h4>۳. برندها و محصولات شاخص</h4><div class="st-chips"><span class="st-chip">چادرهای کاربردی (ملی، دانشجویی، لبنانی) و برندهای «نورا حجاب»، «حجاب برتر»، «حجاب موعود»، «ایرانا حجاب»، «حجاب ریحانه» و «مهارینا»</span><span class="st-chip">کارخانه نساجی «حجاب شهرکرد» (پارچه حریر اسود)</span><span class="st-chip">جشنواره مد و لباس فجر، پروژه «ایراندخت» و «شناسه شیما»</span><span class="st-chip">نمایشگاه تخصصی «هدی» (۱۰ دوره در مصلی)، مرکز خرید «گل یاس» و پلتفرم «حجاب‌یار»</span><span class="st-chip">سامانه «جبهه مردمی زیست عفیفانه» (بانک ایده، کنشگر شو) و بسته‌های جشن تکلیف</span><span class="st-chip">پویش‌های نقد جراحی زیبایی و تحریم برندهای آرایشی صهیونیستی</span></div></div><div class="st-layer"><h4>۴. پروژه‌ها و پیشران‌های توسعه</h4><div class="st-chips"><span class="st-chip">بازطراحی ارگونومیک حجاب برای زن دانشجو، شاغل و مادر</span><span class="st-chip">طرح ملی خودکفایی پارچه چادر مشکی برای شکستن انحصار واردات</span><span class="st-chip">تمرکززدایی استانی (بهره از پوشش اقوام) و ورود هوش مصنوعی به طراحی مد</span><span class="st-chip">عرضه مستقیم نمایشگاهی برای حذف واسطه‌ها و شکستن قیمت</span><span class="st-chip">مدل‌سازی کنشگری محترمانه مردمی و افشای اقتصاد کالایی‌سازی بدن</span></div></div><div class="st-layer"><h4>۵. تعیّن‌های نهادی و ساختاری</h4><div class="st-chips"><span class="st-chip">کارگروه ساماندهی مد و لباس (بنیاد ملی مد و لباس)</span><span class="st-chip">هلدینگ نساجی بنیاد مستضعفان (کارخانه حجاب شهرکرد)</span><span class="st-chip">ستادهای نمایشگاه «هدی» و مصلای امام خمینی (ره)</span><span class="st-chip">جبهه مردمی زیست عفیفانه و مرکز تحقیقات زن و خانواده</span><span class="st-chip">بسیج جامعه زنان، حوزه‌های علمیه خواهران و ستاد امر به معروف (بخش ایجابی)</span><span class="st-chip">شبکه کارگاه‌ها و برندهای کارآفرین پوشاک عفیفانه و پلتفرم حجاب‌یار</span></div></div>
+        <div class="st-layer"><h4>🎯 شاخص‌ها و مرزگذاری</h4><ul class="st-list"><li class="st-b">انسان برساخته از پوشش به جای قضاوت بدوی ظاهری (مثال ۲۰ خانم در اتوبوس و تعلق به ۶ جریان)</li><li class="st-b">معیار «الگوی سوم زن» در برابر خانه‌نشینی میراث و کالایی‌سازی بدن در بازار/شهروند جهانی</li><li class="st-b">پرهیز از کالبد عاریتی «فست‌فشن» و خط قرمز میان پوشاک عفیفانه با «حجاب‌استایل» تجاری</li><li class="st-b">تفکیک برندهای الیاف طبیعی مرزی (تن‌درست) و اولویت کنشگری ایجابی بر برخورد صرفاً سلبی</li></ul></div>
+        <div class="st-layer"><h4>🧭 نتایج و تحلیل جریان‌شناسی</h4><ul class="st-list"><li class="st-b gold">غفلت فاجعه‌بار از اقتصاد ۱۵۰ میلیاردی سالن‌های زیبایی، ژل و بوتاکس؛ جریان تحول در ضلع «زیبایی» تقریباً هیچ برند صنعتی ندارد.</li><li class="st-b gold">فقدان برند زنجیره‌ای شیک و روزمره برای بانوان مانتویی جریان «زندگی» و رهاشدگی کامل پوشاک مردانه و پسران نوجوان.</li><li class="st-b gold">پارادوکس اقتصاد پوشش: گران‌تر شدن چادر و مانتوی عفیفانه از لباس‌های جریان بازار به‌دلیل وابستگی به پارچه وارداتی.</li><li class="st-b gold">موازی‌کاری بیش از ۳۰ دستگاه رسمی و محصور ماندن برندهای عفیفانه در جزیره مصلی و ایتا به‌جای حضور در خیابان اصلی.</li></ul></div>
+      </div>
+    </details>
+  <details class="st-card strong" open>
+    <summary class="st-sum">
+      <span class="st-ico">🧭</span>
+      <span class="st-meta">
+        <span class="st-title">جمع‌بندی راهبردی کلان منظومه جریان تحول (آرمان‌گرا)</span>
+        <span class="st-sub">ترسیم توازن قوا در ماتریس ۶۰ سلولی (۱۲ خوشه × ۵ لایه) در نسبت با ۵ جریان رقیب</span>
+      </span>
+    </summary>
+    <div class="st-body">
+      <ul class="st-list"><li class="st-b gold">دوپارگی «مناسبتی» در برابر «روزمره»: قدرت بالا در رویدادهای بزرگ (اربعین، عمار، راهیان نور)، ضعف شدید در سبد مصرف روزانه (کافه، پلی‌لیست، VOD، مانتوی روزمره، پادکست عمومی).</li><li class="st-b gold">تله «کالبد عاریتی»: هرجا به جای خلق فرم اصیل (موکب، سرود جمعی)، تقلید شکلی از کافه، مال، حجاب‌استایل یا رپ غربی رخ داده، معنا در جریان رقیب هضم شده است.</li><li class="st-b gold">وابستگی به بودجه نهادی و فقدان اقتصاد مردم‌پایه: در نشر، گالری، موسیقی، بازی و تبلیغات، نبود اقتصاد خصوصی مستقل باعث ناتوانی در رقابت با هلدینگ‌های بازار شده است.</li><li class="st-b gold">نبرد اصلی بر سر جذب بدنه «جریان زندگی»: موفق‌ترین الگوها (خادمیاری رضوی، روایت پیشرفت، نشر جمال، بچه زرنگ، زندگی با آیه‌ها) بدون گارد ظاهری، انسان زندگی‌گرا را به کنشگری تحولی پیوند داده‌اند.</li><li class="st-b gold">دو جبهه هم‌زمان: رهایی از انجماد و گفتاردرمانی «جریان میراث» از درون، و شکستن چفت‌وبست مالی «جریان بازار» و هژمونی «شهروند جهانی» در بیرون.</li></ul>
+    </div>
+  </details>
+</div>
+
+
+<div id="interactiveApp">
+  <header class="topbar">
+    <div class="brand" onclick="switchView('macro')">
+      <div class="brand-orb">☀️</div>
+      <div>
+        <h1>منظومه جریان‌شناسی «جریان تحول»</h1>
+        <p>۱۲ خوشه × ۵ لایه • سازگار با موبایل، لپ‌تاپ و ایتا</p>
+      </div>
+    </div>
+    <nav class="nav-pills">
+      <button class="nav-btn active" data-view="orbit" onclick="switchView('orbit')">🌌 منظومه</button>
+      <button class="nav-btn" data-view="matrix" onclick="switchView('matrix')">📊 ماتریس ۶۰</button>
+      <button class="nav-btn" data-view="macro" onclick="switchView('macro')">🧭 جمع‌بندی</button>
+    </nav>
+    <div class="tools">
+      <input id="searchInput" class="search-in" type="text" placeholder="جستجو...">
+      <button class="t-btn" onclick="changeScale(-0.08)">A-</button>
+      <button class="t-btn" onclick="changeScale(0.08)">A+</button>
+      <button class="t-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+    </div>
+  </header>
+
+  <div class="filter-strip">
+    <button class="f-chip active" data-tier="all" onclick="setTier('all')">همه ۱۲ خوشه</button>
+    <button class="f-chip" data-tier="strong" onclick="setTier('strong')">🟢 ۴ پایگاه قدرت</button>
+    <button class="f-chip" data-tier="mid" onclick="setTier('mid')">🟡 ۴ عرصه میانی</button>
+    <button class="f-chip" data-tier="gap" onclick="setTier('gap')">🔴 ۴ گلوگاه و شکاف</button>
+  </div>
+
+  <div class="main-split" id="orbitSplit">
+    <section class="orbit-pane">
+      <div class="orbit-box" id="orbitBox">
+        <div class="ring ring-3"><span class="ring-lbl">مدار بیرونی: ۴ گلوگاه و شکاف</span></div>
+        <div class="ring ring-2"><span class="ring-lbl">مدار میانی: ۴ عرصه دوپاره</span></div>
+        <div class="ring ring-1"><span class="ring-lbl">مدار درونی: ۴ پایگاه قدرت</span></div>
+        <div class="sun" onclick="switchView('macro')">
+          <strong>جریان تحول</strong>
+          <span>آرمان‌گرا</span>
+        </div>
+      </div>
+    </section>
+    <aside class="detail-pane" id="detailPane"></aside>
+  </div>
+
+  <section class="matrix-pane" id="matrixPane"></section>
+  <section class="macro-pane" id="macroPane"></section>
+</div>
+
+<script>
+(function() {
+  // Immediately activate interactive mode (only runs if JS is enabled)
+  document.documentElement.className = document.documentElement.className.replace('no-js', 'js-ok');
+
+  // Non-blocking background font loader (never freezes offline or in Iran without VPN)
+  setTimeout(function() {
+    try {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css';
+      document.head.appendChild(l);
+    } catch (e) {}
+  }, 100);
+
+  var APP_DATA = {"clusters": [{"id": 7, "order": 1, "title": "مناسک دینی", "short": "مناسک دینی", "icon": "🕌", "tier": "strong", "tierLabel": "پایگاه قدرت", "summaryTag": "قوی‌ترین پایگاه اجتماعی و اَبَربرندهای مردمی", "layers": {"subflows": ["نهضت «هیأت تراز انقلاب» (جامعه‌پرداز، سیاسی-تمدنی و مطالبه‌گر)", "احیای «مسجد تراز» و گفتمان «امام محله»", "اَبَرمناسک خیابانی و امت‌ساز (اربعین، نیمه‌شعبان جمکران، غدیر، تشییع شهدا)", "بازطراحی مناسک عبادی-قرآنی نسل جدید (اعتکاف نوجوانی و زندگی با آیه‌ها)", "پیوند منسک با عدالت اجتماعی، مواسات و زیارت تمدنی (زائر اولی‌ها)"], "figures": ["رهبر معظم انقلاب (الگوسازی حسینیه امام خمینی، دیدار مادحین و شاعران آیینی)", "آیت‌الله قوامی", "حجت‌الاسلام محمد قمی", "علیرضا پناهیان", "میثم مطیعی", "مهدی رسولی", "ولی‌الله کلامی", "سید محمد انجوی‌نژاد", "مجید باباخانی", "محمود کریمی و سعید حدادیان (وجه حماسی-سیاسی)", "مرحوم حجت‌الاسلام جهانگیری (امام محله)", "شهید حاج قاسم سلیمانی (محور تشییع)", "عوامل برنامه «محفل»"], "brands": ["پیاده‌روی اربعین و جاماندگان اربعین", "مراسم نیمه‌شعبان جمکران و کمیته‌های مردمی میزبانی قم", "مهمانی ۱۰ کیلومتری غدیر", "منسک تشییع میلیونی شهدا", "هیأت‌های الگو (میثاق با شهدا، ثارالله زنجان، رهپویان وصال، حسینیه دختران قم، هیأت هنر)", "مهرواره‌های «هوای نو» و «محله همدل»", "رویداد «مقام مجنون»", "اعتکاف دانش‌آموزی و مادر-دختری", "نهضت «زندگی با آیه‌ها» و اپ «آیه‌کوئیز»", "محافل قرآنی آزادی و شب‌های قدر گفتمانی", "پویش «ایران همدل»", "طرح زائر اولی‌ها و «جوانه‌های انتظار»"], "projects": ["تبدیل هیأت به کانون ۱۲گانه (رسانه، اقتصاد، خانواده، خدمت)", "گذار از «امام جماعت» به «امام محله» با توانمندسازی خانواده امام", "خُرد کردن کار میان مردم و تبدیل مخاطب به میزبان", "بین‌المللی‌سازی اربعین (طریق‌الاقصی) و توسعه زندگی با آیه‌ها در محور مقاومت", "دیجیتال‌سازی، بازی‌وارسازی و هوش مصنوعی در نهضت قرآنی", "تبدیل نذر سنتی به نذر حل مسئله و زیارت عدالت‌محور"], "institutions": ["سازمان تبلیغات اسلامی (سازمان هیئت، بنیاد هدایت، دارالقرآن)", "بنیاد دعبل خزاعی", "جامعه ایمانی مشعر", "قرارگاه ملی مسجد", "ستادهای مردمی اربعین، غدیر، نیمه‌شعبان و اعتکاف", "مرکز کودک و نوجوان مسجد جمکران و بنیاد مهدی موعود", "شبکه هیأت‌های دانشجویی و بسیج", "بنیاد کرامت رضوی (مهر درخشان)", "شهرداری و سپاه (پشتیبانی لجستیکی)"]}, "indicators": ["جهت‌گیری تمدنی و آینده‌سازی در برابر پاسداری گذشته‌نگر (مرز با میراث)", "تولید کنشگر مسئول در برابر تخلیه هیجانی یا تعبد منفعل", "خروج از گفتاردرمانی به گره‌گشایی، مواسات و عمل اجتماعی", "مصونیت از کالایی‌سازی، تور VIP و سلبریتی‌سازی تجاری (مرز با بازار)", "تمایز زیارت تحولی (انتظار فعال و زائر اولی) از کاروان سنتی و تفریحی"], "analysis": ["قوی‌ترین اَبَربرندهای اجتماعی جریان تحول در خیابان (اربعین، غدیر، جمکران) با مدل مردم‌سپاری شکل گرفته‌اند.", "بخش بزرگی از بدنه رسمی مساجد و هیأت‌های سنتی همچنان در مدار «جریان میراث» باقی مانده‌اند.", "رخنه اقتصاد غیرشفاف، لاکچری‌گرایی و کیش شخصیت مداح تهدید استحاله هیأت به «جریان بازار» است.", "معماری و مدیریت بخش عمده هیأت‌ها و مساجد هنوز با «الگوی سوم زن» فاصله دارد و نیازمند بازطراحی است."]}, {"id": 5, "order": 2, "title": "کتاب، رمان و ادبیات داستانی", "short": "کتاب و ادبیات", "icon": "📚", "tier": "strong", "tierLabel": "پایگاه قدرت", "summaryTag": "منسجم‌ترین زنجیره از کادرسازی تا پویش و توزیع", "layers": {"subflows": ["تاریخ شفاهی و ادبیات پایداری نوین (دفاع مقدس، مدافعان حرم و شهدای علمی)", "رمان متعهد و ادبیات آیینی مدرن", "شعر انقلاب، شعر آیینی-تمدنی و شعر مقاومت", "ادبیات کودک و نوجوان هویتی و ضدسلطه", "ادبیات خداشناسی، فلسفه‌ورزی و تربیت دینی مدرن کودک (مکتب نشر جمال)", "شبکه پویش‌محور ترویج کتاب‌خوانی و توزیع بدیل (نشر جبهه‌ای)"], "figures": ["سیده اعظم حسینی، بهناز ضرابی‌زاده، گلعلی بابایی، حمید حسام، معصومه سپهری، گلستان جعفریان، محمدرسول ملاحسنی، معصومه میرابوطالبی", "سید مهدی شجاعی، صادق کرمیار، محمدرضا شرفی خبوشان، علی‌اصغر عزتی‌پاک، مهرداد صدقی، احمد دهقان (رضا امیرخانی: مرزی)", "قیصر امین‌پور و سید حسن حسینی (الگوهای مادر)، علی‌محمد مؤدب، محمدمهدی سیار، میلاد عرفان‌پور، فاضل نظری، ناصر فیض", "حجت‌الاسلام علیرضا سبحانی‌نسب، غلامرضا حیدری ابهری، کلر ژوبرت، مجید ملامحمدی (مکتب جمال)", "داوود امیریان، محمدرضا سرشار", "میثم نیلی، مهدی سلیمانی، احسان عسگری"], "brands": ["تاریخ شفاهی: «دا»، «دختر شینا»، «پایی که جا ماند»، «سلام بر ابراهیم»، «پاییز آمد»، «یادت باشد»، «هواتو دارم»، «معبد زیرزمینی»", "رمان و آیینی: «کشتی پهلو گرفته»، «دموکراسی یا دموقراضه»، «نامیرا»، «بی‌کتابی»، مجموعه «آبنبات»", "شعر: دوره کادرسازی «آفتابگردان‌ها» و دیدار نیمه رمضان شاعران", "مکتب جمال: برند «نشر بین‌المللی جمال»، «خدایا اجازه!»، «چت با جناب شیطان»، «فکر، کودک، فلسفه»، «به من بگو خدا کیست؟» (با AR) و نسخه‌های چندزبانه", "نوجوان: نشر «مهرک»، مجموعه «سرگذشت استعمار»، «رفاقت به سبک تانک»", "پویش و توزیع: پویش «کتاب و زندگی»، تقریظ‌های رهبری، شبکه «پاتوق کتاب»، جایزه شهید اندرزگو و جایزه جهانی فلسطین"], "projects": ["تبدیل تقریظ‌های رهبری به موتور موج‌سازی و پویش ملی", "تاریخ شفاهی زنان و همسران شهدا برای جذب مخاطب جریان زندگی", "استعدادیابی و کادرسازی پیوسته شاعران و نویسندگان جوان (آفتابگردان‌ها)", "اقتباس سینمایی-سریالی از آثار ادبی پرفروش", "مهندسی محتوا، واقعیت افزوده (AR)، صدور چندزبانه و اقتصاد نشر خصوصی غیررانتی (جمال)", "سفارش‌گذاری هدفمند محتوایی و توزیع زنجیره‌ای بدیل (پاتوق کتاب و شیرازه)"], "institutions": ["مجمع ناشران انقلاب اسلامی و مرکز رسانه‌ای شیرازه", "انتشارات سوره مهر (و نشر مهرک)", "مؤسسه فرهنگی هنری شهرستان ادب", "انتشارات بین‌المللی جمال و انجمن ناشران کتاب کودک قم", "انتشارات شهید کاظمی، کتابستان معرفت و کتاب نیستان", "انتشارات انقلاب اسلامی و به‌نشر", "گروه فرهنگی شهید ابراهیم هادی", "شبکه کتاب‌فروشی‌های پاتوق کتاب"]}, "indicators": ["انسان برساخته از متن (مجاهد و مسئول) در برابر مطالعه صرفاً آرامش‌بخش (کتاب‌باز / زندگی)", "روایت‌گری مدرن و داستانی در برابر چاپ خشک حدیث و موعظه‌گری سنتی (مرز با میراث)", "استقلال از پرفروش‌سازی زرد، روان‌شناسی موفقیت مالی و رمان‌های عاشقانه سطحی (مرز با بازار)", "اعمال قاعده غلبه معنایی در نویسندگان مرزی (مثل رضا امیرخانی) و فضاهایی مثل باغ کتاب"], "analysis": ["برتری بی‌رقیب در تاریخ شفاهی دفاع مقدس و شهدا، اما ضعف مشهود در خلق رمان معاصر شهری و قهرمان امروز.", "وابستگی شدید بخشی از ناشران به تقریظ و خرید سازمانی، در حالی که مدل خصوصی «نشر جمال» الگوی خودکفایی و پل به جریان زندگی است.", "شکاف سنگین در پلتفرم‌های کتاب صوتی-دیجیتال (سلطه طاقچه و فیدیبو) و نبود پادکست خلاصه‌کتاب فراگیر.", "سبد مطالعه نوجوانان در بازار عمومی همچنان تحت سیطره رمان‌های ترجمه‌ای فانتزی جریان شهروند جهانی است."]}, {"id": 8, "order": 3, "title": "آموزش و تعلیم و تربیت", "short": "آموزش و تربیت", "icon": "🎓", "tier": "strong", "tierLabel": "پایگاه قدرت", "summaryTag": "خوشه مادر و کارخانه کادرسازی انسان مطلوب", "layers": {"subflows": ["نهضت کودکستان و مدرسه تراز انقلاب (یادگیری اکتشافی و هویت‌محور)", "تربیت غیررسمی، تشکیلاتی و همسال‌سازی نوجوان", "جنبش دانشجویی آرمان‌گرا، عدالت‌خواه و کادرساز", "نهضت تحول علوم انسانی، دانشگاه‌های مأموریت‌محور و دانشگاه‌های حوزوی-آکادمیک", "نهضت «علم نافع»، فناوری راهبردی و نخبه‌پروری متعهد"], "figures": ["مدرسه و کودکستان: حجت‌الاسلام علی ذوعلم، مجتبی همتی‌فر، حمیدرضا شیخ‌الاسلام، طراحان روش میزان و راهبران صدرا و مدار", "تشکیلات: حجت‌الاسلام حاج‌علی‌اکبری، حسین تاریخی، اسماعیل جانعلی‌پور، سردار مجتبی باستان، دبیران ادوار جنبش عدالت‌خواه", "علوم انسانی و حوزه تحولی: آیت‌الله مصباح یزدی، آیت‌الله مهدوی کنی، استاد حسینی الهاشمی، آیت‌الله میرباقری، اصغر افتخاری", "محور باقرالعلوم: حجت‌الاسلام حمید پارسانیا، دکتر نجف لک‌زایی، دکتر احمد مبلغی، دکتر احمد واعظی", "علم نافع: شهدای هسته‌ای و علمی (علیمحمدی، شهریاری، احمدی‌روشن، فخری‌زاده، طهرانی‌مقدم)"], "brands": ["شبکه مدارس صدرا (طلاب امین و بعثت نوجوانی)", "مدارس هدایت میزان (روش ۱۱ اصلی و حکومت میزان) و شبکه مدار", "سند تحول بنیادین آموزش و پرورش", "نمایشگاه «مدرسه انقلاب»، هیأت انصارالمهدی، «لشکر فرشتگان» و دوره‌های یاوران ولایت", "دوره‌های کشوری «طرح ولایت» و «طرح حامیم» (حلقه‌های میانی)", "دانشگاه امام صادق (ع) و دانشگاه باقرالعلوم (ع) (فصلنامه‌های علوم سیاسی و تاریخ اسلام)", "مؤسسه آموزشی پژوهشی امام خمینی (ره) و فرهنگستان علوم اسلامی قم (مدارس درایه، نگاه و معنا)", "دانشگاه جامع امام حسین (ع) و دانشگاه صنعتی مالک اشتر"], "projects": ["انتقال و ساماندهی پیش‌دبستانی‌ها در سازمان ملی تعلیم و تربیت کودک", "پیاده‌سازی مدرسه تراز و روش‌های اکتشافی-اختیارمحور در برابر کنکورزدگی", "همسال‌سازی و کادرسازی حلقه‌های میانی (حامیم و ولایت)", "تحول علوم انسانی، تربیت استاد دووجهی (حوزه+دانشگاه) و دیپلماسی علمی-تقریبی", "هدایت پایان‌نامه‌ها و نخبگان فنی به «علم نافع» در برابر فرار مغزها"], "institutions": ["سازمان مدارس صدرا، مؤسسه هدایت میزان و مرکز مدار", "سازمان ملی تعلیم و تربیت کودک", "اتحادیه انجمن‌های اسلامی دانش‌آموزان، بسیج دانش‌آموزی و بنیاد ملی نوجوان", "بسیج دانشجویی، جنبش عدالت‌خواه دانشجویی و نهاد نمایندگی رهبری در دانشگاه‌ها", "دانشگاه امام صادق (ع) و دانشگاه باقرالعلوم (ع) (وابسته به دفتر تبلیغات اسلامی حوزه علمیه قم و هم‌افزا با پژوهشگاه علوم و فرهنگ اسلامی)", "مؤسسه امام خمینی (ره)، فرهنگستان علوم اسلامی قم و پژوهشگاه حوزه و دانشگاه", "شورای تحول و ارتقای علوم انسانی"]}, "indicators": ["خروجی انسانی واقعی به جای نام مذهبی و نیت مدیر (پرهیز از خطای مدارس مذهبیِ ریزش‌زا)", "علم نافع و مأموریت‌محور در برابر تربیت نیروی کار تکنوکراتیک (نوسازی) یا نردبان ثروت (بازار)", "تربیت کنشگر اختیارمحور در برابر محافظه‌کاری گلخانه‌ای (مرز با میراث)", "تفکیک مدارس غیرانتفاعی کنکوری (سلام/علوی در وجه بازار-نوسازی) و حوزه سنتی از جریان تحول"], "analysis": ["پارادوکس کلان: جریان تحول «سند تحول» را نوشته اما میدان واقعی کلاس‌ها در تسخیر مافیای کنکور (مدرسان شریف، قلم‌چی / بازار) است.", "خلأ سرنوشت‌ساز در سنین پیش‌دبستان (۰ تا ۷ سال) و نبود برند کودکستانی جذاب و فراگیر در مقیاس ملی.", "خطر جزیره‌ای‌شدن، رانت استخدامی در دانشگاه‌های خاص و گسست میان نظریه‌پردازی قم و متون درسی دانشگاه‌های عمومی.", "دانشگاه باقرالعلوم (ع) با رویکرد آکادمیک-گفت‌وگومحور پل مهمی با دانشگاه مدرن است اما در مرز سیال میان تحول و نوسازی قرار دارد."]}, {"id": 1, "order": 4, "title": "گردشگری، فراغت و تغذیه", "short": "گردشگری و فراغت", "icon": "🧭", "tier": "strong", "tierLabel": "پایگاه قدرت", "summaryTag": "قدرتمند در سفر مأموریتی، خادمیاری و مکان سوم اصیل", "layers": {"subflows": ["گردشگری هویتی و حافظه دفاع مقدس (راهیان نور)", "گردشگری «روایت پیشرفت» و اقتدار علمی-صنعتی", "فراغت جهادی، محرومیت‌زدایی و تبلیغ جهادی-معرفتی در تفرجگاه‌ها و روستاها", "شبکه خادمیاری رضوی (تبدیل فراغت و تخصص فردی به خدمت محله‌محور)", "بازآفرینی «مکان سوم» شهری اصیل (موکب، چایخانه رضوی، باغ‌موزه تعاملی)", "تغذیه ضدسلطه، حاکمیت غذایی و اقتصاد مقاومتی (قطب روستا)"], "figures": ["شهید سید مرتضی آوینی (بنیان‌گذار ادبیات سرزمین نور)", "حاج حسین یکتا (راهیان نور و جمعیت امام‌رضایی‌ها)", "سردار یعقوب سلیمانی، سردار نادر ادیبی، سردار مجتبی باستان، سردار سوری", "حاج عبدالله والی (بشاگرد) و سردار محمد زهرایی", "شهید آیت‌الله سید ابراهیم رئیسی (بنیان‌گذار خادمیاری)، محمدحسین استادآقا، احمد میرزاده", "دکتر علی کرمی (امنیت زیستی و حاکمیت غذایی)", "شهید طهرانی‌مقدم و شهدای هسته‌ای (الگوهای راهیان پیشرفت)؛ حسن شمشادی و راویان میدانی"], "brands": ["اردوهای راهیان نور، یادمان‌های شلمچه و فکه، شبکه خادمان افتخاری شهدا", "تورهای «راهیان پیشرفت»، نمایشگاه هوافضا و «ایران پیشرو»، طرح «ایران سرای امید»", "اردوهای جهادی نوروزی و تابستانی و قرارگاه‌های امداد بحران", "شبکه ۶ هزار کانون خدمت رضوی، چایخانه‌های دائمی حضرت رضا (ع)، زائرسراهای ارزان، «خادمیاران نوجوان» و «چهارشنبه‌های امام‌رضایی»", "باغ‌موزه ملی دفاع مقدس، اتاق‌های فرار (Escape Room) دفاع مقدس و موکب‌های شهری", "جنبش تحریم «قرنطینه»، شبکه‌های عرضه مستقیم روستایی («روستاکالا» و «فروشگاه شمسا»)"], "projects": ["تلفیق راهیان نور با راهیان پیشرفت و جذب مخاطب جریان زندگی", "تخصصی‌سازی اردوهای جهادی و شبکه‌سازی زنجیره‌های انسانی نخبگانی-جهادی", "پیوند سرمایه عاطفی امام رضا (ع) به خدمت محله‌ای در ۵۰ عرصه تخصصی", "گسترش الگوی موکب و چایخانه صلواتی در برابر کافه‌سازی عاریتی", "سیاسی‌کردن سبد مصرف، مقابله علمی با تراریخته و مردمی‌سازی اقتصاد در قطب روستا"], "institutions": ["ستاد و قرارگاه مرکزی راهیان نور و راهیان پیشرفت", "سازمان بسیج سازندگی، بسیج دانشجویی/دانش‌آموزی و جمعیت امام‌رضایی‌ها", "بنیاد کرامت رضوی، مرکز خادمیاری و آستان قدس رضوی", "قرارگاه‌های جهادی حوزه علمیه، سازمان تبلیغات و اوقاف", "بنیاد حفظ آثار، نیروی هوافضای سپاه و جهاد دانشگاهی", "جنبش‌های مردمی تحریم (قرنطینه) و بنیاد علوی/برکت"]}, "indicators": ["اصل هویت مکان و نفی کالبد عاریتی (رد کافه‌سازی مذهبی و توجیه مال‌های سرمایه‌داری)", "خروجی انسانی مأموریت‌محور به جای صرفاً «حلال بودن» یا تفریح خانوادگی (مرز با زندگی)", "چفت‌وبست اقتصادی عادلانه در برابر چرخه «مال ← بانک خصوصی ← خلق پول» (مرز با بازار)", "مرزگذاری با طب سنتی غیرعلمی (میراث) و تفکیک زیارت تحولی از تور تجاری"], "analysis": ["شبکه خادمیاری رضوی و تورهای «روایت پیشرفت» قوی‌ترین پل‌های نرم جریان تحول برای جذب بدنه جریان «زندگی» هستند.", "خلأ مطلق در گردشگری روزمره خانوادگی و پلتفرم‌های اقامت (سلطه جاباما، اتاقک و ۶۰٪ تورهای غیرمجاز).", "تقلید شکلی از کافه و مال، جریان تحول را در نظام معنایی رقیب هضم می‌کند؛ بدیل اصیل «موکب و چایخانه رضوی» است.", "در تغذیه روزمره، کنشگری عمدتاً سلبی-تحریمی یا مناسبتی است و برند زنجیره‌ای روزمره شهری وجود ندارد."]}, {"id": 6, "order": 5, "title": "هنرهای تجسمی و معماری", "short": "تجسمی و معماری", "icon": "🎨", "tier": "mid", "tierLabel": "عرصه میانی و دوپاره", "summaryTag": "بسیار قوی در تصویر و گرافیک؛ شکاف عمیق در معماری واقعی شهر", "layers": {"subflows": ["گرافیک انقلابی، نهضت پوستر و تایپوگرافی آیینی-معاصر", "مکتب نقاشی انقلاب و نقاشی روایی-عاشورایی معاصر", "کاریکاتور ضدسلطه (دیپلماسی بصری مقاومت) و عکاسی میدانی", "هنر محیطی، دیوارنگاری و هویت‌بخشی به فضاهای شهری و مترو", "معماری ایرانی-اسلامی معاصر، یادمان‌سازی و گفتمان هویت شهر (بال دانشگاهی)", "فقه نظام شهرسازی و شهرسازی افقی/اسلامی (بال حوزوی-فقهی)"], "figures": ["گرافیک: مسعود نجابتی (شاخص محوری)، محمدرضا دوست‌محمدی، عباس صانعی، سید محمدرضا میری، حامد مغروری، میکائیل براتی", "نقاشی: حسن روح‌الامین، عبدالحمید قدیریان، کاظم چلیپا، زنده‌یاد حبیب صادقی", "کاریکاتور و عکاسی: سید مسعود شجاعی طباطبایی، محمدحسین نیرومند، مازیار بیژنی، سعید صادقی، محمدحسین حیدری", "معماری (بال دانشگاهی): زنده‌یاد عبدالحمید نقره‌کار و معماران یادمان‌ساز", "شهرسازی اسلامی (بال حوزوی): آیت‌الله محسن اراکی و کارگروه‌های فقه شهرسازی قم"], "brands": ["دیوارنگاره میدان ولی‌عصر (عج) («خون تو حریف می‌طلبد»، «ایرانمرد» با بازتاب جهانی در نظام سلطه)", "نهضت مردمی پوستر انقلاب، جشنواره هنر مقاومت و سالانه «اسماءالحسنی»", "تابلوهای «عرش بر زمین افتاد» و «شهید حججی» (روح‌الامین) و نمایشگاه‌های رم و برلین", "مسابقات بین‌المللی کاریکاتور «هولوکاست»، «غزه»، «داعش» و «ترامپیسم»", "ایستگاه‌های هویتی مترو (نظیر ایستگاه مریم مقدس) و یادمان‌های دفاع مقدس", "جشنواره معماری عمار و جایزه «چهره سال هنر انقلاب»", "کتاب مرجع «فقه عمران شهری»، درس خارج فقه نظام شهرسازی و گفتمان مسکن ویلایی"], "projects": ["تولید کارگاهی و واکنش ۲۴ ساعته به رخدادها و انتشار فایل‌های لایه‌باز مردمی", "دیپلماسی هنری ضدسلطه در کارتون بین‌المللی و نقاشی روایی برون‌مرزی", "هویت‌بخشی بصری به فضاهای ترانزیتی (مترو و میادین)", "تحول نظام آموزش معماری در دانشگاه‌ها", "پیگیری شهرک پایلوت اسلامی، سیاست‌گذاری مسکن افقی/ویلایی و پیوند فقه با نظام مهندسی"], "institutions": ["خانه طراحان انقلاب اسلامی (سازمان اوج)", "مرکز هنرهای تجسمی، مرکز معماری اسلامی و خانه عکاسان حوزه هنری", "انجمن هنرهای تجسمی انقلاب و دفاع مقدس و بنیاد روایت فتح", "خانه کاریکاتور ایران و مجتمع فرهنگی سرچشمه", "قطب علمی معماری اسلامی دانشگاه علم و صنعت", "پژوهشگاه فقه نظام (قم)، انتشارات مجمع‌الفکر الاسلامی و کارگروه فقه شهرسازی حوزه", "سازمان زیباسازی شهرداری و شرکت مترو (پروژه‌های همسو)"]}, "indicators": ["انسان برخاسته از فضا و تصویر در برابر زیبایی‌شناسی خنثی", "نوآفرینی مدرن (تایپوگرافی و نقاشی روایی) و نگاه تمدنی به نگارگری/خوشنویسی (مرز با میراث)", "هویت مکان و ضدیت با کالبد عاریتی و تراکم‌فروشی سوداگرانه (مرز با بازار)", "پرونده «مسجد ولی‌عصر کنار تئاتر شهر» به‌عنوان نماد نزاع تحول/میراث با نوسازی پست‌مدرن"], "analysis": ["ناترازی شدید: پیروزی در «تصویر دوبعدی» (دیوارنگاره و پوستر)، اما شکست در «کالبد واقعی شهر» (برج‌سازی، نمای رومی و مال).", "هر دو بال دانشگاهی (نقره‌کار) و حوزوی (فقه شهرسازی آیت‌الله اراکی) هنوز در لایه نظریه مانده و مدل اقتصادی جایگزین تراکم‌فروشی نساخته‌اند.", "حاشیه‌نشینی در اقتصاد گالری‌ها و حراج تهران؛ وابستگی تقریباً کامل به سفارش‌گذاری نهادی و بودجه‌ای.", "آفت شتاب‌زدگی و تقلیل برخی دیوارنگاره‌ها به اطلاعیه سیاسی موقت موجب افت کیفیت هنری شده است."]}, {"id": 2, "order": 6, "title": "سینما، تلویزیون و نمایش خانگی", "short": "سینما و تلویزیون", "icon": "🎬", "tier": "mid", "tierLabel": "عرصه میانی و دوپاره", "summaryTag": "قوی در سینما و انیمیشن؛ خلأ سنگین در نمایش خانگی (VOD)", "layers": {"subflows": ["جریان عدالت‌خواهی رسانه‌ای و مستندسازی مطالبه‌گر", "سینمای راهبردی، دفاع مقدس نوین و اقتدار علمی-امنیتی", "مستندسازی میدانی بحران و جبهه بین‌المللی مقاومت", "پویانمایی (انیمیشن) هویتی و قهرمان‌پروری کودک و نوجوان", "مداخله گفتمانی در کالبد آثار جریان زندگی و نمایش خانگی"], "figures": ["وحید جلیلی (راهبر جریان عمار و سند تحول) و پیمان جبلی", "ابراهیم حاتمی‌کیا (با معیار غلبه معنایی کل کارنامه)", "حبیب‌الله والی‌نژاد و هادی حجازی‌فر (موج بیوگرافی دفاع مقدس)", "سید محمود رضوی و حسین دارابی", "محسن اسلام‌زاده، کمیل سوهانی، حسین شمقدری، محسن مقصودی و زنده‌یاد نادر طالب‌زاده", "حامد جعفری (پیشران انیمیشن هویتی)", "مرحوم فرج‌الله سلحشور (مکتب فیلم‌سازی قرآنی)"], "brands": ["جشنواره مردمی فیلم عمار و پلتفرم «عماریار»", "فیلم‌ها: «ماجرای نیمروز ۱»، «موقعیت مهدی / عاشورا»، «آسمان غرب»، «خدای جنگ»، «موسی کلیم‌الله»", "سریال‌ها: «طوبی»، «آقای قاضی» (درام حقوقی-قضایی)، «سنجرخان»، «سوران»، «سلمان فارسی»، «آتش و باد» (مرزی با میراث)", "مستند و برنامه‌ها: «ثریا»، «جهان‌آرا»، «شیوه»، «مادرکشی»، «میراث آلبرتا»، «تنها میان طالبان»", "پویانمایی: «بچه زرنگ»، «لوپتو» (غیرمستقیم و عامه‌پسند) و «شهر موشکی» (صریح و اقتداری)"], "projects": ["جنبش اکران مردمی و «سینما خیابان» (شکستن انحصار پردیس‌های تجاری)", "اجرای سند تحول صداوسیما، عدالت رسانه‌ای و پروژه‌های الف ویژه", "الگوی «سینما-سریال» برای تکثیر اثرگذاری", "فرنچایزینگ انیمیشن کودک به نوشت‌افزار و بازی", "توسعه فناوری تولید مجازی (موسی کلیم‌الله) و کادرسازی جوان"], "institutions": ["سازمان هنری رسانه‌ای اوج (و مرکز کودک و نوجوان اوج)", "سازمان سینمایی و باشگاه فیلم سوره (حوزه هنری)", "دفتر مطالعات جبهه فرهنگی انقلاب (حسینیه هنر) و شبکه عماریار", "صداوسیما (سیمافیلم، شبکه افق، ستاد تحول، مرکز پویانمایی صبا)", "گروه هنر پویا، بنیاد فرهنگی روایت فتح و مرکز مستند سفیرفیلم", "استودیوی دانش‌بنیان تولیدات خلاق مانا"]}, "indicators": ["خروجی انسانی اثر به جای معیار بسیط «مشکل شرعی نداشتن» یا نیت سازنده", "قاعده غلبه معنایی در کارنامه کارگردانان (حاتمی‌کیا) و شبکه‌ها", "رصد چرخش جریانی و مداخله هدفمند (پایتخت ۵ در برابر لغزش «رد خون» به نوسازی)", "تفکیک الگوی غیرمستقیم کودک (بچه زرنگ) از الگوی صریح سیاسی (شهر موشکی)"], "analysis": ["خلأ مطلق در شبکه نمایش خانگی (VOD)؛ هلدینگ کورش، فیلیمو و فیلم‌نت نبض گفت‌وگوی فصلی جامعه را در دست دارند.", "تجربه صداوسیما نشان داد داشتن آنتن و بودجه بدون قدرت روایت و جذب مخاطب (افت مخاطب و رویکرد سلبی) انسان تحول‌خواه نمی‌سازد.", "آسیب‌پذیری دائم در برابر لغزش به «میراث» (آثار کلیشه‌ای) یا «نوسازی» (عرفی‌سازی قهرمان در رد خون).", "انیمیشن هویتی (بچه زرنگ و شهر موشکی) موفق‌ترین نقطه ورود جریان تحول به زیست روزمره نسل جدید است."]}, {"id": 3, "order": 7, "title": "ورزش", "short": "ورزش", "icon": "🏅", "tier": "mid", "tierLabel": "عرصه میانی و دوپاره", "summaryTag": "موفق در کشتی و پارالمپیک؛ بلاتکلیف در فوتبال و ورزش زنان", "layers": {"subflows": ["گفتمان‌سازی توحیدی و پهلوانی در ورزش قهرمانی (الگوی فدراسیون کشتی)", "ورزش ضدسلطه و کنشگری ارزشی در میادین بین‌المللی", "ورزش زنان بر مدار «الگوی سوم» (عفاف، نجابت و افتخارآفرینی)", "عدالت ورزشی، ورزش محلات و محرومیت‌زدایی زیرساختی", "بازی‌های بومی-محلی و احیای هویت ورزشی ایرانی-اسلامی"], "figures": ["کشتی و پهلوانی: علیرضا دبیر (شاخص محوری)، پوریای ولی و جهان‌پهلوان تختی (الگوهای مرجع)", "ضدسلطه و پارالمپیک: علیرضا کریمی، ساره جوانمردی، سیامند رحمان", "ورزش زنان (الگوی سوم): نجمه خدمتی، الهه احمدی، زهرا نعمتی، ناهید کیانی، مبینا نعمت‌زاده، فرزانه توسلی", "محلات و بومی: خیرین و جهادگران ورزش‌ساز، مربیان مسجدی و قهرمانان کشتی‌های محلی"], "brands": ["الگوی فرهنگی فدراسیون کشتی (دوره علیرضا دبیر)", "جام بین‌المللی تختی و مکتب کشتی جویبار", "پویش‌های حمایت از غزه و آیین تقدیم مدال‌ها به خانواده‌های شهدا", "تیم‌های ملی بانوان با حجاب کامل (تیراندازی، تکواندو، فوتسال، پارالمپیک)", "لیگ‌های محلات، «جام پرچم» (روستا و عشایر) و جام‌های شهدا", "جشنواره‌های سراسری کشتی باچوخه و بازی‌های بومی-محلی", "باشگاه‌های تیراندازی و سوارکاری نوجوانان و پویش‌های نذر ورزشی"], "projects": ["تزریق پیوست فرهنگی-اعتقادی در اردوها و اعزام‌های تیم‌های ملی", "تبدیل سکوهای جهانی به تریبون ضدسلطه و حمایت از ورزشکاران محروم‌شده", "طراحی و استانداردسازی پوشش ورزشی حرفه‌ای و عفیفانه بانوان", "نهضت احداث چمن مصنوعی و خانه ورزش روستایی در مناطق محروم", "پیوند مسجد و پایگاه بسیج با تربیت بدنی نوجوانان محله"], "institutions": ["فدراسیون کشتی جمهوری اسلامی ایران (در دوره تحول فرهنگی)", "کمیته ملی پارالمپیک جمهوری اسلامی ایران", "فدراسیون ورزش‌های زورخانه‌ای و کشتی پهلوانی", "فدراسیون ورزش روستایی، عشایری و بازی‌های بومی-محلی", "سازمان ورزش بسیج و معاونت توسعه ورزش بانوان", "بسیج سازندگی و بنیاد برکت (زیرساخت‌های مناطق محروم)"]}, "indicators": ["انسان برساخته از میدان ورزش (جوانمرد و خداجو) به جای صرفاً تندرستی (زندگی) یا مدال تکنوکراتیک (نوسازی)", "تلفیق پهلوانی مدرن با گفتمان توحیدی در برابر انجماد زورخانه سنتی (مرز با میراث)", "استقلال از دلالی، قراردادهای نجومی و شرط‌بندی (مرز با بازار)", "سنجش موردبه‌مورد «ورزش زنان» بر مدار الگوی سوم در برابر ماراتن کیش (شهروند جهانی)"], "analysis": ["نبود نظریه و سیاست‌گذاری واحد درباره «ورزش زنان» (پیشران بزرگ تغییر تلقی زن از بدن و خانواده) مهم‌ترین شکاف این خوشه است.", "سلطه مطلق جریان بازار، دلالی و سلبریتی‌سالاری بر فوتبال؛ جریان تحول فاقد الگوی باشگاه‌داری در فوتبال است.", "بحران مهاجرت قهرمانان و ریزش هویتی نخبگان ورزشی به دلیل ضعف کار معرفتی در سنین پایه.", "محدود ماندن بدنه زورخانه‌ها در فرم سنتی (میراث) و ناتوانی در جذب نوجوان دهه هشتادی و نودی."]}, {"id": 4, "order": 8, "title": "موسیقی", "short": "موسیقی", "icon": "🎵", "tier": "mid", "tierLabel": "عرصه میانی و دوپاره", "summaryTag": "موفق در سرود جمعی و نماهنگ مقاومت؛ غایب در اقتصاد نشر روزمره", "layers": {"subflows": ["نهضت سرود جمعی نوجوان‌محور و مردمی", "موسیقی پاپ ارزشی، اجتماعی و حماسی-مقاومتی", "نواها و نماهنگ‌های حماسی-آیینی و رجزخوانی استودیویی", "موسیقی ارکسترال، سمفونیک و موسیقی متن آثار راهبردی", "رپ و تلفیقیِ عدالت‌خواه و ضدسلطه (همراه با چالش کالبد عاریتی)"], "figures": ["سرود: ابوذر روحی، سید مهدی بنی‌هاشمی، روح‌الله رفیعی، مهیار طالبی، قاسم صرافان، محمدمهدی سیار", "پاپ و تنظیم: حامد زمانی، غلامرضا صنعتگر، امید رهبران، امیر جمال‌فرد، نیما نورمحمدی", "حماسی-آیینی: حاج صادق آهنگران، سید رضا نریمانی، میثم مطیعی، محمود کریمی، محمدحسین پویانفر، حسین طاهری، حسین ستوده", "ارکسترال و موسیقی فیلم: احمدعلی راغب، مجتبی میرزاده، مجید انتظامی، مسعود سخاوت‌دوست، حبیب خزایی‌فر", "رپ و تلفیقی: هسته‌ها و رپرهای جوان عدالت‌خواه (نظیر مهدی سفیدگر)"], "brands": ["اَبَربرند «سلام فرمانده»، «رفیق شهیدم»، گروه‌های سرود ماح و نجم‌الثاقب، جشنواره سرود فجر", "پاپ ارزشی: «ایستاده»، «مرگ بر آمریکا»، «نحن صامدون»، «میشه ضامنم بشی»", "آیینی-استودیویی: «منم باید برم»، نماهنگ‌های جنگ اخیر و نماهنگ‌های چندزبانه مقاومت", "ارکسترال: سمفونی‌های مقاومت، ایثار و خرمشهر؛ موسیقی «از کرخه تا راین»، «ایستاده در غبار» و «موقعیت مهدی»", "رپ/تلفیقی: نماهنگ‌های رپ ضدصهیونیستی و نقد فساد ساختاری"], "projects": ["شکستن ستاره‌محوری بازار از طریق هم‌خوانی جمعی مردمی در مدارس و استادیوم‌ها", "بین‌المللی‌سازی و چندزبانه‌سازی سرودها و نماهنگ‌ها در محور مقاومت", "تولید نماهنگ (موزیک‌ویدیو) حرفه‌ای برای وایرال‌شدن در فضای مجازی", "پیوند مکتب شعر انقلاب (شهرستان ادب) با آهنگسازان و تنظیم‌کنندگان جوان", "هم‌افزایی موسیقی فاخر سمفونیک با سینمای راهبردی"], "institutions": ["مرکز موسیقی مأوا (سازمان اوج)", "خانه سرود انقلاب اسلامی و باشگاه سرود ماح", "مرکز موسیقی حوزه هنری و باشگاه ترانه و موسیقی راه", "مرکز آفرینش‌های هنری بسیج", "مرکز هنری رسانه‌ای نهضت (سازمان تبلیغات)", "بنیاد فرهنگی روایت فتح و استودیوهای مستقل مردمی"]}, "indicators": ["انسان برساخته از فرم و ریتم به جای معیار صرفاً «مشکل شرعی نداشتن شعر»", "عبور از دام سفارشی‌خوانی «یک ترک برای شهدا» (ملاک: غلبه معنایی کل کارنامه)", "استقلال از اقتصاد استعماری ناشران (قرارداد ۸۰-۲۰) و مافیای کنسرت (مرز با بازار)", "هشدار «کالبد عاریتی» در رپ مقلّد و توجه کلیدی به نقش تنظیم‌کنندگان"], "analysis": ["غیبت سنگین در سبد شنیداری روزمره و شکست در اقتصاد نشر؛ کنترل بازار و تنظیم‌کنندگان برتر (مسعود جهانی و هلدینگ کورش) در دست رقباست.", "آفت مناسبتی‌زدگی و عمر کوتاه آثار بودجه‌ای؛ ناتوانی در ساخت پلی‌لیست روزمره برای مخاطب عام.", "موفقیت «سلام فرمانده» ثابت کرد سرمایه‌گذاری روی فرم بومی-جمعی (سرود) بسیار اثرگذارتر از تقلید پاپ و رپ تجاری است.", "انحصار پلتفرم‌های توزیع شنیداری (اسپاتیفای، یوتیوب، رادیو جوان) در دست جریان شهروند جهانی و بازار."]}, {"id": 11, "order": 9, "title": "شهرت، بلاگری، پادکست و یوتیوب", "short": "شهرت و پادکست", "icon": "🎙️", "tier": "gap", "tierLabel": "گلوگاه و شکاف", "summaryTag": "جهش جدید در یوتیوب و مناظره؛ ضعف در پادکست عمومی و اینستاگرام", "layers": {"subflows": ["ویدیوکست‌ها و کانال‌های یوتیوبی تحلیل سیاسی، مقاومت و ضدنئولیبرالیسم", "جریان مناظره‌گری فکری-اقناعی و تبیین علما در یوتیوب", "پادکست‌های تاریخ معاصر، معارف توحیدی، شهدا و جهاد تبیین", "چهره‌سازی تبیینی و رسانه‌های فردمحور (تغذیه شناختی در ایتا، X و اینستاگرام)", "بلاگری سبک زندگی متعهد، مادری و جهادی (در تقابل با حجاب‌استایل)"], "figures": ["یوتیوب و ویدیوکست: علی علیزاده، فواد ایزدی، سید یاسر جبرائیلی، عطا بهرامی، یوسف عزیزی، محمدرضا یزدی‌زاده، مهدی خراتیان، مجید شاکری، هادی معصومی زارع", "علما و مناظره‌گران یوتیوبی: آیت‌الله میرباقری، حجت‌الاسلام عابدینی، علیرضا پناهیان، حامد کاشانی، سید حسین مومنی، سجاد صفار هرندی، مهدی جمشیدی، قیس قریشی، هادی صادقی، مهدی سلیمانیه", "پادکست و تبیین مجازی: علی‌اکبر رائفی‌پور، استاد محمد شجاعی، مجتبی شایسته، ناصر تفرشی، وحید یامین‌پور، محمدرضا شهبازی، شهاب مرادی", "بلاگری بومی و اجتماعی: حسین دارابی و بلاگرهای ایتا، بلاگرهای مادری، روستایی و جهادی"], "brands": ["یوتیوب: «جدال فارسی»، «حکمران»، «سیاره رنج»، «خط انرژی»، «تحریریه پلاس»، «آن مدیا»، «کلیدواژه»، «تمام‌رخ»", "مناظرات میلیونی یوتیوب در بسترهای میان‌جریانی («آزاد» و «ایران‌تاک»)", "پادکست: «ایران و انقلاب» (رادیو هیواد)، «پادکست انقلاب اسلامی»، «رادیو مناهج»، «قلب آرام»، «رادیو شهدا»، «تبیینِ تبیان»، کانال‌های کست‌باکس رائفی‌پور و کاشانی", "شبکه‌های اجتماعی: ابرکانال‌های ایتایی (مصاف، خط‌مدیا و بلاگرهای ایتا)، طوفان‌های توییتری (#Covid1948)، جشنواره ابوذر، رویداد «راه نصرالله»، صفحات «شهیدگرام»"], "projects": ["خروج از اتاق پژواک و ورود به الگوریتم یوتیوب (لایو بلند + برش وایرال)", "استراتژی «مناظره در زمین رقیب» و جایگزینی شهرت استدلالی به‌جای شعاری", "الگوی تأمین مالی مردمی و دونیت (استقلال از بودجه رسمی)", "پیوند آرامش روانی با معارف توحیدی در پادکست‌ها و تولید پادکست‌های تاریخی/خلاصه‌کتاب", "نهضت «جهاد تبیین»، تغذیه فکری در ایتا و نقد و مرزبندی با «حجاب‌استایل»"], "institutions": ["استودیوهای مستقل یوتیوبی (جدال تی‌وی، حکمران، خط انرژی، تحریریه پلاس، تمام‌رخ، آن مدیا)", "مؤسسه مصاف ایرانیان، رادیو هیواد و مؤسسه منتظران منجی", "حوزه‌های علمیه و طلاب جهادی", "سازمان فضای مجازی سراج، بسیج رسانه و مرکز متنا", "جبهه مردمی زیست عفیفانه", "پلتفرم‌های بومی (ایتا و ویراستی)"]}, "indicators": ["مرجعیت فکری و جهاد تبیین در برابر خودنمایی و کیش شخصیت", "خط قرمز و حذف «بلاگرهای حجاب‌استایل» (استحاله به جریان بازار)", "تفکیک پلتفرم میزبان میان‌جریانی (آزاد/ایران‌تاک) از کنشگر تحولی", "مرزبندی پادکست‌های تاریخ معاصر تحولی با پادکست‌های عمومی نوسازی/زندگی (بی‌پلاس، رادیو راه، رخ)"], "analysis": ["جهش چشمگیر در یوتیوب سیاسی-مناظره‌ای، اما ضعف جدی در فهرست پرشنونده‌ترین پادکست‌های عمومی و سبک زندگی کست‌باکس.", "آسیب استحاله در الگوریتم اینستاگرام: لغزش بلاگرهای مذهبی به «حجاب‌استایل» و لغزش برخی فعالان تبیینی به جنجال و فحاشی.", "چالش «اتاق پژواک ایتا»: انسجام درون‌جریانی ایجاد کرده اما خطر جهان موازی و جدایی از نسل Z در اینستاگرام را دارد.", "آفت فردمحوری، چالش شفافیت مالی برخی مؤسسات و شکاف‌های تند درون‌جریانی میان کنشگران مجازی."]}, {"id": 12, "order": 10, "title": "تبلیغات و مارکتینگ", "short": "تبلیغات و مارکتینگ", "icon": "📣", "tier": "gap", "tierLabel": "گلوگاه و شکاف", "summaryTag": "موفقیت‌های نقطه‌ای در کمپین ۳۶۰؛ ناترازی شدید برابر آژانس‌های بازار", "layers": {"subflows": ["کمپین‌سازی ۳۶۰ درجه ارزشی و بازاریابی اجتماعی (Social Marketing)", "تبلیغات محیطی گفتمانی، نبرد روایت‌ها و تنظیم‌گری اکران شهری", "بازاریابی اجتماعی حمایت از تولید ملی و کسب‌وکارهای خرد", "اکوسیستم دیجیتال مارکتینگ و تبلیغات در پلتفرم‌های بومی", "ضدتبلیغ (Counter-Marketing)، تحریم مصرفی و مطالبه‌گری علیه تبلیغات مخرب"], "figures": ["کمپین‌سازی اجتماعی: حجت‌الاسلام محمد قمی، صادق روشن (مرکز نهضت)، احسان عسگری و میثم نیلی (شیرازه)، راهبران ستاد ایران همدل", "محیطی و تنظیم‌گری شهری: دکتر علیرضا زاکانی (شهردار تهران)، مدیران تحولی سازمان زیباسازی و اعضای شورای شهر، مدیران خلاقیت خانه طراحان اوج", "تولید ملی و دیجیتال بومی: محمدرضا آقایا (باسلام؛ وجه بازاریابی اجتماعی کسب‌وکارهای خرد)، راهبران ایران‌نوشت، مدیران تبلیغات بله و ایتا، پژوهشگران سواد تبلیغاتی"], "brands": ["مدل کمپین ۳۶۰ درجه «زندگی با آیه‌ها» (۱۲.۶ میلیون مشارکت)", "کمپین ملی «ایران همدل» (#۱۴*) و پویش‌های «کتاب و زندگی»", "کمپین‌های محیطی «صداقت آمریکایی»، «شمر زمانه‌ات را بشناس»، اکران‌های مقاومت و جوانی جمعیت", "بازاریابی قصه‌محور «باسلام» (مرزی)، برندینگ «ایران‌نوشت» و «ایران‌ساخت»", "سامانه تبلیغات پیام‌رسان «بله»، شبکه تبلیغات «ایتا» و «بازار محتوای جبهه»", "کارزارهای ضدبرند علیه شرکت‌های حامی رژیم صهیونیستی"], "projects": ["تلفیق ابزارهای مدرن مارکتینگ (سوپراپ، کال‌سنتر، هوش مصنوعی، گیمیفیکیشن) با شبکه مردمی", "تنظیم‌گری و مشروط‌سازی تابلوهای تجاری شهر به پیوست جوانی جمعیت", "جایگزینی قصه‌گویی تولیدکننده خرد به‌جای تبلیغ لاکچری و برندسازی مشترک (Co-Branding)", "ایجاد اقتصاد دیجیتال مارکتینگ بومی و ارزان برای مشاغل خانگی و ناشران", "ارتقای سواد تبلیغاتی و مطالبه‌گری برای نظام‌نامه اخلاقی تبلیغات"], "institutions": ["مرکز هنری-رسانه‌ای نهضت (سازمان تبلیغات اسلامی)", "خانه طراحان انقلاب اسلامی (اوج) و ستاد ملی ایران همدل", "مرکز رسانه‌ای شیرازه و مجمع ایران‌نوشت", "شهرداری و سازمان زیباسازی شهر تهران (ادوار همسو)", "بازار اجتماعی باسلام (تعیّن کارآفرینانه مرزی)", "واحدهای تبلیغات ایتا و بله، مرکز متنا و سراج"]}, "indicators": ["اصلاح رفتار و ارتقای معنا در برابر خلق نیاز کاذب و مصرف تظاهری (مرز با بازار)", "شرافت منبع درآمد در برابر چرخه «ایران‌مال ← بانک خصوصی ← خلق پول» و تبلیغات رانتی", "حفظ کرامت انسانی و پرهیز از کالایی‌سازی زن و کودک در آگهی‌ها", "شناخت بینش مخاطب در برابر بنرهای اداری میراثی و شعارهای معکوس‌ساز (بیلبوردهای غیرحرفه‌ای جمعیت)"], "analysis": ["فقدان کامل «آژانس تبلیغاتی تمام‌سرویس» در تراز رقبا (مقایسه با کانون ایران نوین با ۷۰۰ نیرو و ۱۷ دپارتمان).", "تناقض ساختاری صداوسیما: سخنرانی برای جریان «تحول»، اما پخش هر ۱۵ دقیقه آگهی بازرگانی به نفع تجمل و بانک‌های «بازار»!", "ضعف در تحقیقات بازار و شناخت بینش مخاطب (Consumer Insight) که باعث تولید شعارهای دافع مخاطب جریان زندگی می‌شود.", "مرز باریک مشوق‌های مادی (قرعه‌کشی و گردونه شانس) در کمپین‌های ارزشی با منطق پاداش بیرونی بازار."]}, {"id": 10, "order": 11, "title": "بازی‌های رایانه‌ای، قمار و طنز", "short": "بازی، قمار و طنز", "icon": "🎮", "tier": "gap", "tierLabel": "گلوگاه و شکاف", "summaryTag": "عقب‌ماندگی شدید در بازی دیجیتال؛ تقابل سلبی با قمار؛ ریشه‌دار در طنز ادبی", "layers": {"subflows": ["بازی‌سازی رایانه‌ای روایی-تاریخی، دفاع مقدس و مقاومت", "بازی‌های رومیزی (بردگیم) و فرنچایزهای خانواده‌محور هویتی", "تقابل سلبی، افشاگری رسانه‌ای و برخورد ساختاری با مافیای قمار آنلاین", "مکتب طنز ادبی، محفلی و فاخر انقلاب (دفتر طنز حوزه هنری)", "طنز سیاسی-رسانه‌ای، عدالت‌خواه و واکنش‌سریع"], "figures": ["بازی دیجیتال و رومیزی: عماد رحمانی، مهدی جعفری جوزانی، سید ابوالفضل سجادی، حبیب داستانی بنیسی، مسلم معین، حامد جعفری", "مقابله با قمار: مستندسازان افشاگر، پلیس فتا و بخش‌های مقابله‌گر امنیتی-قضایی", "طنز فاخر: زنده‌یاد سید ابوالفضل زرویی نصرآباد (الگوی مادر)، ناصر فیض، امید مهدی‌نژاد، سعید بیابانکی، عباس حسین‌نژاد", "طنز رسانه‌ای: تیم «دکتر سلام» خبرگزاری دانشجو، محمدرضا شهبازی (با قید نقد آسیب‌های جنجال‌گرایی)"], "brands": ["بازی دیجیتال: «سفیر عشق»، «مختار: فصل قیام»، سری «عملیات انهدام» (نسخه ۳ و موبایل)، «فرمانده مقاومت: نبرد آمرلی»، رسانه «بازی‌نگار»", "بردگیم: مجموعه ۵ بازی رومیزی «بچه زرنگ» (و گروه نجات جنگل)، بردگیم‌های حوزه هنری، اپ «آیه‌کوئیز»", "مقابله با قمار: مستند «قمارباز»، پرونده‌های قضایی-امنیتی سرشبکه‌های شرط‌بندی و کارزار ضد اجاره کارت بانکی", "طنز: محفل و پادکست «در حلقه رندان» («رندان تشنه‌لب»)، «فیض‌بوک»، «قند پهلو»، «دکتر سلام»، «پاورقی»، «سیدخندان»، «با عرض معذرت» و سایت «راه‌راه»"], "projects": ["رویدادهای سرمایه‌گذاری بازی‌های مقاومت (۱۴۰۴) و «گیم‌باز» حوزه هنری (۱۴۰۵)", "فرنچایزینگ و تبدیل انیمیشن هویتی به بردگیم خانوادگی", "قطع شریان‌های مالی-بانکی و افشای الگوریتم فریب در قمار آنلاین", "کادرسازی مستمر طنزپردازان ادبی در دفتر طنز حوزه هنری", "واکنش‌سریع روزانه با ابزار طنز و میم به جنگ روایت‌ها"], "institutions": ["استودیو رسانا شکوه کویر، مؤسسه منادیان بصیرت و شرکت رسانه‌گستر بنیسی", "سازمان فضای مجازی بسیج (متنا) و سراج", "حوزه هنری (دفتر طنز، بخش جدید بازی‌سازی و سوره مهر)", "گروه هنر پویا و خبرگزاری دانشجو", "پلیس فتا، قوه قضائیه، بانک مرکزی و شاپرک (مقابله با قمار)", "صداوسیما (تولیدات طنز تحولی)"]}, "indicators": ["انسان برساخته از گیم‌پلی و شوخی در برابر سرگرمی خنثی (خندوانه / زندگی) یا خشونت بی‌مرز (PS / شهروند جهانی)", "طنز مصلح و عدالت‌خواه در برابر لودگی یا هجو تخریبی و دوقطبی‌ساز", "استقلال از اقتصاد استعماری ناشران بازی (سهم ۷۰-۸۰٪) و مقابله با اقتصاد یک‌میلیون‌نفری قمار", "مرزگذاری بازی‌های مستقل ایرانی (فرزندان مورتا، آمیرزا) و طنزهای مرزی (دیرین‌دیرین) با جریان تحول"], "analysis": ["عقب‌ماندگی شدید فنی و اقتصادی برابر کنسول‌ها و بازی‌های AAA جهانی (لغو قسمت سوم مختار به‌دلیل باگ‌ها و ضعف گیم‌پلی).", "ناتوانی در ریشه‌کنی ساختاری اقتصاد یک‌میلیون‌نفری قمار بدون بستن حفره‌های بانکی و مهار مشوق‌های جامعه بازار.", "آسیب لغزش بخشی از طنز سیاسی (حواشی پاورقی و کانال‌های میم) از اقناع به تمسخر و دفع مخاطب جریان زندگی.", "خلأ جدی در استندآپ کمدی مدرن و رئالیتی‌شوهای سرگرم‌کننده خانوادگی (رقیب خندوانه، جوکر و مافیا)."]}, {"id": 9, "order": 12, "title": "پوشش، مد و زیبایی", "short": "پوشش، مد و زیبایی", "icon": "🧵", "tier": "gap", "tierLabel": "گلوگاه و شکاف", "summaryTag": "سنگین‌ترین شکاف اقتصادی-فرهنگی؛ غفلت کامل از صنعت زیبایی", "layers": {"subflows": ["صنعت پوشاک عفیفانه و بازطراحی کاربردی چادر و مانتو برای «الگوی سوم زن»", "نهضت طراحی مد ایرانی-اسلامی و خودکفایی نساجی عفاف", "زیرساخت‌های نمایشگاهی و مراکز خرید بدیل پوشاک ایرانی-اسلامی", "کنشگری مردمی، گفتمان‌سازی و جبهه فرهنگی «زیست عفیفانه»", "گفتمان نقد کالایی‌سازی بدن، اپیدمی جراحی زیبایی و آرایش افراطی"], "figures": ["طراحی و کارآفرینی عفاف: مؤسسان و طراحان برندهای نورا حجاب، حجاب برتر، حجاب موعود، ایرانا حجاب و برگزیدگان جشنواره فجر", "سیاست‌گذاری و صنعت: دبیران ادوار کارگروه مد و لباس (محسن گرجی، سجاد لطفی، مرضیه شفاپور، حمید قبادی) و مدیران حجاب شهرکرد", "گفتمان و کنشگری: اساتید و پژوهشگران زن نظریه‌پرداز «الگوی سوم زن»، راهبران جبهه زیست عفیفانه و منتقدان رسانه‌ای صنعت زیبایی"], "brands": ["چادرهای کاربردی (ملی، دانشجویی، لبنانی) و برندهای «نورا حجاب»، «حجاب برتر»، «حجاب موعود»، «ایرانا حجاب»، «حجاب ریحانه» و «مهارینا»", "کارخانه نساجی «حجاب شهرکرد» (پارچه حریر اسود)", "جشنواره مد و لباس فجر، پروژه «ایراندخت» و «شناسه شیما»", "نمایشگاه تخصصی «هدی» (۱۰ دوره در مصلی)، مرکز خرید «گل یاس» و پلتفرم «حجاب‌یار»", "سامانه «جبهه مردمی زیست عفیفانه» (بانک ایده، کنشگر شو) و بسته‌های جشن تکلیف", "پویش‌های نقد جراحی زیبایی و تحریم برندهای آرایشی صهیونیستی"], "projects": ["بازطراحی ارگونومیک حجاب برای زن دانشجو، شاغل و مادر", "طرح ملی خودکفایی پارچه چادر مشکی برای شکستن انحصار واردات", "تمرکززدایی استانی (بهره از پوشش اقوام) و ورود هوش مصنوعی به طراحی مد", "عرضه مستقیم نمایشگاهی برای حذف واسطه‌ها و شکستن قیمت", "مدل‌سازی کنشگری محترمانه مردمی و افشای اقتصاد کالایی‌سازی بدن"], "institutions": ["کارگروه ساماندهی مد و لباس (بنیاد ملی مد و لباس)", "هلدینگ نساجی بنیاد مستضعفان (کارخانه حجاب شهرکرد)", "ستادهای نمایشگاه «هدی» و مصلای امام خمینی (ره)", "جبهه مردمی زیست عفیفانه و مرکز تحقیقات زن و خانواده", "بسیج جامعه زنان، حوزه‌های علمیه خواهران و ستاد امر به معروف (بخش ایجابی)", "شبکه کارگاه‌ها و برندهای کارآفرین پوشاک عفیفانه و پلتفرم حجاب‌یار"]}, "indicators": ["انسان برساخته از پوشش به جای قضاوت بدوی ظاهری (مثال ۲۰ خانم در اتوبوس و تعلق به ۶ جریان)", "معیار «الگوی سوم زن» در برابر خانه‌نشینی میراث و کالایی‌سازی بدن در بازار/شهروند جهانی", "پرهیز از کالبد عاریتی «فست‌فشن» و خط قرمز میان پوشاک عفیفانه با «حجاب‌استایل» تجاری", "تفکیک برندهای الیاف طبیعی مرزی (تن‌درست) و اولویت کنشگری ایجابی بر برخورد صرفاً سلبی"], "analysis": ["غفلت فاجعه‌بار از اقتصاد ۱۵۰ میلیاردی سالن‌های زیبایی، ژل و بوتاکس؛ جریان تحول در ضلع «زیبایی» تقریباً هیچ برند صنعتی ندارد.", "فقدان برند زنجیره‌ای شیک و روزمره برای بانوان مانتویی جریان «زندگی» و رهاشدگی کامل پوشاک مردانه و پسران نوجوان.", "پارادوکس اقتصاد پوشش: گران‌تر شدن چادر و مانتوی عفیفانه از لباس‌های جریان بازار به‌دلیل وابستگی به پارچه وارداتی.", "موازی‌کاری بیش از ۳۰ دستگاه رسمی و محصور ماندن برندهای عفیفانه در جزیره مصلی و ایتا به‌جای حضور در خیابان اصلی."]}], "macro": {"title": "جمع‌بندی راهبردی کلان منظومه جریان تحول (آرمان‌گرا)", "subtitle": "ترسیم توازن قوا در ماتریس ۶۰ سلولی (۱۲ خوشه × ۵ لایه) در نسبت با ۵ جریان رقیب", "tiers": [{"name": "۴ پایگاه قدرت (مدار درونی)", "color": "strong", "items": ["مناسک دینی", "کتاب و ادبیات", "آموزش و تربیت", "گردشگری و فراغت"], "note": "دارای اَبَربرند مردمی، زنجیره کادرسازی و قدرت پل‌زدن به جریان زندگی"}, {"name": "۴ عرصه میانی و دوپاره (مدار میانی)", "color": "mid", "items": ["تجسمی و معماری", "سینما و تلویزیون", "ورزش", "موسیقی"], "note": "موفق در ویترین و آثار شاخص، اما ضعیف در زیرساخت روزمره (شهر، VOD، فوتبال، اقتصاد نشر)"}, {"name": "۴ گلوگاه و شکاف (مدار بیرونی)", "color": "gap", "items": ["شهرت و پادکست", "تبلیغات و مارکتینگ", "بازی، قمار و طنز", "پوشش، مد و زیبایی"], "note": "سلطه ساختاری جریان بازار و شهروند جهانی؛ نیازمند جراحی سیاست‌گذاری و اقتصاد مستقل"}], "patterns": ["دوپارگی «مناسبتی» در برابر «روزمره»: قدرت بالا در رویدادهای بزرگ (اربعین، عمار، راهیان نور)، ضعف شدید در سبد مصرف روزانه (کافه، پلی‌لیست، VOD، مانتوی روزمره، پادکست عمومی).", "تله «کالبد عاریتی»: هرجا به جای خلق فرم اصیل (موکب، سرود جمعی)، تقلید شکلی از کافه، مال، حجاب‌استایل یا رپ غربی رخ داده، معنا در جریان رقیب هضم شده است.", "وابستگی به بودجه نهادی و فقدان اقتصاد مردم‌پایه: در نشر، گالری، موسیقی، بازی و تبلیغات، نبود اقتصاد خصوصی مستقل باعث ناتوانی در رقابت با هلدینگ‌های بازار شده است.", "نبرد اصلی بر سر جذب بدنه «جریان زندگی»: موفق‌ترین الگوها (خادمیاری رضوی، روایت پیشرفت، نشر جمال، بچه زرنگ، زندگی با آیه‌ها) بدون گارد ظاهری، انسان زندگی‌گرا را به کنشگری تحولی پیوند داده‌اند.", "دو جبهه هم‌زمان: رهایی از انجماد و گفتاردرمانی «جریان میراث» از درون، و شکستن چفت‌وبست مالی «جریان بازار» و هژمونی «شهروند جهانی» در بیرون."]}};
+  var CLUSTERS = APP_DATA.clusters;
+  var MACRO = APP_DATA.macro;
+
+  var currentView = 'orbit';
+  var currentTier = 'all';
+  var searchQuery = '';
+  var selectedId = CLUSTERS[0].id;
+  var activeTab = 'layers';
+  var fontScale = 1;
+
+  function matches(cl) {
+    if (currentTier !== 'all' && cl.tier !== currentTier) return false;
+    if (!searchQuery) return true;
+    var q = searchQuery.toLowerCase();
+    var all = [cl.title, cl.short, cl.summaryTag]
+      .concat(cl.layers.subflows, cl.layers.figures, cl.layers.brands, cl.layers.projects, cl.layers.institutions, cl.indicators, cl.analysis)
+      .join(' ').toLowerCase();
+    return all.indexOf(q) !== -1;
+  }
+
+  function renderPlanets() {
+    var box = document.getElementById('orbitBox');
+    var old = box.querySelectorAll('.planet');
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+
+    var tiers = [
+      { key: 'strong', r: 21, offset: -45 },
+      { key: 'mid', r: 34.5, offset: 0 },
+      { key: 'gap', r: 48, offset: 45 }
+    ];
+    for (var t = 0; t < tiers.length; t++) {
+      var cfg = tiers[t];
+      var list = CLUSTERS.filter(function(c) { return c.tier === cfg.key; });
+      for (var j = 0; j < list.length; j++) {
+        var cl = list[j];
+        var rad = ((cfg.offset + j * (360 / list.length)) * Math.PI) / 180;
+        var x = 50 + cfg.r * Math.cos(rad);
+        var y = 50 + cfg.r * Math.sin(rad);
+        var el = document.createElement('div');
+        el.className = 'planet' + (cl.id === selectedId ? ' active' : '') + (!matches(cl) ? ' dimmed' : '');
+        el.setAttribute('data-tier', cfg.key);
+        el.style.left = x + '%';
+        el.style.top = y + '%';
+        el.innerHTML = '<span class="p-ico">' + cl.icon + '</span><div class="p-name">' + cl.short + '</div>';
+        (function(cid) {
+          el.onclick = function() { selectCluster(cid); };
+        })(cl.id);
+        box.appendChild(el);
+      }
+    }
+  }
+
+  window.selectCluster = function(id) {
+    selectedId = id;
+    if (currentView !== 'orbit') window.switchView('orbit');
+    renderPlanets();
+    renderDetail();
+    if (window.innerWidth <= 900) {
+      var dp = document.getElementById('detailPane');
+      if (dp && dp.scrollIntoView) dp.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  window.stepCluster = function(delta) {
+    var idx = 0;
+    for (var i = 0; i < CLUSTERS.length; i++) if (CLUSTERS[i].id === selectedId) idx = i;
+    var next = CLUSTERS[(idx + delta + CLUSTERS.length) % CLUSTERS.length];
+    window.selectCluster(next.id);
+  };
+
+  window.setTab = function(tab) {
+    activeTab = tab;
+    renderDetail();
+  };
+
+  function renderDetail() {
+    var pane = document.getElementById('detailPane');
+    var cl = null;
+    for (var i = 0; i < CLUSTERS.length; i++) if (CLUSTERS[i].id === selectedId) cl = CLUSTERS[i];
+    if (!cl) return;
+
+    var q = searchQuery.toLowerCase();
+    function chipsHtml(arr) {
+      return arr.map(function(item) {
+        var hl = (q && item.toLowerCase().indexOf(q) !== -1) ? ' hl' : '';
+        return '<span class="chip' + hl + '">' + item + '</span>';
+      }).join('');
+    }
+
+    var body = '';
+    if (activeTab === 'layers') {
+      var defs = [
+        ['۱. خرده‌جریان‌ها', cl.layers.subflows],
+        ['۲. شخصیت‌های محوری و بازیگران', cl.layers.figures],
+        ['۳. برندها و محصولات شاخص', cl.layers.brands],
+        ['۴. پروژه‌ها و پیشران‌های توسعه', cl.layers.projects],
+        ['۵. تعیّن‌های نهادی و ساختاری', cl.layers.institutions]
+      ];
+      body = defs.map(function(d) {
+        return '<div class="l-card"><h3>' + d[0] + '</h3><div class="chips">' + chipsHtml(d[1]) + '</div></div>';
+      }).join('');
+    } else if (activeTab === 'indicators') {
+      body = '<ul class="st-list">' + cl.indicators.map(function(t) { return '<li class="st-b">' + t + '</li>'; }).join('') + '</ul>';
+    } else {
+      body = '<ul class="st-list">' + cl.analysis.map(function(t) { return '<li class="st-b gold">' + t + '</li>'; }).join('') + '</ul>';
+    }
+
+    pane.innerHTML =
+      '<div class="dp-head">' +
+        '<div class="dp-row">' +
+          '<span class="st-badge ' + cl.tier + '">خوشه ' + cl.id + ' • ' + cl.tierLabel + '</span>' +
+          '<div class="dp-btns">' +
+            '<button onclick="stepCluster(-1)">→ قبلی</button>' +
+            '<button onclick="stepCluster(1)">بعدی ←</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dp-title"><span class="ico">' + cl.icon + '</span><div><h2>' + cl.title + '</h2><div class="dp-sub">' + cl.summaryTag + '</div></div></div>' +
+      '</div>' +
+      '<div class="dp-tabs">' +
+        '<button class="tab-btn ' + (activeTab === 'layers' ? 'active' : '') + '" onclick="setTab(\'layers\')">لایه‌های ۵گانه</button>' +
+        '<button class="tab-btn ' + (activeTab === 'indicators' ? 'active' : '') + '" onclick="setTab(\'indicators\')">شاخص‌ها و مرزها</button>' +
+        '<button class="tab-btn ' + (activeTab === 'analysis' ? 'active' : '') + '" onclick="setTab(\'analysis\')">نتایج و تحلیل</button>' +
+      '</div>' +
+      '<div class="dp-body">' + body + '</div>';
+  }
+
+  function renderMatrix() {
+    var pane = document.getElementById('matrixPane');
+    var rows = CLUSTERS.filter(matches).map(function(cl) {
+      function col(arr) { return arr.map(function(x) { return '<span class="m-tag">' + x + '</span>'; }).join(''); }
+      return '<tr>' +
+        '<td style="cursor:pointer;font-weight:800;" onclick="selectCluster(' + cl.id + ')">' + cl.icon + ' خوشه ' + cl.id + ': ' + cl.title + '<br><span class="st-badge ' + cl.tier + '" style="display:inline-block;margin-top:6px;">' + cl.tierLabel + '</span></td>' +
+        '<td>' + col(cl.layers.subflows) + '</td>' +
+        '<td>' + col(cl.layers.figures) + '</td>' +
+        '<td>' + col(cl.layers.brands) + '</td>' +
+        '<td>' + col(cl.layers.projects) + '</td>' +
+        '<td>' + col(cl.layers.institutions) + '</td>' +
+      '</tr>';
+    }).join('');
+    pane.innerHTML = '<table class="m-tbl"><thead><tr><th>خوشه</th><th>۱. خرده‌جریان‌ها</th><th>۲. شخصیت‌ها</th><th>۳. برندها</th><th>۴. پیشران‌ها</th><th>۵. تعیّن نهادی</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function renderMacro() {
+    var pane = document.getElementById('macroPane');
+    var tiersHtml = MACRO.tiers.map(function(t) {
+      var ch = t.items.map(function(name) {
+        var target = null;
+        for (var i = 0; i < CLUSTERS.length; i++) if (CLUSTERS[i].short === name) target = CLUSTERS[i];
+        return '<span class="chip" style="cursor:pointer" onclick="selectCluster(' + (target ? target.id : 7) + ')">' + (target ? target.icon : '') + ' ' + name + '</span>';
+      }).join('');
+      return '<div class="m-box" style="border-top:4px solid var(--' + t.color + ')"><h3 style="color:var(--' + t.color + ')">' + t.name + '</h3><div class="chips">' + ch + '</div><p style="font-size:0.78rem;color:var(--muted);margin-top:8px;">' + t.note + '</p></div>';
+    }).join('');
+    var pat = MACRO.patterns.map(function(p) { return '<li class="st-b gold">' + p + '</li>'; }).join('');
+    pane.innerHTML =
+      '<div class="st-hero"><h1>☀️ ' + MACRO.title + '</h1><p>' + MACRO.subtitle + '</p></div>' +
+      '<div class="macro-grid">' + tiersHtml + '</div>' +
+      '<div class="m-box"><h3 style="color:var(--gold)">۵ یافته کلان راهبردی در کل ۱۲ خوشه</h3><ul class="st-list">' + pat + '</ul></div>';
+  }
+
+  window.switchView = function(view) {
+    currentView = view;
+    var btns = document.querySelectorAll('.nav-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-view') === view);
+    }
+    document.getElementById('orbitSplit').style.display = (view === 'orbit') ? 'flex' : 'none';
+    document.getElementById('matrixPane').classList.toggle('active', view === 'matrix');
+    document.getElementById('macroPane').classList.toggle('active', view === 'macro');
+    if (view === 'matrix') renderMatrix();
+    if (view === 'macro') renderMacro();
+  };
+
+  window.setTier = function(tier) {
+    currentTier = tier;
+    var chips = document.querySelectorAll('.f-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle('active', chips[i].getAttribute('data-tier') === tier);
+    }
+    renderPlanets();
+    if (currentView === 'matrix') renderMatrix();
+  };
+
+  window.changeScale = function(d) {
+    fontScale = Math.min(1.3, Math.max(0.84, Math.round((fontScale + d) * 100) / 100));
+    document.documentElement.style.setProperty('--scale', fontScale);
+  };
+
+  window.toggleTheme = function() {
+    var h = document.documentElement;
+    var next = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    h.setAttribute('data-theme', next);
+    document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+  };
+
+  document.getElementById('searchInput').addEventListener('input', function(e) {
+    searchQuery = e.target.value.replace(/^\s+|\s+$/g, '');
+    renderPlanets();
+    renderDetail();
+    if (currentView === 'matrix') renderMatrix();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft') window.stepCluster(1);
+    if (e.key === 'ArrowRight') window.stepCluster(-1);
+  });
+
+  renderPlanets();
+  renderDetail();
+  renderMacro();
+})();
+</script>
+</body>
+</html>
