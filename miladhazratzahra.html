@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گزارش پژوهشی پیام ۲۶۵۸ — میلاد حضرت زهرا (س)، روز زن و روز مادر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #10233f;
+    --gold: #B8860B;
+    --gold-soft: #fdf6e3;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 14.5px;
+  }
+  .ltr { direction: ltr; text-align: left; font-family: 'Segoe UI', Roboto, Arial, sans-serif; unicode-bidi: embed; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #244b82 100%);
+    color: #fff;
+    padding: 26px 24px 20px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero-inner { max-width: 1320px; margin: 0 auto; }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .doc-badge {
+    display: inline-block;
+    background: rgba(184,134,11,0.22);
+    border: 1px solid #d4a62a;
+    color: #fde68a;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .doc-badge.final { background: rgba(16,185,129,0.22); border-color: #34d399; color: #d1fae5; }
+  .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; line-height: 1.4; }
+  .hero-sub { margin: 0; font-size: 13px; color: #cbd5e1; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    font-family: 'Vazirmatn', sans-serif;
+    border: 1px solid transparent;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s;
+  }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: #9a7009; }
+  .btn-light { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.22); }
+  .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+  .btn-outline:hover { background: #f8fafc; border-color: var(--navy); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+
+  /* Editor Toolbar */
+  #editorToolbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: #fef9c3;
+    border-bottom: 2px solid #ca8a04;
+    padding: 9px 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  #editorToolbar.active { display: block; }
+  .editor-bar-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+
+  /* Main wrapper */
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 50px; }
+
+  /* KPI Strip */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 10px;
+    padding: 13px 15px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+  .kpi.gold { border-top-color: var(--gold); }
+  .kpi.red { border-top-color: var(--danger); }
+  .kpi .num { font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .kpi.red .num { color: var(--danger); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Region Tabs */
+  .region-nav {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .region-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rtab {
+    font-family: 'Vazirmatn', sans-serif;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .rtab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .rtab .cnt {
+    display: inline-block;
+    background: rgba(0,0,0,0.08);
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    margin-right: 4px;
+  }
+  .rtab.active .cnt { background: var(--gold); color: #fff; }
+
+  /* Filter Toolbar */
+  .filters {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .filters input, .filters select {
+    font-family: 'Vazirmatn', sans-serif;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--text);
+  }
+  .filters input { flex: 1 1 240px; }
+
+  /* Panel Section */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--navy);
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Alert Boxes */
+  .alert-box {
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+  }
+  .alert-warn { background: #fffbeb; border: 1px solid #f59e0b; border-right: 5px solid #d97706; color: #78350f; }
+  .alert-red { background: var(--danger-bg); border: 1px solid #fca5a5; border-right: 5px solid var(--danger); color: #7f1d1d; }
+
+  /* Citation Cards */
+  .card-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-right: 5px solid var(--navy);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .card-item.pd { border-right-color: var(--danger); }
+  .card-item.ra { border-right-color: var(--teal); }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+    border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .card-id { font-weight: 800; font-size: 13px; color: var(--navy); background: #eff6ff; padding: 2px 9px; border-radius: 6px; }
+  .card-outlet { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .card-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .chip {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    background: #f1f5f9; color: #334155;
+  }
+  .badge-gold { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid #93c5fd; }
+  .badge-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid #5eead4; }
+  .badge-muted { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+  /* Two-axis Score Box */
+  .score-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+  }
+  .score-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .bars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .bar-row label { display: flex; justify-content: space-between; font-size: 11.5px; color: #334155; font-weight: 600; margin-bottom: 3px; }
+  .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--navy); border-radius: 999px; }
+  .bar-fill.gold { background: var(--gold); }
+  .subscores { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: #475569; margin-top: 8px; }
+  .score-reason { font-size: 12.5px; color: #334155; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+
+  /* 4-Part Content */
+  .part-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  @media (max-width: 820px) { .part-grid { grid-template-columns: 1fr; } }
+  .part-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: #ffffff;
+  }
+  .part-box.orig { background: #fcfcfd; }
+  .part-box.trans { background: #f0f9ff; border-color: #bae6fd; }
+  .part-lbl { font-size: 11.5px; font-weight: 700; color: var(--navy); margin-bottom: 5px; display: block; }
+  .card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9; font-size: 12px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .table-wrap { overflow-x: auto; }
+
+  /* Details Collapsible */
+  details { margin-top: 10px; }
+  summary {
+    cursor: pointer; font-weight: 700; color: var(--navy); padding: 9px 12px;
+    background: #f1f5f9; border-radius: 8px; border: 1px solid #cbd5e1;
+  }
+
+  /* Basket Floating */
+  #basketBar {
+    position: fixed; bottom: 16px; left: 16px; z-index: 800;
+    background: var(--navy-dark); color: #fff; padding: 10px 16px; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22); display: none; align-items: center; gap: 10px;
+    border: 1px solid var(--gold);
+  }
+  #basketBar.show { display: flex; }
+
+  /* Edit mode visual highlight */
+  body.editing-on [contenteditable="true"] {
+    outline: 1.5px dashed #ca8a04;
+    background: rgba(254, 249, 195, 0.35);
+    border-radius: 4px;
+    padding: 1px 3px;
+  }
+  body.readonly-published .edit-only { display: none !important; }
+
+  /* Print A4 */
+  @media print {
+    body { background: #fff; font-size: 11px; }
+    .hero-actions, .region-nav, .filters, #editorToolbar, #basketBar, .no-print, .edit-only { display: none !important; }
+    .card-item { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border-color: #cbd5e1; }
+    .section-card { break-inside: avoid; box-shadow: none; }
+    @page { size: A4 portrait; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<div id="editorToolbar" class="edit-only">
+  <div class="editor-bar-inner">
+    <div>
+      <strong>حالت ویرایش کامل فعال است</strong> — روی هر متن، تیتر، ترجمه یا توضیح امتیاز کلیک و ویرایش کنید (ذخیره خودکار آفلاین در مرورگر).
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-sm btn-outline" onclick="resetEdits()">بازگردانی به نسخه اولیه</button>
+      <button class="btn btn-sm btn-gold" onclick="exportPublishedHtml()">دانلود نسخه نهایی انتشار (فقط‌خواندنی)</button>
+      <button class="btn btn-sm btn-danger" onclick="toggleEditMode()">پایان ویرایش</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <span id="statusBadge" class="doc-badge">پیش‌نویس پژوهشی تعاملی — قابل ویرایش</span>
+        <h1 class="editable-text">گزارش پژوهشی رصد جهانی پیام ۲۶۵۸: میلاد حضرت زهرا (س)، روز زن و روز مادر</h1>
+        <p class="hero-sub editable-text">انتشار پیام: ۹ آذر ۱۴۰۵ (۲۰۲۶/۱۱/۳۰) | بازه رصد: ۲۰۲۶/۱۱/۲۹ تا ۲۰۲۶/۱۲/۳۰ | پوشش ۱۵۳ دامنه پایه در ۷ منطقه + موج ۳ + ممیزی ۴ فایل n8n</p>
+      </div>
+      <div class="hero-actions no-print">
+        <button id="fullEditToggleBtn" class="btn btn-gold edit-only" onclick="toggleEditMode()">ویرایش کل گزارش</button>
+        <button class="btn btn-light edit-only" onclick="exportPublishedHtml()">دانلود نسخه نهایی انتشار</button>
+        <button class="btn btn-light" onclick="exportCurrentRegionWord()">خروجی Word منطقه</button>
+        <button class="btn btn-light" onclick="window.print()">چاپ / PDF (A4)</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KPI Strip -->
+  <section class="kpi-row">
+    <div class="kpi"><div class="num">۱۵۳</div><div class="lbl">دامنه پایه ممیزی‌شده (۷ منطقه)</div></div>
+    <div class="kpi gold"><div class="num">۱۶</div><div class="lbl">فیش معتبر تأییدشده (۴بخشی)</div></div>
+    <div class="kpi"><div class="num">۱۲</div><div class="lbl">رسانه/کشف تازه موج ۳</div></div>
+    <div class="kpi red"><div class="num">۲ + ۱</div><div class="lbl">لینک مسدود (۲ هشدار قرمز + ۱ جبران‌شده)</div></div>
+    <div class="kpi red"><div class="num">۵۰ از ۵۰</div><div class="lbl">مقاله ردشده n8n (خطای کلیدواژه قدیمی)</div></div>
+    <div class="kpi"><div class="num">۶</div><div class="lbl">منطقه دارای بازتاب معتبر (عبری: ۰)</div></div>
+  </section>
+
+  <!-- n8n Technical Audit Note -->
+  <div class="alert-box alert-warn editable-text">
+    <strong>یادداشت ممیزی فنی اجرای n8n (نسخه v3.6-CleanQuery-7Regions-153):</strong>
+    در بررسی کامل ۴ فایل پیوست‌شده n8n، مشخص شد در فیلد <span class="ltr">query_used</span> تمامی فایل‌ها، کلیدواژه‌های قدیمی پیام <strong>۲۶۸۰</strong> («وحدت اسلامی»، «همبستگی ملی»، «انسجام»، «شهید/شهدا»، «جنگ شناختی») به جای کلیدواژه‌های پیام ۲۶۵۸ (میلاد حضرت زهرا سلام‌الله‌علیها، روز زن و روز مادر) باقی مانده است. از این رو، تمام <strong>۵۰ رکورد</strong> برگشتی n8n (شامل <strong>۳۹ مقاله استخراج‌شده</strong> و <strong>۱۱ مورد مسدود کلادفلر</strong> در موضوعات اجلاسیه اهل سنت، رد مرجعیت، روز پدر، هفته بسیج، وزارت اطلاعات، عراق/لبنان و هرمز) به‌صورت برنامه‌نویسانه بررسی و به دلیل عدم ارتباط واقعی با پیام ۲۶۵۸ <strong>صریحاً رد شدند</strong> و در آمار فیش‌های معتبر افزوده نشدند.
+  </div>
+
+  <!-- Region Selector & Per-Region Export -->
+  <div class="region-nav no-print">
+    <div class="region-tabs" id="regionTabs"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn btn-sm btn-outline" onclick="exportCurrentRegionWord()">خروجی Word (.doc) همین منطقه</button>
+      <button class="btn btn-sm btn-outline" onclick="window.print()">خروجی PDF (چاپ A4)</button>
+    </div>
+  </div>
+
+  <!-- Combined Filters -->
+  <div class="filters no-print">
+    <input type="text" id="searchInput" placeholder="جست‌وجو در عنوان، نام رسانه، ترجمه فارسی، نقل‌قول اصلی یا مضمون..." oninput="renderCards()">
+    <select id="stanceFilter" onchange="renderCards()">
+      <option value="">همه گرایش‌ها</option>
+      <option value="معارض">معارض / منتقد رادیکال</option>
+      <option value="مستقل">مستقل / خنثی</option>
+      <option value="هم‌راستا">هم‌راستا / تبیینی</option>
+      <option value="رسمی">رسانه رسمی برون‌مرزی ایران</option>
+    </select>
+    <select id="qualFilter" onchange="renderCards()">
+      <option value="">همه سطوح اثرگذاری</option>
+      <option value="موج‌ساز و اثرگذار">موج‌ساز و اثرگذار</option>
+      <option value="قابل استناد قوی">قابل استناد قوی</option>
+      <option value="تکمیلی">تکمیلی</option>
+      <option value="کم‌اثر">کم‌اثر</option>
+    </select>
+    <button class="btn btn-sm btn-outline" id="compareToggle" onclick="toggleCompare()">نمایش مقایسه‌ای دوسطحی</button>
+  </div>
+
+  <!-- Cards Container -->
+  <section class="section-card">
+    <div class="section-title">
+      <span>فیش‌های کامل استنادی ۴بخشی (<span id="visibleCount">۱۶</span> مورد)</span>
+      <span style="font-size:12px;color:#64748b;font-weight:500;">عناوین کاملاً توصیفی فارسی و بدون کد خام مضمون</span>
+    </div>
+    <div id="cardsContainer"></div>
+  </section>
+
+  <!-- Theme Weighting Matrix -->
+  <section class="section-card">
+    <h2 class="section-title">ماتریس وزن‌سنجی مضامین (عناوین توصیفی فارسی بدون کد خام)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>عنوان توصیفی مضمون</th>
+            <th>تعداد فیش متصل</th>
+            <th>مناطق هم‌صدا</th>
+            <th>وزن تجمیعی</th>
+            <th>سهم وزنی</th>
+            <th>سطح اولویت راهبردی</th>
+          </tr>
+        </thead>
+        <tbody id="themesTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Red Alerts -->
+  <section class="section-card">
+    <h2 class="section-title" style="color:#b91c1c;">جدول هشدار قرمز (لینک‌های مسدود و راستی‌آزمایی‌نشده — بدون جعل نقل‌قول)</h2>
+    <div class="alert-box alert-red">
+      هیچ نقل‌قول یا تحلیلی از لینک‌های مسدودشده ساخته نشده است. این موارد صرفاً برای شفافیت کامل و بررسی دستی تیم تحریریه ثبت شده‌اند.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>منطقه</th>
+            <th>رسانه</th>
+            <th>تاریخ</th>
+            <th>عنوان و لینک</th>
+            <th>وضعیت دسترسی</th>
+            <th>یادداشت ممیزی</th>
+          </tr>
+        </thead>
+        <tbody id="redAlertsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- n8n Detailed Audit Table -->
+  <section class="section-card">
+    <h2 class="section-title">جدول ممیزی ۴ فایل پیوست‌شده n8n (علت رد ۵۰ رکورد)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>نام فایل n8n</th>
+            <th>مناطق</th>
+            <th>دامنه بررسی‌شده</th>
+            <th>استخراج‌شده</th>
+            <th>مسدود کلادفلر</th>
+            <th>تأییدشده پیام ۲۶۵۸</th>
+            <th>ردشده</th>
+            <th>نمونه کوئری اشتباه باقی‌مانده (پیام ۲۶۸۰)</th>
+          </tr>
+        </thead>
+        <tbody id="n8nAuditBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 153 Baseline Domains Collapsible -->
+  <section class="section-card">
+    <h2 class="section-title">ممیزی پوشش ۱۵۳ دامنه پایه در ۷ منطقه + کشفیات موج ۳</h2>
+    <div class="table-wrap" style="margin-bottom:12px;">
+      <table>
+        <thead>
+          <tr>
+            <th>کد</th>
+            <th>نام منطقه</th>
+            <th>دامنه پایه</th>
+            <th>مقاله معتبر</th>
+            <th>کشف موج ۳</th>
+            <th>لینک مسدود</th>
+            <th>پیام دیگر / پالایش‌شده</th>
+            <th>بدون پوشش</th>
+          </tr>
+        </thead>
+        <tbody id="regionSummaryBody"></tbody>
+      </table>
+    </div>
+    <details>
+      <summary>مشاهده جدول کامل تک‌تک ۱۵۳ دامنه پایه (باز/بسته‌شدنی)</summary>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr><th>#</th><th>منطقه</th><th>دامنه</th><th>نام رسانه</th><th>لایه/موج</th><th>وضعیت</th><th>تعداد مقاله</th></tr>
+          </thead>
+          <tbody id="baselineTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>مشاهده جدول کشفیات موج ۳ (Wave 3)</summary>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr><th>#</th><th>منطقه</th><th>دامنه</th><th>نام رسانه</th><th>وضعیت</th><th>تعداد مقاله</th></tr>
+          </thead>
+          <tbody id="wave3TableBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</main>
+
+<div id="basketBar" class="no-print">
+  <span>سبد فیش‌های منتخب: <strong id="basketCount">۰</strong> مورد</span>
+  <button class="btn btn-sm btn-gold" onclick="copyBasket()">کپی همه</button>
+  <button class="btn btn-sm btn-light" onclick="clearBasket()">پاک‌کردن</button>
+</div>
+
+<script>
+const CARDS = [{"id": "C-01", "region": "PD", "region_fa": "برون‌مرزی و معاند", "outlet": "ایران‌اینترنشنال (یوتیوب رسمی — گفت‌وگو با رضا علیجانی)", "domain": "youtube.com / iranintl.com", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "فارسی (گفت‌وگوی تحلیلی)", "stance": "معارض / منتقد رادیکال", "layer": "پایه (کانال رسمی)", "url": "https://www.youtube.com/watch?v=tp6jlqUlpAY", "title": "مجتبی خامنه‌ای از زنان خواست با الگو گرفتن از دختر پیامبر اسلام از حکومت حراست کنند", "cred": 2, "concession": 2, "cross": 6, "amp": 3, "qual_label": "موج‌ساز و اثرگذار", "qual_class": "badge-gold", "score_reason": "تنها پوشش تحلیلی جریان معارض با واکنش مستقیم به محورهای فرهنگی و سیاسی پیام؛ بازنشر هم‌زمان در تلگرام رسمی با بیش از ۵۳ هزار بازدید و نسخه انگلیسی مسدودشده باعث ضریب موج‌سازی بالا شده است.", "themes": ["تقابل الگوی فاطمی با سبک زندگی غربی", "نقد امنیتی‌سازی حوزه زنان از سوی اپوزیسیون", "نقش اجتماعی زن در کنار محوریت مادری"], "editorial_role": "رصد چارچوب‌بندی جریان معارض: تمرکز بر تقلیل مفهوم «جنگ تمدنی و شناختی» به «برخورد امنیتی» و بازخوانی تنش میان محوریت مادری و مشارکت اجتماعی زنان.", "quote_orig": "«بخش فرهنگیش خب غلوآمیزترین نگاه در فرهنگ شیعه رو داره بازتاب میده... در بخش فرهنگیش اساساً میگه این توطئه دشمن است که سبک زندگی غربی رو سوخته و این حرفا رو میخواد تبلیغ بکنه... تعارضش اینه از یه طرف میگه وظیفه اصلی شما مادریه. از یه طرف اینا خب اومدن تو اجتماع.»", "translation_fa": "متن اصلی به زبان فارسی (نسخه پیاده‌سازی‌شده از گزارش ویدئویی ۴:۵۰ دقیقه‌ای در یوتیوب رسمی ایران‌اینترنشنال، ۳۷۰۰ بازدید و ۱۹ پسند): مصاحبه‌شونده ادعا می‌کند پیام در بخش فرهنگی به دنبال طرح الگوی غلوآمیز است و در بخش سیاسی نگاه امنیتی به اعتراضات زنان و گرانی دارد، و میان تأکید پیام بر مادری و حضور اجتماعی زنان تناقض می‌بیند.", "merge_note": "نسخه وب همین ویدئو (ott_db996cb9f72048fc8a5629ad3486177e) با خطای دسترسی مواجه است و با این نسخه یوتیوب جبران شده است.", "tactic": "برچسب‌زنی امنیتی به پیام فرهنگی و دوقطبی‌سازی «مادری» در برابر «حضور اجتماعی زن»", "base_mult": 4, "total_score": 13}, {"id": "C-02", "region": "PD", "region_fa": "برون‌مرزی و معاند", "outlet": "کانال تلگرام ایران‌اینترنشنال (@Iranintltv)", "domain": "t.me/s/Iranintltv", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "فارسی (خبر کوتاه تلگرامی)", "stance": "معارض / منتقد رادیکال", "layer": "پایه (کانال غیر‌وب تأییدشده)", "url": "https://t.me/s/Iranintltv?before=369350", "title": "پست کانال رسمی تلگرام ایران‌اینترنشنال درباره پیام روز مادر مجتبی خامنه‌ای", "cred": 2, "concession": 2, "cross": 5, "amp": 3, "qual_label": "موج‌ساز و اثرگذار", "qual_class": "badge-gold", "score_reason": "دارای ۵۳.۷ هزار بازدید مستند در تلگرام رسمی ایران‌اینترنشنال و توزیع گسترده عبارت کلیدی «سبک سوخته زندگی غربی» در فضای فارسی‌زبان برون‌مرزی.", "themes": ["تقابل الگوی فاطمی با سبک زندگی غربی", "بازتولید رسانه‌ای در کانال‌های تلگرامی معارض"], "editorial_role": "سند توزیع سریع خبری در کانال‌های غیر‌وب معارض که دو گزاره پیام (مقابله با سبک سوخته غربی و تضعیف جایگاه مادری) را به‌عنوان تیتر اصلی برجسته کرده است.", "quote_orig": "«مجتبی خامنه‌ای در پیامی به مناسبت سالروز تولد فاطمه، دختر پیامبر اسلام، و روز مادر در تقویم جمهوری‌اسلامی گفت دشمنان در تلاش بوده‌اند فرهنگ اسلامی را با آنچه او «سبک سوخته زندگی غربی» خواند، جایگزین کنند. او گفت دشمنان جمهوری اسلامی به‌دنبال تضعیف جایگاه مادری برای زنان ایران‌اند.»", "translation_fa": "متن اصلی فارسی (منتشرشده ساعت ۰۶:۱۷ روز ۹ آذر ۱۴۰۵ با ۵۳٬۷۰۰ بازدید): انتقال مستقیم دو محور محوری پیام یعنی نفی «سبک سوخته زندگی غربی» و هشدار نسبت به تضعیف جایگاه مادری، همراه با ارجاع به گفت‌وگوی رضا علیجانی.", "merge_note": "مرتبط با ویدئوی C-01؛ به‌عنوان شاهد مستقل میزان نفوذ مخاطب (۵۳.۷ هزار بازدید تلگرامی) ثبت شده است.", "tactic": "گزینش تقابلی عبارات پیام و پیوند زدن آن با تفسیر تحلیلی مخالف", "base_mult": 4, "total_score": 12}, {"id": "C-03", "region": "RA", "region_fa": "محور مقاومت", "outlet": "جنوبیه لبنان", "domain": "janoubia.com", "date": "2026-12-02", "jalali": "۱۴۰۵/۰۹/۱۱", "lang": "عربی", "stance": "مستقل / منتقد", "layer": "پایه", "url": "https://janoubia.com/2026/12/02/%D8%A7%D9%84%D8%B5%D8%AD%D9%81-%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D8%B3%D8%AA%D9%86%D9%81%D8%A7%D8%B1-%D8%AE%D8%A7%D9%85%D9%86%D8%A6%D9%8A-%D9%84%D9%85%D9%88%D8%A7%D8%AC/", "title": "الصحف الإيرانية: استنفار خامنئي لمواجهة «الحرب الحضارية» وتلويح بضرب الاقتصاد الأميركي وسط انقسام داخلي حول التفاوض", "cred": 2, "concession": 2, "cross": 6, "amp": 2, "qual_label": "موج‌ساز و اثرگذار", "qual_class": "badge-gold", "score_reason": "رسانه پایه لبنانی مستقل که انعکاس پیام ۲۶۵۸ در ۵ روزنامه اصلی ایران (کیهان، جام‌جم، اطلاعات، فرهیختگان و همشهری) را جمع‌بندی و به خواننده عرب‌زبان منتقل کرده است.", "themes": ["جنگ تمدنی و شناختی فراتر از نبرد نظامی", "توازن خانواده و حضور اجتماعی زن", "بازتاب مطبوعاتی داخل ایران در منطقه"], "editorial_role": "مرور تطبیقی مطبوعات ایران برای مخاطب لبنانی؛ برجسته‌سازی مفهوم «الحرب الحضارية» و نقل پیشنهادهای سیاستی–قانونی برای حمایت هم‌زمان از نقش خانوادگی و اجتماعی زنان.", "quote_orig": "احتلت رسالة المرشد الأعلى مجتبى خامنئي والتي تدعو إلى تعبئة مجتمعية شاملة لمواجهة الحرب الحضارية والإعلامية، صدارة الصحف الإيرانية الصادرة الثلاثاء 1 ديسمبر... وفي حوار إلى صحيفة «فرهيختكان» الأصولية، أبرزت أمينة هيئة توجيه المرأة والأسرة في الحوزة العلمية معصومة ظهيري، أهمية جمع رسالة المرشد المتوازن للجمع المتوازن بين الأسرة والحضور الاجتماعي بمنأى عن النماذج الشرقية والغربية... بدوره دعا رئيس منظمة الثقافة والاتصالات الإسلامية محمدمهدي إيماني‌پور، في مقال بصحيفة «همشهري»، إلى إعادة النظر في السياسات التشريعية لدعم المرأة في الجمع بين دورها الأسري ومشاركتها العامة ومواجهة الحرب الناعمة الغربية.", "translation_fa": "پیام رهبر معظم، مجتبی خامنه‌ای، که خواستار بسیج همه‌جانبه اجتماعی برای مقابله با جنگ تمدنی و رسانه‌ای است، در صدر روزنامه‌های ایرانی سه‌شنبه ۱۰ آذر قرار گرفت... در گفت‌وگو با روزنامه فرهیختگان، معصومه ظهیری، دبیر ستاد راهبری زن و خانواده حوزه علمیه، اهمیت جمع متوازن پیام رهبری میان خانواده و حضور اجتماعی به دور از الگوهای شرقی و غربی را برجسته کرد... همچنین محمدمهدی ایمانی‌پور، رئیس سازمان فرهنگ و ارتباطات اسلامی، در همشهری خواستار بازنگری در سیاست‌های تقنینی برای حمایت از زن در جمع بین نقش خانوادگی و مشارکت عمومی و مقابله با جنگ نرم غرب شد.", "merge_note": "بازتاب مستقل یک منبع پایه در لبنان از پوشش مطبوعاتی داخلی ایران.", "tactic": "قاب‌بندی امنیتی–مطبوعاتی و هم‌نشینی پیام فرهنگی با تیترهای اقتصادی و دیپلماتیک", "base_mult": 4, "total_score": 12}, {"id": "C-04", "region": "PG", "region_fa": "خلیج فارس و جهان عرب", "outlet": "إضآءات عربی", "domain": "ida2at.org", "date": "2026-12-01", "jalali": "۱۴۰۵/۰۹/۱۰", "lang": "عربی", "stance": "هم‌راستا / تحلیلی فکری", "layer": "موج ۳", "url": "https://ida2at.org/article/132769-%D8%A7%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A6%D9%8A-%D9%88%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9-%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D9%81%D9%8A-%D8%A3%D8%A8%D8%B9%D8%A7%D8%AF-%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%A2%D9%8A%D8%A9-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF-%D9%85%D8%AC%D8%AA%D8%A8%D9%89-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D9%86%D8%A6%D9%8A", "title": "النموذج الفاطمي وبناء الحضارة: قراءة في أبعاد رسالة آية الله السيد مجتبى الخامنئي", "cred": 2, "concession": 1, "cross": 6, "amp": 1, "qual_label": "قابل استناد قوی", "qual_class": "badge-blue", "score_reason": "تنها تحلیل عمیق و ساختاری در حوزه عربی خلیج فارس که پیام را نه یک تبریک مناسبتی، بلکه یک «سند فکری و تمدنی» با محوریت تکامل نقش‌ها و ابتکار تهاجمی در جنگ شناختی صورت‌بندی کرده است.", "themes": ["تمدن‌سازی نوین اسلامی–ایرانی", "جنگ تمدنی و شناختی فراتر از نبرد نظامی", "نقش اجتماعی زن در کنار محوریت مادری", "نقش منبر دینی و هیئت‌ها"], "editorial_role": "تحلیل محتوایی پنج‌بُعدی از پیام برای مخاطب نخبگانی عرب: از جایگاه روحانی حضرت زهرا(س) تا گذار از موضع دفاعی به ابتکار فکری و فرهنگی در جنگ شناختی.", "quote_orig": "تأتي رسالة قائد الثورة الإسلامية آية الله السيد مجتبى الخامنئي لتشكّل وثيقة فكرية ودعوية تتجاوز حدود التهنئة التقليدية بالمناسبات الدينية... في شقها الاستشرافي، تضع الرسالة الصراع الراهن في إطاره الحضاري والمعرفي والثقافي والإعلامي، معتبرةً أن هذه المواجهة لا تقل أهمية عن المواجهات العسكرية. وتدعو الرسالة إلى الانتقال من موقع الدفاع إلى المبادرة الفكرية والثقافية، عبر توضيح حقائق الدين والثورة وقضايا المقاومة، ومواجهة نقاط الضعف المعرفية والثقافية لدى الخصوم.", "translation_fa": "پیام رهبر انقلاب اسلامی، آیت‌الله سید مجتبی خامنه‌ای، سند فکری و تبلیغی است که از مرزهای تبریک سنتی مناسبت‌های دینی فراتر می‌رود... در بخش آینده‌نگر خود، این پیام نبرد کنونی را در چارچوب تمدنی، معرفتی، فرهنگی و رسانه‌ای قرار می‌دهد و این رویارویی را دست‌کم به اندازه نبردهای نظامی مهم می‌داند. پیام دعوت می‌کند که از موضع دفاعی به ابتکار فکری و فرهنگی منتقل شویم؛ از راه تبیین حقایق دین، انقلاب و مسائل مقاومت، و مقابله با نقاط ضعف معرفتی و فرهنگی دشمنان.", "merge_note": "یگانه خروجی معتبر منطقه PG در رصد مستقیم (کشف موج ۳).", "tactic": "بازخوانی فکری–راهبردی و تبدیل پیام مناسبتی به مانیفست تمدنی", "base_mult": 2, "total_score": 9}, {"id": "C-05", "region": "EA", "region_fa": "اوراسیا و شرق", "outlet": "حورسدا خبر (ترکیه)", "domain": "hurseda.net", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "ترکی", "stance": "اسلام‌گرا / هم‌راستا", "layer": "موج ۳", "url": "https://hurseda.net/dunya/278152-ayetullah-hamaney-den-kadinlar-gunu-mesaji.html", "title": "Ayetullah Hamaney'den “Kadınlar Günü” mesajı", "cred": 2, "concession": 1, "cross": 6, "amp": 1, "qual_label": "قابل استناد قوی", "qual_class": "badge-blue", "score_reason": "بازتاب دقیق به زبان ترکی در یکی از پایگاه‌های پرمخاطب دینی ترکیه با اشاره صریح به حضور زنان در «جنگ ۴۰ روزه» و معرفی الگوی زن مسلمان.", "themes": ["تمدن‌سازی نوین اسلامی–ایرانی", "دفاع مقدس سوم و جنگ ۴۰ روزه", "معرفی الگوی زن مسلمان به جهان"], "editorial_role": "ترجمه و انعکاس بخش‌های تمدنی و دفاعی پیام به مخاطب ترک‌زبان همراه با ذکر مناسبت ۲۰ جمادی‌الثانی و جنگ ۴۰ روزه.", "quote_orig": "Ayetullah Hamaney, İran'da Kadın ve Anneler Günü olarak kutlanan Hz. Fatıma'nın (s.a) doğum gününü İran halkına özellikle kadınlara tebrik etti. Hazreti Fatıma'nın, tüm kadın ve erkekler için bir rol model olduğunu belirten Ayetullah Hamaney, \"İran'da kadın ve kız çocuklarının Hazreti Fatıma için gösterdiği ilgi, parlak bir İran geleceğinin inşasında eşsiz ve belirleyici bir rol oynamaktadır. İslam medeniyetinin yeni kalesini fethetmeyi hedefleyen, gelişmiş ve güçlü bir İran; ancak bu yolla mümkün olacaktır” dedi.", "translation_fa": "آیت‌الله خامنه‌ای، سالروز میلاد حضرت زهرا(س) را که در ایران به عنوان روز زن و مادر گرامی داشته می‌شود به ملت ایران و به‌ویژه زنان تبریک گفت. وی با بیان اینکه حضرت زهرا(س) الگویی برای همه زنان و مردان است، افزود: «توجه زنان و دختران ایران به حضرت فاطمه نقش بی‌بدیل و تعیین‌کننده‌ای در ساخت آینده روشن ایران دارد. ایرانی پیشرفته و قدرتمند که فتح قله‌های نوین تمدن اسلامی را هدف قرار داده است، تنها از این مسیر ممکن خواهد بود.»", "merge_note": "منبع مستقل ترک‌زبان (از افیون استار خبر به دلیل مسدودیت لینک تفکیک شده است).", "tactic": "انتقال مستقیم متن با برجسته‌سازی پیوند زن مسلمان و دفاع در جنگ ۴۰ روزه", "base_mult": 2, "total_score": 9}, {"id": "C-06", "region": "EA", "region_fa": "اوراسیا و شرق", "outlet": "مدرن دات ای‌زد (آذربایجان)", "domain": "modern.az", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "انگلیسی (رسانه جمهوری آذربایجان)", "stance": "خبری خنثی / همسایه", "layer": "موج ۳", "url": "https://modern.az/en/world/856262/mojtaba-khamenei-congratulated-the-people-of-iran/", "title": "Mojtaba Khamenei congratulated the people of Iran", "cred": 2, "concession": 1, "cross": 5, "amp": 1, "qual_label": "تکمیلی", "qual_class": "badge-teal", "score_reason": "بازتاب خبری کوتاه و رسمی در یک رسانه همسایه قفقاز جنوبی (آذربایجان) با استناد به ایرنا؛ ارزش آن بیشتر در نشان دادن نفوذ جغرافیایی خبر در همسایگی ایران است.", "themes": ["تقارن میلاد حضرت زهرا(س) و امام خمینی(ره)", "پوشش خبری خنثی در همسایگان"], "editorial_role": "گزارش خبری مختصر در پیرامون قفقاز؛ تنها مورد منطقه‌ای که تقارن این روز با سالروز ولادت امام خمینی(ره) را در لید خبر حفظ کرده است.", "quote_orig": "Iran's supreme religious leader, Ayatollah Seyyed Mojtaba Hosseini Khamenei, congratulated the people of Iran on the occasion of Mother's and Women's Day. Modern.az reports that IRNA disseminated information about this. Khamenei addressed a message on the occasion of the birth of Fatimeyi-Zahra, the daughter of Prophet Muhammad, and conveyed his congratulations to the people of Iran, Muslims of the world, and especially women. The supreme religious leader also expressed his congratulations on the occasion of the birth anniversary of Ayatollah Ruhollah Khomeini, the founder of the Islamic Republic of Iran.", "translation_fa": "رهبر مذهبی عالی ایران، آیت‌الله سید مجتبی حسینی خامنه‌ای، روز مادر و روز زن را به مردم ایران تبریک گفت. مدرن.ای‌زد گزارش می‌دهد که ایرنا این خبر را منتشر کرده است. خامنه‌ای پیامی به مناسبت میلاد فاطمه زهرا، دختر پیامبر اسلام، صادر کرد و تبریک خود را به مردم ایران، مسلمانان جهان و به‌ویژه زنان ابلاغ کرد. وی همچنین سالروز ولادت آیت‌الله روح‌الله خمینی، بنیان‌گذار جمهوری اسلامی ایران را تبریک گفت.", "merge_note": "بازنشر موج ۳ به نقل از خبرگزاری ایرنا در جمهوری آذربایجان.", "tactic": "پوشش خبری خنثی و کوتاه بدون ورود به بحث‌های تمدنی و جنگ شناختی", "base_mult": 2, "total_score": 8}, {"id": "C-07", "region": "EU", "region_fa": "اروپا", "outlet": "پورتال حجج (بخش فرانسوی)", "domain": "hajij.com", "date": "2026-12-01", "jalali": "۱۴۰۵/۰۹/۱۰", "lang": "فرانسوی", "stance": "هم‌راستا / تبیینی بین‌المللی", "layer": "موج ۳", "url": "https://hajij.com/fr/articles/political-articles-analysis/item/21030-les-femmes-jouent-un-role-cle-dans-l-avenir-de-l-iran-extraits-du-message-du-leader-a-l-occasion-de-la-journee-de-la-femme", "title": "« Les femmes jouent un rôle clé dans l'avenir de l'Iran » : extraits du message du Leader à l'occasion de la Journée de la Femme", "cred": 1, "concession": 1, "cross": 6, "amp": 1, "qual_label": "تکمیلی", "qual_class": "badge-teal", "score_reason": "یگانه بازتاب استخراج‌شده در حوزه زبانی اروپا (فرانسوی)؛ نشان‌دهنده شکاف کامل پوشش پیام در رسانه‌های جریان اصلی و اندیشکده‌های اروپایی است.", "themes": ["تمدن‌سازی نوین اسلامی–ایرانی", "جنگ تمدنی و شناختی فراتر از نبرد نظامی", "دفاع مقدس سوم و جنگ ۴۰ روزه"], "editorial_role": "معرفی چکیده پیام به مخاطب فرانسوی‌زبان با تمرکز بر جایگاه محوری مادری، قدرت «مدل فاطمی» در جنگ ۴۰ روزه و ابعاد تمدنی و رسانه‌ای تقابل.", "quote_orig": "L'Ayatollah Khamenei a déclaré que les femmes et les jeunes filles iraniennes occupent un rôle irremplaçable dans la construction d'un Iran fort et développé, capable d'atteindre les sommets d'une nouvelle civilisation islamo-iranienne... Le Leader a également rendu hommage au rôle des femmes iraniennes lors de la troisième Défense sacrée, de la guerre de 40 jours et de ses suites, affirmant que leur présence et leur détermination témoignaient de la force du « modèle fatimid ».", "translation_fa": "آیت‌الله خامنه‌ای اعلام کرد که زنان و دختران ایرانی نقشی بی‌جایگزین در ساخت ایرانی قوی و توسعه‌یافته و قادر به دستیابی به قله‌های تمدن نوین اسلامی–ایرانی ایفا می‌کنند... رهبر انقلاب همچنین از نقش زنان ایرانی در جریان دفاع مقدس سوم، جنگ ۴۰ روزه و پیامدهای آن تجلیل کرد و اظهار داشت حضور و عزم آنان نشان‌دهنده قدرت «الگوی فاطمی» است.", "merge_note": "یگانه پوشش اروپایی معتبر (هیچ اندیشکده یا رسانه جریان اصلی اروپایی به پیام نپرداخت).", "tactic": "ترجمه وفادار با برجسته‌سازی مفهوم «الگوی فاطمی» در جنگ ۴۰ روزه", "base_mult": 1, "total_score": 8}, {"id": "C-08", "region": "RA", "region_fa": "محور مقاومت", "outlet": "شفقنا عربی", "domain": "ar.shafaqna.com", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "عربی", "stance": "هم‌راستا / خبری–مذهبی", "layer": "پایه", "url": "https://ar.shafaqna.com/AR/608397/", "title": "المرشد الإيراني: النساء والفتيات والأمهات هنّ محور ارتقاء إيران والإسلام", "cred": 2, "concession": 1, "cross": 6, "amp": 1, "qual_label": "قابل استناد قوی", "qual_class": "badge-blue", "score_reason": "منبع پایه معتبر شیعی در منطقه RA که ترجمه دقیق عربی پیام را با تأکید بر برتری راهبردی جنگ تمدنی و شناختی بر جنگ نظامی منتشر کرده است.", "themes": ["جنگ تمدنی و شناختی فراتر از نبرد نظامی", "نقش اجتماعی زن در کنار محوریت مادری", "نقش منبر دینی و هیئت‌ها"], "editorial_role": "مرجع خبری دقیق عربی برای انتقال محور «زنان، دختران و مادران به‌عنوان کانون ارتقای ایران و اسلام».", "quote_orig": "اليوم، تُشكّل الفتيات والنساء والأمّهات في الأُسَر، والخطباء والمدّاحون والذاكرون في المساجد والهيئات والمجالس... كلٌّ منهم، مركزًا للارتقاء بإيران والإسلام والثورة في الحرب الحضارية والإدراكية والمعنوية والثقافية والدعائية والإعلامية مع مستكبري العالم وشياطينه، وهي حرب يمكن القول إنّها قد تكون أهمّ وأكثر استراتيجيةً وجوهريةً من الحرب العسكرية.", "translation_fa": "امروز دختران، زنان و مادران در خانواده‌ها، و خطیبان، مداحان و ذاکران در مساجد، هیئت‌ها و مجالس... هر یک کانونی برای ارتقای ایران، اسلام و انقلاب در جنگ تمدنی، شناختی، معنوی، فرهنگی، تبلیغی و رسانه‌ای با مستکبران و شیاطین عالم هستند؛ جنگی که می‌توان گفت چه بسا مهم‌تر، راهبردی‌تر و بنیادین‌تر از جنگ نظامی باشد.", "merge_note": "منبع پایه RA با متن عربی کامل و منطبق با محورهای اصلی پیام ۲۶۵۸.", "tactic": "انتقال دقیق ترجمه رسمی عربی با تیتر محوریت زنان", "base_mult": 2, "total_score": 9}, {"id": "C-09", "region": "RA", "region_fa": "محور مقاومت", "outlet": "شبکه المعارف الإسلامية لبنان", "domain": "almaaref.org.lb", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "عربی", "stance": "هم‌راستا / محور مقاومت", "layer": "موج ۳", "url": "https://almaaref.org.lb/post/22982/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D9%82%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9%D8%8C-%D8%A2%D9%8A%D8%A9-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF-%D9%85%D8%AC%D8%AA%D8%A8%D9%89-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D9%86%D8%A6%D9%8A%D8%8C-%D8%A8%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D9%88%D9%84%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D9%91%D8%AF%D8%A9-%D8%A7%D9%84%D8%B2%D9%91%D9%87%D8%B1%D8%A7%D8%A1-%D8%B3%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D9%84%D9%87", "title": "رسالة قائد الثورة الإسلامية، آية الله السيد مجتبى الخامنئي، بمناسبة ولادة السيّدة الزّهراء سلام الله عليها، يوم المرأة وعيد الأمّ", "cred": 2, "concession": 1, "cross": 5, "amp": 1, "qual_label": "تکمیلی", "qual_class": "badge-teal", "score_reason": "بازنشر کامل متن عربی در شبکه فرهنگی–مذهبی المعارف لبنان؛ بخش عمده متن با اسلام‌اصیل و نهج‌الولایه هم‌ریشه است.", "themes": ["تقارن میلاد حضرت زهرا(س) و روز زن/مادر", "جنگ تمدنی و شناختی فراتر از نبرد نظامی", "نقش منبر دینی و هیئت‌ها"], "editorial_role": "مرجعیت دینی–فرهنگی متن کامل پیام در زیست‌بوم فرهنگی مقاومت در لبنان.", "quote_orig": "وإنّ الاقتران الواعي بين يوم المرأة ويوم الأم ومولد الشخصية التي تُعدّ سيّدة نساء العالمين... يشكّل خريطة الطريق للمجتمع في مسيرته نحو التمثّل بالنهج الفاطمي... وأهمُّ ركنٍ في ذلك كلّه هو دورُ الأمومة الذي لا بديل منه.", "translation_fa": "همزمانی هوشمندانه روز زن و روز مادر با میلاد شخصیتی که سرور زنان دو عالم است، نقشه راه جامعه را در مسیر الگوگیری از سیره فاطمی شکل می‌دهد و مهم‌ترین رکن همه این‌ها، نقش بی‌جایگزین مادری است.", "merge_note": "بازنشر کامل عربی؛ هم‌ریشه با C-11 و C-12 (برای جلوگیری از دوباره‌شماری در وزن‌دهی تجمیع شده‌اند).", "tactic": "انتقال کامل و بی‌حذف متن رسمی با قاب‌بندی معرفتی", "base_mult": 2, "total_score": 8}, {"id": "C-10", "region": "RA", "region_fa": "محور مقاومت", "outlet": "رادیو النور لبنان", "domain": "alnour.com.lb", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "عربی", "stance": "هم‌راستا / محور مقاومت", "layer": "موج ۳", "url": "https://alnour.com.lb/quicknews/2026/11/30/1114171/%D8%A5%D9%8A%D8%B1%D8%A7%D9%86:-%D9%82%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF-%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D8%AF-%D9%85%D8%AC%D8%AA%D8%A8%D9%89-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D9%86%D8%A6%D9%8A-%D8%AF%D8%A7%D9%85", "title": "إيران: قائد الثورة الإسلامية السيد القائد مجتبى الخامنئي (دام ظله) في رسالة بمناسبة يوم المرأة", "cred": 2, "concession": 1, "cross": 4, "amp": 0, "qual_label": "کم‌اثر", "qual_class": "badge-muted", "score_reason": "خبر فوری بسیار کوتاه در رادیو النور لبنان که صرفاً بند تبریک ابتدای پیام را بازتاب داده است.", "themes": ["تقارن میلاد حضرت زهرا(س) و روز زن/مادر"], "editorial_role": "اطلاع‌رسانی سریع و نمادین روز اول انتشار در رسانه رادیویی محور مقاومت.", "quote_orig": "#إيران: قائد الثورة الإسلامية السيد القائد مجتبى الخامنئي (دام ظله) في رسالة بمناسبة يوم المرأة: أهنّئ الشعب الإيراني العزيز وجميع محبّي السيدة فاطمة الزهراء (ع) وأتباعها في العالم، لا سيما النساء، وبالأخصّ مولانا صاحب العصر والزمان (عج).", "translation_fa": "#ایران: رهبر انقلاب اسلامی، سید مجتبی خامنه‌ای در پیامی به مناسبت روز زن: به ملت عزیز ایران و همه دوستداران و پیروان حضرت فاطمه زهرا(س) در جهان، به‌ویژه زنان، و به‌طور خاص به مولایمان صاحب‌العصر والزمان(عج) تبریک می‌گویم.", "merge_note": "خبر فوری کوتاه (بدون متن کامل پیام).", "tactic": "بازتاب فوری و موجز بند تبریک", "base_mult": 2, "total_score": 6}, {"id": "C-11", "region": "RA", "region_fa": "محور مقاومت", "outlet": "إسلام أصيل", "domain": "islamasil.com", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "عربی", "stance": "هم‌راستا / محور مقاومت", "layer": "موج ۳", "url": "https://islamasil.com/2026/11/30/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D9%82%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9%D8%8C-%D8%A2%D9%8A%D8%A9-%D8%A7%D9%84%D9%84%D9%87-2/", "title": "رسالة قائد الثورة الإسلامية، آية الله السيد مجتبى الخامنئي، بمناسبة ولادة السيّدة الزّهراء سلام الله عليها، يوم المرأة وعيد الأمّ", "cred": 1, "concession": 1, "cross": 4, "amp": 0, "qual_label": "کم‌اثر", "qual_class": "badge-muted", "score_reason": "بازنشر عربی هم‌ریشه با شبکه المعارف در یک پایگاه دینی موج ۳؛ تنها نقش آن افزایش ضریب تکرار در فضای مذهبی عربی است.", "themes": ["تمدن‌سازی نوین اسلامی–ایرانی", "نقش اجتماعی زن در کنار محوریت مادری"], "editorial_role": "تقویت انتشار متن در پایگاه‌های معرفتی عرب‌زبان.", "quote_orig": "فإيرانُ المتقدّمة و«الأقوى أكثر فأكثر»، الساعيةُ إلى فتح قمّة الحضارة الإسلاميّة الإيرانيّة الجديدة، لا تتحقّق إلّا بأجيالٍ حسنة التربية... وأهمُّ ركنٍ في ذلك كلّه هو دورُ الأمومة الذي لا بديل منه.", "translation_fa": "ایران پیشرفته و «هرچه قوی‌تر»، در مسیر فتح قله تمدن نوین اسلامی–ایرانی، جز با نسل‌هایی خوش‌تربیت محقق نمی‌شود... و مهم‌ترین رکن این همه، نقش بی‌جایگزین مادری است.", "merge_note": "بازنشر هم‌ریشه با C-09 (شبکه المعارف).", "tactic": "بازنشر مستقیم متن رسمی", "base_mult": 1, "total_score": 5}, {"id": "C-12", "region": "RA", "region_fa": "محور مقاومت", "outlet": "نهج الولاية", "domain": "nahjalwelaya.com", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "عربی", "stance": "هم‌راستا / محور مقاومت", "layer": "موج ۳", "url": "https://nahjalwelaya.com/saued-mojtaba-mawled-zahraa/", "title": "رسالة السيد مجتبى الخامنئي بمناسبة ولادة السيّدة الزّهراء(ع)", "cred": 1, "concession": 1, "cross": 4, "amp": 0, "qual_label": "کم‌اثر", "qual_class": "badge-muted", "score_reason": "بازنشر عربی هم‌ریشه با شبکه المعارف در یک پایگاه معرفتی هم‌راستا.", "themes": ["جنگ تمدنی و شناختی فراتر از نبرد نظامی", "نقش منبر دینی و هیئت‌ها"], "editorial_role": "افزایش سطح دسترس‌پذیری عربی متن در شبکه پایگاه‌های هم‌راستا.", "quote_orig": "اليوم، تُشكّل الفتيات والنساء والأمّهات في الأُسَر، والخطباء والمدّاحون والذاكرون في المساجد والهيئات والمجالس... كلٌّ منهم، مركزًا للارتقاء بإيران والإسلام والثورة في الحرب الحضارية والإدراكية والمعنوية والثقافية والدعائية والإعلامية.", "translation_fa": "امروز دختران، زنان و مادران در خانواده‌ها، و خطیبان، مداحان و ذاکران در مساجد، هیئت‌ها و مجالس... هر یک کانونی برای ارتقای ایران، اسلام و انقلاب در جنگ تمدنی، شناختی، معنوی، فرهنگی، تبلیغی و رسانه‌ای هستند.", "merge_note": "بازنشر هم‌ریشه با C-09 (شبکه المعارف).", "tactic": "بازنشر مستقیم متن رسمی", "base_mult": 1, "total_score": 5}, {"id": "C-13", "region": "NA", "region_fa": "آمریکای شمالی", "outlet": "پیور استریم مدیا", "domain": "purestream-media.com", "date": "2026-12-01", "jalali": "۱۴۰۵/۰۹/۱۰", "lang": "انگلیسی", "stance": "هم‌راستا / شبکه رسانه‌ای انگلیسی", "layer": "موج ۳", "url": "https://purestream-media.com/imam-mojtaba-khameneis-message-on-the-birth-anniversary-of-lady-fatima-al-zahra-a-womens-day-and-mothers-day/", "title": "Imam Mojtaba Khamenei's Message on the Birth Anniversary of Lady Fatima al-Zahra (A), Women's Day, and Mother's Day", "cred": 1, "concession": 1, "cross": 6, "amp": 1, "qual_label": "تکمیلی", "qual_class": "badge-teal", "score_reason": "ترجمه کامل انگلیسی برای مخاطب انگلیسی‌زبان در موج ۳؛ بازتاب در هیچ اندیشکده جریان اصلی آمریکای شمالی ثبت نشده است.", "themes": ["تمدن‌سازی نوین اسلامی–ایرانی", "جنگ تمدنی و شناختی فراتر از نبرد نظامی", "نقش منبر دینی و هیئت‌ها"], "editorial_role": "ترجمه و عرضه کامل بندهای تربیتی و تمدنی پیام به مخاطب انگلیسی‌زبان.", "quote_orig": "An advanced and increasingly powerful Iran, capable of conquering the summit of a New Islamic-Iranian Civilization, can be realized through generations that have been properly raised and nurtured... In this regard, the most important central pillar is the irreplaceable role of motherhood. Through her body and soul, thoughts and spirit, emotions and feelings, as well as her ethics and behavior, a mother shapes the culture, civilization, and identity of society, and – consciously or unconsciously – transmits them to her children and subsequent generations.", "translation_fa": "ایرانی پیشرفته و هرچه قدرتمندتر، قادر به فتح قله تمدن نوین اسلامی–ایرانی، از مسیر نسل‌هایی محقق می‌شود که به درستی تربیت و پرورش یافته‌اند... در این راستا، مهم‌ترین رکن محوری نقش بی‌جایگزین مادری است. مادر با جسم و جان، اندیشه و روح، عواطف و احساسات و نیز اخلاق و رفتار خود، فرهنگ، تمدن و هویت جامعه را شکل می‌دهد و آن را آگاهانه یا ناآگاهانه به فرزندان و نسل‌های بعدی منتقل می‌کند.", "merge_note": "بازنشر/ترجمه انگلیسی مستقل در موج ۳ منطقه NA.", "tactic": "ترجمه کامل و مستقیم متن رسمی به انگلیسی", "base_mult": 1, "total_score": 8}, {"id": "C-14", "region": "NA", "region_fa": "آمریکای شمالی", "outlet": "تهران تایمز (نسخه انگلیسی)", "domain": "tehrantimes.com", "date": "2026-11-30", "jalali": "۱۴۰۵/۰۹/۰۹", "lang": "انگلیسی", "stance": "رسانه رسمی برون‌مرزی ایران", "layer": "موج ۳", "url": "https://www.tehrantimes.com/news/532712/Leader-hails-Lady-Fatimah-as-teacher-of-humanity-praises-Iranian", "title": "Leader hails Lady Fatimah as teacher of humanity, praises Iranian women's historic role", "cred": 1, "concession": 1, "cross": 5, "amp": 1, "qual_label": "تکمیلی", "qual_class": "badge-teal", "score_reason": "خروجی رسمی انگلیسی در ایران که توسط جست‌وجوی آزاد NA شکار شد؛ نشان‌دهنده منشأ اصلی متن انگلیسی پیام برای سایر بازنشرهاست.", "themes": ["جنگ تمدنی و شناختی فراتر از نبرد نظامی", "دفاع مقدس سوم و جنگ ۴۰ روزه", "ابتکار تهاجمی علیه نقاط ضعف شناختی دشمن"], "editorial_role": "مرجع رسمی انگلیسی پیام؛ تمرکز بر «معلم بشریت» بودن حضرت زهرا(س) و دعوت به تهاجم علیه آسیب‌پذیری‌های شناختی و فرهنگی دشمن.", "quote_orig": "The Leader called on all those active on the vast fronts of the Resistance to equip themselves for this field, to clarify the teachings of Islam and the realities of Resistance, to take the offensive against the enemy's cognitive and cultural vulnerabilities, and to strive for Iran's progress and bright future.", "translation_fa": "رهبر انقلاب از همه فعالان جبهه‌های گسترده مقاومت خواست خود را برای این میدان مجهز کنند، آموزه‌های اسلام و واقعیات مقاومت را تبیین نمایند، در برابر آسیب‌پذیری‌های شناختی و فرهنگی دشمن موضع تهاجمی بگیرند و برای پیشرفت و آینده روشن ایران بکوشند.", "merge_note": "مرجع رسمی انگلیسی (مبنای بازنشر در فضای انگلیسی‌زبان؛ در EA به دلیل ماهیت داخلی شمرده نشد).", "tactic": "قاب‌بندی رسمی با کلیدواژه «تهاجم شناختی متقابل»", "base_mult": 1, "total_score": 7}, {"id": "C-15", "region": "NA", "region_fa": "آمریکای شمالی", "outlet": "خبرگزاری ابنا (بخش انگلیسی — گزارش ۱)", "domain": "en.abna24.com", "date": "2026-12-01", "jalali": "۱۴۰۵/۰۹/۱۰", "lang": "انگلیسی", "stance": "رسانه رسمی برون‌مرزی ایران", "layer": "موج ۳", "url": "https://en.abna24.com/news/1896503/Leader-of-the-Islamic-Revolution-s-message-on-birth-anniversary", "title": "Leader of Islamic Revolution's message on birth anniversary of Lady Fatimah", "cred": 1, "concession": 1, "cross": 4, "amp": 1, "qual_label": "کم‌اثر", "qual_class": "badge-muted", "score_reason": "ترجمه رسمی انگلیسی خبرگزاری ابنا؛ هم‌ریشه با متن تهران تایمز (C-14) و فاقد تحلیل مستقل خارجی.", "themes": ["دفاع مقدس سوم و جنگ ۴۰ روزه", "نقش منبر دینی و هیئت‌ها"], "editorial_role": "بازنشر انگلیسی با برجسته‌سازی قدردانی از مداحان، هیئت‌ها و مواکب در دفاع مقدس سوم.", "quote_orig": "It is therefore fitting to acknowledge the sincere endeavors and spirited engagement of the reciters, religious associations, eulogists, and religious service groups (mawakib) during the Third Sacred Defense.", "translation_fa": "بنابراین شایسته است از تلاش‌های خالصانه و حضور پرنشاط ذاکران، تشکل‌های دینی، مداحان و گروه‌های خدمت‌رسان مذهبی (مواکب) در طول دفاع مقدس سوم قدردانی شود.", "merge_note": "بازنشر رسمی انگلیسی (هم‌ریشه با C-14 و C-16).", "tactic": "انتقال مستقیم متن رسمی با تمرکز بر مواکب و هیئت‌ها", "base_mult": 1, "total_score": 6}, {"id": "C-16", "region": "NA", "region_fa": "آمریکای شمالی", "outlet": "خبرگزاری ابنا (بخش انگلیسی — گزارش ۲)", "domain": "en.abna24.com", "date": "2026-12-01", "jalali": "۱۴۰۵/۰۹/۱۰", "lang": "انگلیسی", "stance": "رسانه رسمی برون‌مرزی ایران", "layer": "موج ۳", "url": "https://en.abna24.com/news/1896696/Iran-s-Supreme-Leader-Issues-Message-on-Birth-Anniversary-of", "title": "Iran's Supreme Leader Issues Message on Birth Anniversary of Fatima Zahra, Highlights Women's Role in Society", "cred": 1, "concession": 1, "cross": 4, "amp": 0, "qual_label": "کم‌اثر", "qual_class": "badge-muted", "score_reason": "بازنشر خبری کوتاه از همان پیام در بخش انگلیسی ابنا بدون افزوده تحلیلی.", "themes": ["تمدن‌سازی نوین اسلامی–ایرانی", "نقش اجتماعی زن در کنار محوریت مادری"], "editorial_role": "خلاصه‌سازی انگلیسی با تمرکز بر توانمندسازی و آموزش زنان و دختران.", "quote_orig": "Emphasizing the role of women in Iran's future, Ayatollah Khamenei said the country's progress and the development of a modern Islamic-Iranian civilisation depended significantly on the education, training and empowerment of women and girls.", "translation_fa": "آیت‌الله خامنه‌ای با تأکید بر نقش زنان در آینده ایران گفت پیشرفت کشور و توسعه تمدن نوین اسلامی–ایرانی به شکل چشمگیری به آموزش، تربیت و توانمندسازی زنان و دختران وابسته است.", "merge_note": "بازنشر هم‌ریشه با C-15 در همان رسانه.", "tactic": "خلاصه‌سازی رسمی با تیتر نقش اجتماعی زنان", "base_mult": 1, "total_score": 5}];
+const BASELINE = [{"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "washingtoninstitute.org", "outlet": "مؤسسه واشنگتن", "wave": "Wave 1a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مقاله «Iran's Missile Recovery and the Push for Greater Range» (2026-12-23) درباره بازیابی موشکی و فرمان ۳۱ اکتبر بود؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "fdd.org", "outlet": "بنیاد دفاع از دموکراسی‌ها", "wave": "Wave 1a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "سه مورد درون بازه (2026-12-02، 2026-12-11 و 2026-12-22) درباره وزارت اطلاعات، بقای نظام و حمله پهپادی عراق بودند؛ پیام 2658 پوشش داده نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "understandingwar.org", "outlet": "مؤسسه مطالعات جنگ", "wave": "Wave 1a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش Iran Update (2026-12-09 و 2026-12-23) به دفتر نظامی و توان موشکی/هسته‌ای پرداختند و اشاره‌ای به پیام 2658 نداشتند."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "aei.org", "outlet": "مؤسسه آمریکن اینترپرایز", "wave": "Wave 1a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "hudson.org", "outlet": "مؤسسه هادسون", "wave": "Wave 1a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "csis.org", "outlet": "مرکز مطالعات راهبردی و بین‌المللی", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "carnegieendowment.org", "outlet": "بنیاد کارنگی", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "atlanticcouncil.org", "outlet": "شورای آتلانتیک", "wave": "Wave 1b-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "یادداشت «Israel is not going to stop pursuing regime change in Iran» (2026-12-10) درباره تغییر نظام و سیاست اسرائیل بود؛ پیام 2658 پوشش داده نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "cfr.org", "outlet": "شورای روابط خارجی آمریکا", "wave": "Wave 1b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "brookings.edu", "outlet": "مؤسسه بروکینگز", "wave": "Wave 1b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "responsiblestatecraft.org", "outlet": "ریسپانسیبل استیت‌کرفت", "wave": "Wave 1c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "quincyinst.org", "outlet": "مؤسسه کوئینسی", "wave": "Wave 1c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "mei.edu", "outlet": "مؤسسه خاورمیانه واشنگتن", "wave": "Wave 1c-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "سه خروجی درون بازه (2026-12-04، 2026-12-08 و 2026-12-16) درباره سیاست خارجی آمریکا و چشم‌انداز ۲۰۲۷ بودند؛ اشاره‌ای به پیام 2658 یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "rand.org", "outlet": "مؤسسه رند", "wave": "Wave 1c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "stimson.org", "outlet": "مرکز استیمسون", "wave": "Wave 1c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "al-monitor.com", "outlet": "المانیتور واشنگتن", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش‌های متعدد درون بازه (2026-11-29 بازسازی اطلاعات، 2026-12-12 پیام مرجعیت cid=2711، 2026-12-21، 2026-12-22 و 2026-12-27 بودجه نظامی) یافت شد؛ پوششی از پیام 2658 ندارد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "foreignaffairs.com", "outlet": "فارن افرز", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "پادکست «Iran's Strength Is Its Weakness» (2026-12-03) عمومی و درباره جانشینی و ساختار قدرت بود؛ پیام 2658 پوشش داده نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "foreignpolicy.com", "outlet": "فارن پالیسی", "wave": "Wave 2a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "nationalinterest.org", "outlet": "نشنال اینترست", "wave": "Wave 2a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "axios.com", "outlet": "آکسیوس", "wave": "Wave 2a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "nytimes.com", "outlet": "نیویورک تایمز", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و جست‌وجوی تکمیلی با کلیدواژه‌های Mother/Women/Fatima نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "wsj.com", "outlet": "وال‌استریت ژورنال", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "washingtonpost.com", "outlet": "واشنگتن پست", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "bloomberg.com", "outlet": "بلومبرگ", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "politico.com", "outlet": "پولیتیکو", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "reuters.com", "outlet": "خبرگزاری رویترز", "wave": "Wave 2c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "مستقیماً در رویترز نتیجه‌ای برای پیام 2658 یافت نشد (گزارش‌های رویترز بازنشرشده در المانیتور مربوط به پیام‌های دیگر و تحولات امنیتی/اقتصادی بود)."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "apnews.com", "outlet": "آسوشیتدپرس", "wave": "Wave 2c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "newyorker.com", "outlet": "نشریه نیویورکر", "wave": "Wave 2c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "rferl.org", "outlet": "رادیو اروپای آزاد (بخش انگلیسی)", "wave": "Wave 2c-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش (2026-12-07 مذاکرات هسته‌ای و 2026-12-18 سالگرد اعتراضات) درباره موضوعات دیگر بود؛ پیام 2658 پوشش داده نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "iranprimer.usip.org", "outlet": "ایران پرایمر (مؤسسه صلح آمریکا)", "wave": "Wave 2c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری نتیجه‌ای یافت نشد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "warontherocks.com", "outlet": "وار آن د راکس", "wave": "Wave 2c-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مقاله «What's Going On In Iran?» (2026-12-18) درباره تحولات کلی سیاسی و انتخاب رهبر در مارس ۲۰۲۶ بود؛ اشاره‌ای به پیام 2658 نداشت."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "inss.org.il", "outlet": "مؤسسه مطالعات امنیت ملی (INSS)", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "besacenter.org", "outlet": "مرکز بگین-سادات", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "jiss.org.il", "outlet": "مؤسسه راهبرد و امنیت اورشلیم", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "israel-alma.org", "outlet": "مرکز آلما", "wave": "Wave 1a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "terrorism-info.org.il", "outlet": "مرکز اطلاعات و تروریسم مئیر آمیت", "wave": "Wave 1a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "dayan.org", "outlet": "مرکز موشه دایان", "wave": "Wave 1b", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "mitvim.org.il", "outlet": "مؤسسه میتویم", "wave": "Wave 1b", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "jcpa.org", "outlet": "مرکز امور عمومی اورشلیم (JCPA)", "wave": "Wave 1c", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "israeldefense.co.il", "outlet": "اسرائیل دیفنس", "wave": "Wave 1c", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "haaretz.co.il", "outlet": "هاآرتص عبری", "wave": "Wave 2a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "ynet.co.il", "outlet": "یدیعوت آحارونوت (Ynet)", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-09 با اشاره به سخنگوی دولت فاطمه مهاجرانی و 2026-12-25 سند تبلیغاتی سپاه) درباره جنگ و تحولات داخلی بودند؛ پوششی از پیام 2658 ندارد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "israelhayom.co.il", "outlet": "اسرائیل هیوم", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش 2026-12-08 درباره نظرسنجی و اعتراض دانشگاه امیرکبیر و گزارش 2026-12-23 درباره پیام میلاد حضرت علی (ع) بودند؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "maariv.co.il", "outlet": "معاریو", "wave": "Wave 2a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش 2026-12-10 درباره جنگ و تنگه هرمز بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "walla.co.il", "outlet": "والا نیوز", "wave": "Wave 2a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش 2026-12-25 درباره شکاف‌ها و جدال قدرت در رأس نظام بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "jpost.com", "outlet": "جروزالم پست", "wave": "Wave 2b-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-27 مقاله نظر آیزنکوت و 2026-12-28 تحلیل سالگرد اعتراضات بازار تهران) ارتباطی با پیام 2658 ندارند."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "timesofisrael.com", "outlet": "تایمز آو اسرائیل", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "haaretz.com", "outlet": "هاآرتص انگلیسی", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "ynetnews.com", "outlet": "وای‌نت نیوز", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "i24news.tv", "outlet": "شبکه i24NEWS", "wave": "Wave 2b-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-06 اظهارات رئیس سیا و 2026-12-15 بحران اقتصادی ایران) ارتباطی با پیام 2658 ندارند."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "kan.org.il", "outlet": "شبکه کان", "wave": "Wave 2c-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "خبر 2026-12-12 درباره رد مرجعیت بود؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "mako.co.il", "outlet": "ماکو (کانال ۱۲)", "wave": "Wave 2c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "jdn.co.il", "outlet": "JDN", "wave": "Wave 2c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "srugim.co.il", "outlet": "سروگیم", "wave": "Wave 2c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "IL", "region_name": "فضای عبری", "domain": "inn.co.il", "outlet": "عروتص شوا", "wave": "Wave 2c-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش 2026-12-27 درباره فتوای هسته‌ای بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "chathamhouse.org", "outlet": "چتم هاوس", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "iiss.org", "outlet": "مؤسسه بین‌المللی مطالعات راهبردی (IISS)", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "ecfr.eu", "outlet": "شورای روابط خارجی اروپا (ECFR)", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "crisisgroup.org", "outlet": "گروه بین‌المللی بحران", "wave": "Wave 1a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو مطلب درون بازه («Tehran Games: Khamenei, Rezaei, and the Remaking of Power in Iran» در 2026-12-05 و «On Our Radar» در 2026-12-18) به ساختار قدرت و تنش‌های جنگ پرداختند؛ اشاره‌ای به پیام 2658 ندارند."}, {"region_code": "EU", "region_name": "اروپا", "domain": "ispionline.it", "outlet": "مؤسسه مطالعات سیاست بین‌الملل ایتالیا (ISPI)", "wave": "Wave 1a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش «Iran Bargains for Its Future» (2026-12-18) درباره تنگه هرمز، مذاکرات هسته‌ای و تحریم‌ها بود؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "rusi.org", "outlet": "مؤسسه سلطنتی مطالعات دفاعی (RUSI)", "wave": "Wave 1a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "swp-berlin.org", "outlet": "بنیاد علم و سیاست برلین (SWP)", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "dgap.org", "outlet": "شورای روابط خارجی آلمان (DGAP)", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "giga-hamburg.de", "outlet": "مؤسسه مطالعات جهانی هامبورگ (GIGA)", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "ifri.org", "outlet": "مؤسسه روابط بین‌الملل فرانسه (IFRI)", "wave": "Wave 1b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "iris-france.org", "outlet": "مؤسسه روابط بین‌الملل و راهبردی فرانسه (IRIS)", "wave": "Wave 1b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "ft.com", "outlet": "فایننشال تایمز", "wave": "Wave 2a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "economist.com", "outlet": "اکونومیست", "wave": "Wave 2a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "theguardian.com", "outlet": "گاردین", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "سه گزارش درون بازه (2026-12-02 محاصره دریایی و وزارت اطلاعات، 2026-12-07 مذاکرات هسته‌ای و 2026-12-09 پیام اجلاسیه اهل سنت cid=2680 و صرفه‌جویی انرژی) یافت شد؛ پوششی از پیام 2658 ندارد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "middleeasteye.net", "outlet": "میدل ایست آی", "wave": "Wave 2a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "یادداشت لایوبلاگ (2026-12-13) درباره رد درخواست مرجعیت توسط رهبر انقلاب بود؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "newarab.com", "outlet": "العربی الجدید انگلیسی", "wave": "Wave 2a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-10 تغییرات وزارت اطلاعات و 2026-12-12 رد مرجعیت) یافت شد؛ پوششی از پیام 2658 ندارد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "amwaj.media", "outlet": "امواج‌مدیا", "wave": "Wave 2a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو تحلیل درون بازه (2026-12-13 و 2026-12-22) درباره نجف، قم و رد مرجعیت بودند؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "lemonde.fr", "outlet": "لوموند", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "lefigaro.fr", "outlet": "لو فیگارو", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "france24.com", "outlet": "فرانس ۲۴", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری (بدون زیرمسیر /fa) بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "spiegel.de", "outlet": "اشپیگل", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "faz.net", "outlet": "فرانکفورتر آلگماینه", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "dw.com", "outlet": "دویچه‌وله", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری (بدون زیرمسیر /fa-) بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "bbc.com", "outlet": "بی‌بی‌سی (بخش انگلیسی)", "wave": "Wave 2c", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی بخش انگلیسی بی‌بی‌سی (بدون زیرمسیر /persian) بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "euronews.com", "outlet": "یورونیوز انگلیسی", "wave": "Wave 2c", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی بخش انگلیسی یورونیوز (بدون زیرمسیر /fa) بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "internazionale.it", "outlet": "اینترناتزیوناله ایتالیا", "wave": "Wave 2d", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش رویترز بازنشرشده درون بازه (2026-11-29 اصلاح ساختار وزارت اطلاعات و 2026-12-27 اولویت بودجه نظامی) یافت شد؛ پوششی از پیام 2658 ندارد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "newscord.org", "outlet": "نیوزکورد", "wave": "Wave 2d", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "سه گزارش مقایسه رسانه درون بازه (2026-12-02 اجلاس ECO، 2026-12-22 تعطیلی ادارات و 2026-12-27 فتوای هسته‌ای) بررسی شدند؛ تنها در گزارش ECO به صورت گذرا به خشونت علیه زنان و تثبیت جایگاه دینی رهبر اشاره شده و پوششی از پیام 2658 نیست."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "russiancouncil.ru", "outlet": "شورای امور بین‌الملل روسیه (RIAC)", "wave": "Wave 1a", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "valdaiclub.com", "outlet": "باشگاه والدای", "wave": "Wave 1a", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "imemo.ru", "outlet": "مؤسسه اقتصاد جهانی و روابط بین‌الملل روسیه (IMEMO)", "wave": "Wave 1a", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "siis.org.cn", "outlet": "مؤسسه مطالعات بین‌المللی شانگهای", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "ciis.org.cn", "outlet": "مؤسسه مطالعات بین‌المللی چین", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "cicir.ac.cn", "outlet": "مؤسسه روابط بین‌الملل معاصر چین", "wave": "Wave 1b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "sejong.org", "outlet": "مؤسسه سجونگ کره", "wave": "Wave 1b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "orfonline.org", "outlet": "بنیاد پژوهشی آبزرور هند (ORF)", "wave": "Wave 1b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "setav.org", "outlet": "بنیاد ستا (SETA)", "wave": "Wave 1c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "orsam.org.tr", "outlet": "مرکز مطالعات خاورمیانه ترکیه (ORSAM)", "wave": "Wave 1c-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "aa.com.tr", "outlet": "خبرگزاری آناتولی", "wave": "Wave 1c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی (فقط با نام رهبر انقلاب) بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "trtworld.com", "outlet": "تی‌آرتی ورلد", "wave": "Wave 1c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "anews.com.tr", "outlet": "ای‌نیوز ترکیه", "wave": "Wave 1c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "kommersant.ru", "outlet": "کامرسانت", "wave": "Wave 2a", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "ng.ru", "outlet": "نزاویسیمایا گازتا", "wave": "Wave 2a", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "rt.com", "outlet": "راشاتودی", "wave": "Wave 2a", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "globaltimes.cn", "outlet": "گلوبال تایمز", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "scmp.com", "outlet": "ساوت چاینا مورنینگ پست", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "cgtn.com", "outlet": "سی‌جی‌تی‌ان", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "thehindu.com", "outlet": "روزنامه هندو", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "researchgate.net", "outlet": "ریسرچ‌گیت", "wave": "Wave 2b-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مقاله پژوهشی «An Analysis of the Iran-United States Conflict 2026» (2026-12-04) درباره جنگ ایران و آمریکا بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "tass.com", "outlet": "خبرگزاری تاس روسیه", "wave": "Wave 2c", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "thediplomat.com", "outlet": "مجله دیپلمات", "wave": "Wave 2c", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "dawn.com", "outlet": "روزنامه داون پاکستان", "wave": "Wave 2c", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "straitstimes.com", "outlet": "استریتس تایمز سنگاپور", "wave": "Wave 2d-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "چهار گزارش درون بازه (2026-12-13 رد مرجعیت، 2026-12-22 و 2026-12-26 حمله عراق و شبه‌نظامیان، 2026-12-27 بودجه نظامی ایران) بررسی شدند؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "aninews.in", "outlet": "خبرگزاری ANI هند", "wave": "Wave 2d-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-11-29 بازسازی وزارت اطلاعات و 2026-12-12 رد مرجعیت) درباره تحولات دیگر بودند؛ پوششی از پیام 2658 ندارد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "kashmirobserver.net", "outlet": "کشمیر آبزرور هند", "wave": "Wave 2d-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش 2026-12-09 مربوط به پیام اجلاسیه اهل سنت (cid=2680) و گزارش 2026-12-12 درباره رد مرجعیت بودند؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "bdnews24.com", "outlet": "بی‌دی‌نیوز۲۴ بنگلادش", "wave": "Wave 2d-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-13 رد مرجعیت و 2026-12-26 وضعیت امنیتی عراق) ارتباطی با پیام 2658 ندارند."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "rasanah-iiis.org", "outlet": "اندیشکده رصانة عربستان", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "epc.ae", "outlet": "مرکز سیاست امارات (EPC)", "wave": "Wave 1a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یا نام رهبر انقلاب یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "grc.net", "outlet": "مرکز پژوهش‌های خلیج (GRC)", "wave": "Wave 1a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "یادداشت تحلیلی (2026-12-21، single-commentary/460) درباره حملات تلافی‌جویانه و تنش‌های تنگه هرمز بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "kfcris.com", "outlet": "مرکز ملک فیصل عربستان", "wave": "Wave 1a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "studies.aljazeera.net", "outlet": "مرکز مطالعات الجزیره", "wave": "Wave 1b", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مقاله تحلیلی (2026-12-13، «مجتبى خامنئي ورفض المرجعية: زهد فقهي أم حسابات سياسية؟») درباره رد مرجعیت بود؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "dohainstitute.org", "outlet": "مؤسسه مطالعات عالی دوحه", "wave": "Wave 1b", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مطلب «أزمة جرف الصخر» (2026-12-14) و همچنین مدخل دایره‌المعارف ارابیکا درباره «فاطمة الزهراء المنصوري» (وزیر مغربی، 2026-11-29) بررسی شدند؛ ارتباطی با پیام 2658 ندارند."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "aljazeera.net", "outlet": "الجزیره نت", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "پرونده تحلیلی «مجتبى خامنئي.. وريث الزعامة الحائر مع العمامة» (2026-12-15) و لینک‌های مرتبط با آن درباره مرجعیت و مذاکرات هسته‌ای بودند؛ پوششی از پیام 2658 ندارد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "alaraby.co.uk", "outlet": "العربی الجدید", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "سه گزارش درون بازه (2026-11-29 گذرگاه‌های عراق با نام سفیر «ياسر عبد الزهراء الحجاج»، 2026-12-25 برداشتن تصاویر در بغداد و 2026-12-27 فتوای هسته‌ای) بررسی شدند؛ هیچ‌کدام مربوط به پیام 2658 نیستند."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "alquds.co.uk", "outlet": "القدس العربی", "wave": "Wave 2a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "mdeast.news", "outlet": "میدل ایست نیوز", "wave": "Wave 2a-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش «بعد 300 يوم من الحرب على إيران» (2026-12-25) درباره توازن جنگ بود؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "aawsat.com", "outlet": "الشرق الأوسط", "wave": "Wave 2b-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "alarabiya.net", "outlet": "العربیه نت", "wave": "Wave 2b-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-09 پیام اجلاسیه اهل سنت cid=2680 و 2026-12-12 رد مرجعیت) یافت شد؛ پوششی از پیام 2658 ندارد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "thenationalnews.com", "outlet": "نشنال امارات", "wave": "Wave 2b-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش «Iran overhauls intelligence ministry on Mojtaba Khamenei's orders» (2026-11-30) درباره تغییرات وزارت اطلاعات بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "arabnews.com", "outlet": "عرب نیوز", "wave": "Wave 2b-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "گزارش «Iran says it will continue nuclear activities 'stronger than before'» (2026-12-27) درباره برنامه هسته‌ای بود؛ پوششی از پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "skynewsarabia.com", "outlet": "اسکای‌نیوز عربی", "wave": "Wave 2c-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "لايواستوری (2026-12-26) درباره اختلافات داخلی و احتمال اعتراضات بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "independentarabia.com", "outlet": "ایندیپندنت عربی", "wave": "Wave 2c-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مقاله کریم سجادپور «مفارقة بقاء النظام الإيراني» (2026-12-26) درباره بقای نظام و غیبت علنی رهبر بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "alhurra.com", "outlet": "الحره عربی", "wave": "Wave 2c-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-02 انزوای اقتصادی و 2026-12-02 استیضاح وزرا/مرجعیت) بررسی شدند؛ پوششی از پیام 2658 ندارند."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "noonpost.com", "outlet": "نون‌پست", "wave": "Wave 2c-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "al-ain.com", "outlet": "العین الإخباریة", "wave": "Wave 2c-3", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "aljarida.com", "outlet": "الجريدة کویت", "wave": "Wave 2c-3", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو نتیجه درون بازه شامل فایل PDF مورخ 2026-12-10 (تطابق لفظی آدرس ترحیم «الزهراء» و خبر cid=2680 درباره فتنه) و خبر هسته‌ای 2026-12-27 بودند؛ پوششی از پیام 2658 ندارند."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "almasryalyoum.com", "outlet": "المصری الیوم مصر", "wave": "Wave 2c-3", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "خبر 2026-12-26 درباره بیانیه فرمانده کل ارتش ایران بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "alzaytouna.net", "outlet": "مرکز الزیتونه", "wave": "Wave 1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "نشریه PDF روزانه (2026-12-10) حاوی خبر هشدار درباره «بث الفرقة» (مربوط به پیام اجلاسیه اهل سنت cid=2680) بود؛ پوششی از پیام 2658 ندارد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "bayancenter.org", "outlet": "مرکز البیان عراق", "wave": "Wave 1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "bahethcenter.net", "outlet": "مرکز باحث لبنان", "wave": "Wave 1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مقاله «لم تكن هناك أيّ فرصة لوقوع ترامب مجدداً في فخّ نتنياهو الإيراني» (2026-12-24) تحلیلی سیاسی درباره اسرائیل و آمریکا بود؛ پیام 2658 پوشش داده نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "al-akhbar.com", "outlet": "روزنامه الاخبار لبنان", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "صفحه آرشیو شماره 5959 (2026-12-22) تنها اشاره کلی به جبهه مقاومت داشت؛ مطلب مستقلی درباره پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "almayadeen.net", "outlet": "شبکه المیادین", "wave": "Wave 2a-1", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "raialyoum.com", "outlet": "رأی الیوم", "wave": "Wave 2a-1", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو مطلب درون بازه (2026-12-09 و 2026-12-11) مربوط به پیام اجلاسیه اهل سنت (cid=2680) و وحدت بودند؛ مطلبی درباره پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "alahednews.com.lb", "outlet": "پایگاه العهد", "wave": "Wave 2a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "almanar.com.lb", "outlet": "شبکه المنار", "wave": "Wave 2a-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری و تکمیلی نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "janoubia.com", "outlet": "جنوبیه لبنان", "wave": "Wave 2b-1", "status": "استخراج کامل", "arts_count": 1, "notes": "گزارش مرور مطبوعات ایران (2026-12-02) بازتاب گسترده پیام 2658 را با قاب‌بندی «استنفار لمواجهة الحرب الحضارية» پوشش داده و به‌طور کامل استخراج شد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "shafaqna.com", "outlet": "شفقنا عربی", "wave": "Wave 2b-1", "status": "استخراج کامل", "arts_count": 1, "notes": "متن کامل عربی پیام 2658 منتشرشده در شفقنا عربی (2026-11-30) به‌طور کامل استخراج شد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "almaalomah.me", "outlet": "المعلومه عراق", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "shafaq.com", "outlet": "شفق‌نیوز عراق", "wave": "Wave 2b-2", "status": "مطلبی یافت نشد", "arts_count": 0, "notes": "در جست‌وجوی میکروکلاستری بازه 2026-11-29 تا 2026-12-30 نتیجه‌ای برای پیام 2658 یافت نشد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "annahar.com", "outlet": "النهار لبنان", "wave": "Wave 2b-2", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "دو گزارش درون بازه (2026-12-03 بازسازی اطلاعات و 2026-12-09 پیام اجلاسیه اهل سنت cid=2680) یافت شد؛ پوششی از پیام 2658 ندارد."}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "iranintl.com", "outlet": "iranintl.com", "wave": "Wave 1a", "status": "پوشش معتبر تمام‌متن (ویدئو و تلگرام رسمی) + سرنخ وب مسدودشده با خطای دسترسی", "arts_count": 2, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "bbc.com/persian", "outlet": "bbc.com/persian", "wave": "Wave 1a", "status": "عدم پوشش / بی‌واکنش", "arts_count": 0, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "radiofarda.com", "outlet": "radiofarda.com", "wave": "Wave 1a", "status": "غیرمرتبط / پیام دیگر (پالایش‌شده)", "arts_count": 0, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "iranwire.com", "outlet": "iranwire.com", "wave": "Wave 1b", "status": "عدم پوشش / بی‌واکنش", "arts_count": 0, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "radiozamaneh.com", "outlet": "radiozamaneh.com", "wave": "Wave 1b", "status": "غیرمرتبط / پیام دیگر (پالایش‌شده)", "arts_count": 0, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "ncr-iran.org", "outlet": "ncr-iran.org", "wave": "Wave 2a", "status": "غیرمرتبط / پیام دیگر (پالایش‌شده)", "arts_count": 0, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "news.gooya.com", "outlet": "news.gooya.com", "wave": "Wave 2a", "status": "غیرمرتبط / پیام دیگر (پالایش‌شده)", "arts_count": 0, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "melliun.org", "outlet": "melliun.org", "wave": "Wave 2b", "status": "غیرمرتبط / پیام دیگر (پالایش‌شده)", "arts_count": 0, "notes": ""}, {"region_code": "PD", "region_name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "domain": "peykeiran.com / peiknet.net", "outlet": "peykeiran.com / peiknet.net", "wave": "Wave 2b", "status": "عدم پوشش / بی‌واکنش", "arts_count": 0, "notes": ""}];
+const WAVE3 = [{"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "purestream-media.com", "outlet": "پیور استریم مدیا (Wave 3 انگلیسی)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "متن کامل ترجمه انگلیسی پیام 2658 منتشرشده در 2026-12-01 به‌طور کامل استخراج شد."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "en.abna24.com", "outlet": "خبرگزاری ابنا (بخش انگلیسی - Wave 3)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 2, "notes": "دو خروجی کامل درون بازه (2026-12-01): متن کامل رسمی پیام (News ID 1896503) و گزارش تحلیلی-خلاصه (News ID 1896696) استخراج شدند."}, {"region_code": "NA", "region_name": "آمریکای شمالی", "domain": "tehrantimes.com", "outlet": "تهران تایمز (Wave 3 انگلیسی)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "گزارش خبری کامل تهران تایمز (2026-11-30) شامل بازتاب محورهای پیام 2658 استخراج شد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "koha.net", "outlet": "کوهانت کوزوو (Wave 3 - پالایش‌شده)", "wave": "Wave 3", "status": "غیرمرتبط / پیام دیگر", "arts_count": 0, "notes": "مقاله ترجمه‌شده از CNN در تاریخ 2026-12-05 با عنوان «Iran wants to increase fertility, but economic crisis hinders its goal» درباره جایزه ملی جوانی جمعیت و سخنان مرضیه وحید دستجردی بود؛ طبق هشدار تداخل (negative_filter_notes) از پیام 2658 تفکیک و رد شد."}, {"region_code": "EU", "region_name": "اروپا", "domain": "hajij.com", "outlet": "پورتال حجج (بخش فرانسوی) (Wave 3)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "ترجمه/گزیده فرانسوی پیام 2658 منتشرشده در 2026-12-01 (اشاره به پیام دوشنبه ۳۰ نوامبر) استخراج شد؛ توجه برای ناظر نهایی: این دامنه یک پورتال مذهبی همسو/چندزبانه با بخش فرانسوی است و رسانه جریان اصلی اروپایی محسوب نمی‌شود."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "modern.az", "outlet": "مدرن دات ای‌زد (آذربایجان)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "خبر کوتاه انگلیسی به نقل از ایرنا (2026-11-30) درباره پیام تبریک آیت‌الله سید مجتبی حسینی خامنه‌ای به مناسبت میلاد حضرت زهرا (س)، روز زن و روز مادر و همزمانی آن با میلاد امام خمینی (ره) به‌طور کامل استخراج شد."}, {"region_code": "EA", "region_name": "اوراسیا و شرق", "domain": "hurseda.net", "outlet": "حورسدا خبر (ترکیه)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "گزارش خبری ترکی (2026-11-30) درباره پیام آیت‌الله سید مجتبی خامنه‌ای به مناسبت میلاد حضرت زهرا (س) و روز زن و مادر با تمرکز بر نقش زنان و دختران در ساخت آینده درخشان ایران و فتح قله جدید تمدن اسلامی و مقاومت در جنگ ۴۰ روزه به‌طور کامل استخراج شد."}, {"region_code": "PG", "region_name": "خلیج فارس و جهان عرب", "domain": "ida2at.org", "outlet": "إضآءات عربی (Wave 3)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "مقاله تحلیلی کامل عربی (2026-12-01، بقلم عبدالله علی هاشم الذارحی) درباره ابعاد پنج‌گانه پیام 2658 استخراج شد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "almaaref.org.lb", "outlet": "شبکه المعارف الإسلامية لبنان (Wave 3)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "متن کامل عربی پیام 2658 منتشرشده در 2026-11-30 به‌طور کامل استخراج شد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "alnour.com.lb", "outlet": "رادیو النور لبنان (Wave 3)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "خبر کوتاه رسمی (quicknews) منتشرشده در 2026-11-30 به‌طور کامل استخراج شد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "islamasil.com", "outlet": "إسلام أصيل (Wave 3)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "متن کامل عربی پیام 2658 منتشرشده در 2026-11-30 به‌طور کامل استخراج شد."}, {"region_code": "RA", "region_name": "محور مقاومت", "domain": "nahjalwelaya.com", "outlet": "نهج الولاية (Wave 3)", "wave": "Wave 3", "status": "استخراج کامل", "arts_count": 1, "notes": "متن کامل عربی پیام 2658 منتشرشده در 2026-11-30 به‌طور کامل استخراج شد."}];
+const THEMES = [{"name": "جنگ تمدنی و شناختی فراتر از نبرد نظامی", "count": 8, "regions": ["EU", "NA", "PG", "RA"], "weight": 50, "high_cnt": 1, "share": 17.1, "tier": "پیشران (سرمایه‌گذاری فوری)"}, {"name": "تمدن‌سازی نوین اسلامی–ایرانی", "count": 6, "regions": ["EA", "EU", "NA", "PG", "RA"], "weight": 39, "high_cnt": 0, "share": 13.4, "tier": "در حال رشد (تقویت تدریجی)"}, {"name": "نقش اجتماعی زن در کنار محوریت مادری", "count": 5, "regions": ["NA", "PD", "PG", "RA"], "weight": 37, "high_cnt": 1, "share": 12.7, "tier": "در حال رشد (تقویت تدریجی)"}, {"name": "نقش منبر دینی و هیئت‌ها", "count": 6, "regions": ["NA", "PG", "RA"], "weight": 33, "high_cnt": 0, "share": 11.3, "tier": "در حال رشد (تقویت تدریجی)"}, {"name": "دفاع مقدس سوم و جنگ ۴۰ روزه", "count": 4, "regions": ["EA", "EU", "NA"], "weight": 25, "high_cnt": 0, "share": 8.6, "tier": "در حال رشد (تقویت تدریجی)"}, {"name": "تقابل الگوی فاطمی با سبک زندگی غربی", "count": 2, "regions": ["PD"], "weight": 21, "high_cnt": 2, "share": 7.2, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "نقد امنیتی‌سازی حوزه زنان از سوی اپوزیسیون", "count": 1, "regions": ["PD"], "weight": 12, "high_cnt": 1, "share": 4.1, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "بازتولید رسانه‌ای در کانال‌های تلگرامی معارض", "count": 1, "regions": ["PD"], "weight": 12, "high_cnt": 1, "share": 4.1, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "توازن خانواده و حضور اجتماعی زن", "count": 1, "regions": ["RA"], "weight": 12, "high_cnt": 1, "share": 4.1, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "بازتاب مطبوعاتی داخل ایران در منطقه", "count": 1, "regions": ["RA"], "weight": 12, "high_cnt": 1, "share": 4.1, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "تقارن میلاد حضرت زهرا(س) و روز زن/مادر", "count": 2, "regions": ["RA"], "weight": 10, "high_cnt": 0, "share": 3.4, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "معرفی الگوی زن مسلمان به جهان", "count": 1, "regions": ["EA"], "weight": 8, "high_cnt": 0, "share": 2.7, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "تقارن میلاد حضرت زهرا(س) و امام خمینی(ره)", "count": 1, "regions": ["EA"], "weight": 7, "high_cnt": 0, "share": 2.4, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "پوشش خبری خنثی در همسایگان", "count": 1, "regions": ["EA"], "weight": 7, "high_cnt": 0, "share": 2.4, "tier": "کم‌بازتاب (شکاف تبیینی)"}, {"name": "ابتکار تهاجمی علیه نقاط ضعف شناختی دشمن", "count": 1, "regions": ["NA"], "weight": 7, "high_cnt": 0, "share": 2.4, "tier": "کم‌بازتاب (شکاف تبیینی)"}];
+const REGIONS = [{"code": "NA", "name": "آمریکای شمالی", "baseline": 31, "extracted": 4, "wave3": 3, "blocked": 0, "filtered": 9, "no_cov": 22}, {"code": "IL", "name": "فضای عبری", "baseline": 24, "extracted": 0, "wave3": 0, "blocked": 0, "filtered": 8, "no_cov": 16}, {"code": "EU", "name": "اروپا", "baseline": 27, "extracted": 1, "wave3": 2, "blocked": 0, "filtered": 9, "no_cov": 19}, {"code": "EA", "name": "اوراسیا و شرق", "baseline": 28, "extracted": 2, "wave3": 2, "blocked": 1, "filtered": 5, "no_cov": 23}, {"code": "PG", "name": "خلیج فارس و جهان عرب", "baseline": 21, "extracted": 1, "wave3": 1, "blocked": 0, "filtered": 14, "no_cov": 7}, {"code": "RA", "name": "محور مقاومت", "baseline": 13, "extracted": 6, "wave3": 4, "blocked": 0, "filtered": 5, "no_cov": 6}, {"code": "PD", "name": "رسانه‌های فارسی‌زبان برون‌مرزی و معاند", "baseline": 9, "extracted": 2, "wave3": 0, "blocked": 2, "filtered": 5, "no_cov": 3}];
+const RED_ALERTS = [{"region": "PD", "outlet": "ایران‌اینترنشنال (نسخه انگلیسی)", "domain": "iranintl.com", "date": "2026-11-30", "url": "https://www.iranintl.com/en/202611301570", "title": "Khamenei statement praises women for resisting Western lifestyles", "status": "مسدود (POLICY_DECISION_DENY)", "note": "متن کامل به دلیل خطای دسترسی استخراج نشد؛ مطابق اصل صفر جعل، هیچ نقل‌قول ساختگی درج نشده و صرفاً لینک جهت بررسی دستی ثبت است."}, {"region": "EA", "outlet": "افیون استار خبر (ترکیه)", "domain": "afyonstarhaber.com", "date": "2026-11-30", "url": "https://www.afyonstarhaber.com/iran-lideri-hamaney-den-kadinlar-ve-anneler-gunu-mesaji/408965/", "title": "İran lideri Hamaney'den Kadınlar ve Anneler Günü mesajı", "status": "مسدود / عدم دسترسی مرورگر", "note": "صفحه توسط ابزار مرور در دسترس نبود. در اسنیپت جست‌وجو نام «Ali Hamaney» دیده شد که نیازمند بازبینی دستی برای راستی‌آزمایی انتساب به پیام ۲۶۵۸ است. هیچ نقل‌قولی ساخته نشده است."}, {"region": "PD", "outlet": "ایران‌اینترنشنال (نسخه وب ویدئو — جبران‌شده)", "domain": "iranintl.com", "date": "2026-11-30", "url": "https://www.iranintl.com/video/ott_db996cb9f72048fc8a5629ad3486177e", "title": "مجتبی خامنه‌ای از زنان خواست با الگو گرفتن از دختر پیامبر اسلام از حکومت حراست کنند", "status": "مسدود در نسخه وب (جبران‌شده با یوتیوب رسمی)", "note": "معادل رسمی همین ویدئو روی کانال یوتیوب (@IRANINTL) و تلگرام (@Iranintltv) به صورت کامل استخراج و در فیش‌های C-01 و C-02 ثبت شد."}];
+const N8N_AUDIT = [{"file": "M2658_EA_IL_2026-12-28_Audit_And_Texts.json", "regions": "EA,IL", "baseline_audited": 52, "extracted": 5, "blocked": 1, "accepted": 0, "rejected": 6, "sample_query": "(\"מוג'תבא חמינאי\" OR \"מג'תבא חמינאי\") (\"אחדות אסלאמית\" OR \"אחדות לאומית\" OR \"שהידים\" OR \"חללים\" OR \"לוחמה קוגניטיבית\" OR \"לוחמת מידע\") after:2026-11-29"}, {"file": "M2658_EU_PG_2026-12-28_Audit_And_Texts.json", "regions": "EU,PG", "baseline_audited": 48, "extracted": 10, "blocked": 3, "accepted": 0, "rejected": 13, "sample_query": "(\"Mojtaba Khamenei\" (\"unité islamique\" OR \"unité nationale\" OR martyrs OR \"guerre cognitive\")) -inurl:persian -inurl:/fa -site:bbc.com/persian -site:dw.com/fa -site:euronews.com/fa -site:france24.com/fa after:2026-11-29"}, {"file": "M2658_NA_RA_2026-12-28_Audit_And_Texts.json", "regions": "NA,RA", "baseline_audited": 44, "extracted": 10, "blocked": 7, "accepted": 0, "rejected": 17, "sample_query": "(\"Mojtaba Khamenei\" (\"Islamic unity\" OR \"national unity\" OR \"Muslim solidarity\" OR martyrs OR martyrdom OR commemoration OR \"cognitive warfare\")) after:2026-11-29"}, {"file": "M2658_PD_2026-12-28_Audit_And_Texts.json", "regions": "PD", "baseline_audited": 9, "extracted": 14, "blocked": 0, "accepted": 0, "rejected": 14, "sample_query": "(\"مجتبی خامنه‌ای\" OR \"سید مجتبی خامنه‌ای\") (\"وحدت اسلامی\" OR \"همبستگی ملی\" OR \"انسجام\" OR \"شهید\" OR \"شهدا\" OR \"شهادت\" OR \"جنگ شناختی\") after:2026-11-29"}];
+
+const EDIT_STORAGE_KEY = 'rasad_research_m2658_edits_v1';
+const BASKET_KEY = 'rasad_research_m2658_basket_v1';
+
+let activeRegion = 'ALL';
+let isCompareMode = true;
+let editMode = false;
+let basket = JSON.parse(localStorage.getItem(BASKET_KEY) || '[]');
+
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderRegionTabs() {
+  const el = document.getElementById('regionTabs');
+  const allCount = CARDS.length;
+  let html = `<button class="rtab ${activeRegion==='ALL'?'active':''}" onclick="selectRegion('ALL')">همه مناطق <span class="cnt">${allCount}</span></button>`;
+  for (const r of REGIONS) {
+    const cnt = CARDS.filter(c => c.region === r.code).length;
+    html += `<button class="rtab ${activeRegion===r.code?'active':''}" onclick="selectRegion('${r.code}')">${r.code} — ${r.name} <span class="cnt">${cnt}</span></button>`;
+  }
+  el.innerHTML = html;
+}
+
+function selectRegion(code) {
+  activeRegion = code;
+  renderRegionTabs();
+  renderCards();
+}
+
+function toggleCompare() {
+  isCompareMode = !isCompareMode;
+  document.getElementById('compareToggle').textContent = isCompareMode ? 'نمایش تک‌ستونه' : 'نمایش مقایسه‌ای دوسطحی';
+  renderCards();
+}
+
+function renderCards() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const stance = document.getElementById('stanceFilter').value;
+  const qual = document.getElementById('qualFilter').value;
+
+  const filtered = CARDS.filter(c => {
+    if (activeRegion !== 'ALL' && c.region !== activeRegion) return false;
+    if (stance && !c.stance.includes(stance)) return false;
+    if (qual && c.qual_label !== qual) return false;
+    if (q) {
+      const hay = (c.title + ' ' + c.outlet + ' ' + c.quote_orig + ' ' + c.translation_fa + ' ' + c.themes.join(' ') + ' ' + c.editorial_role).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('visibleCount').textContent = filtered.length;
+  const container = document.getElementById('cardsContainer');
+  if (!filtered.length) {
+    container.innerHTML = `<div class="alert-box alert-warn">در منطقه انتخاب‌شده (<strong>${activeRegion}</strong>) یا با فیلتر فعلی، فیش معتبری برای پیام ۲۶۵۸ ثبت نشده است.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(c => {
+    const cls = c.region === 'PD' ? 'pd' : (c.region === 'RA' ? 'ra' : '');
+    const inBasket = basket.includes(c.id);
+    const credPct = Math.round((c.cred / 3) * 100);
+    const concPct = Math.round((c.concession / 3) * 100);
+    const themesHtml = c.themes.map(t => `<span class="chip">${escapeHtml(t)}</span>`).join(' ');
+    const gridStyle = isCompareMode ? '' : 'style="grid-template-columns:1fr;"';
+    const isLtr = /انگلیسی|فرانسوی|ترکی/.test(c.lang);
+    return `
+    <article class="card-item ${cls}" data-cid="${c.id}">
+      <div class="card-head">
+        <div>
+          <span class="card-id">${c.id} | ${c.region}</span>
+          <span class="card-outlet editable-text" style="margin-right:8px;">${escapeHtml(c.outlet)}</span>
+          <div class="card-meta">
+            <span>تاریخ: ${c.jalali} (${c.date})</span>
+            <span>زبان: ${escapeHtml(c.lang)}</span>
+            <span>لایه: ${escapeHtml(c.layer)}</span>
+            <span class="chip">${escapeHtml(c.stance)}</span>
+          </div>
+          <div style="margin-top:6px;font-weight:700;" class="${isLtr?'ltr':''} editable-text">${escapeHtml(c.title)}</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-outline" onclick="copyCard('${c.id}')">کپی فیش</button>
+          <button class="btn btn-sm ${inBasket?'btn-gold':'btn-outline'}" onclick="toggleBasket('${c.id}')">${inBasket?'در سبد ✓':'افزودن به سبد'}</button>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="score-top">
+          <div>
+            <span class="chip ${c.qual_class}">${escapeHtml(c.qual_label)}</span>
+            <strong style="margin-right:8px;color:var(--navy);">امتیاز جامع: ${c.total_score} از ۱۸</strong>
+          </div>
+          <span style="font-size:11.5px;color:var(--muted);">شگرد: ${escapeHtml(c.tactic)}</span>
+        </div>
+        <div class="bars-grid">
+          <div class="bar-row">
+            <label><span>اعتبار و ضریب نفوذ رسانه</span><span>${c.cred} از ۳</span></label>
+            <div class="bar-track"><div class="bar-fill" style="width:${credPct}%"></div></div>
+          </div>
+          <div class="bar-row">
+            <label><span>شدت اعتراف و نزدیکی به مضمون ما</span><span>${c.concession} از ۳</span></label>
+            <div class="bar-track"><div class="bar-fill gold" style="width:${concPct}%"></div></div>
+          </div>
+        </div>
+        <div class="subscores">
+          <span>حاصل‌ضرب اعتبار×اعتراف: <strong>${c.base_mult}</strong> از ۹</span>
+          <span>مناطق هم‌صدا: <strong>${c.cross}</strong> از ۶</span>
+          <span>موج‌سازی و بازنشر: <strong>${c.amp}</strong> از ۳</span>
+        </div>
+        <div class="score-reason editable-text"><strong>دلیل امتیاز:</strong> ${escapeHtml(c.score_reason)}</div>
+      </div>
+
+      <div style="margin-bottom:8px;font-size:13px;" class="editable-text">
+        <strong>۱. کارکرد تحریریه‌ای:</strong> ${escapeHtml(c.editorial_role)}
+      </div>
+
+      <div class="part-grid" ${gridStyle}>
+        <div class="part-box orig">
+          <span class="part-lbl">۲. نقل‌قول دقیق زبان اصلی</span>
+          <div class="${isLtr?'ltr':''} editable-text">${escapeHtml(c.quote_orig)}</div>
+        </div>
+        <div class="part-box trans">
+          <span class="part-lbl">۳. ترجمه وفادار فارسی</span>
+          <div class="editable-text">${escapeHtml(c.translation_fa)}</div>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <div><strong>۴. مضامین:</strong> ${themesHtml}</div>
+        <div><a href="${c.url}" target="_blank" rel="noopener">مشاهده لینک اصلی ↗</a></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:5px;" class="editable-text">یادداشت بازنشر/ادغام: ${escapeHtml(c.merge_note)}</div>
+    </article>`;
+  }).join('');
+
+  if (editMode) applyEditable(true);
+}
+
+function renderStaticTables() {
+  document.getElementById('themesTableBody').innerHTML = THEMES.map(t => `
+    <tr>
+      <td class="editable-text"><strong>${escapeHtml(t.name)}</strong></td>
+      <td>${t.count}</td>
+      <td>${t.regions.join('، ')}</td>
+      <td><strong>${t.weight}</strong></td>
+      <td>${t.share}٪</td>
+      <td><span class="chip ${t.tier.includes('پیشران')?'badge-gold':(t.tier.includes('در حال')?'badge-blue':'badge-muted')}">${escapeHtml(t.tier)}</span></td>
+    </tr>`).join('');
+
+  document.getElementById('redAlertsBody').innerHTML = RED_ALERTS.map(r => `
+    <tr>
+      <td>${r.region}</td>
+      <td><strong>${escapeHtml(r.outlet)}</strong></td>
+      <td>${r.date}</td>
+      <td><a href="${r.url}" target="_blank" rel="noopener">${escapeHtml(r.title)} ↗</a></td>
+      <td><span class="chip badge-muted" style="color:#b91c1c;border-color:#fca5a5;background:#fef2f2;">${escapeHtml(r.status)}</span></td>
+      <td class="editable-text">${escapeHtml(r.note)}</td>
+    </tr>`).join('');
+
+  document.getElementById('n8nAuditBody').innerHTML = N8N_AUDIT.map(n => `
+    <tr>
+      <td class="ltr">${escapeHtml(n.file)}</td>
+      <td>${escapeHtml(n.regions)}</td>
+      <td>${n.baseline_audited}</td>
+      <td>${n.extracted}</td>
+      <td>${n.blocked}</td>
+      <td><strong>${n.accepted}</strong></td>
+      <td style="color:#b91c1c;font-weight:700;">${n.rejected}</td>
+      <td class="ltr" style="font-size:11px;">${escapeHtml(n.sample_query.slice(0,115))}...</td>
+    </tr>`).join('');
+
+  document.getElementById('regionSummaryBody').innerHTML = REGIONS.map(r => `
+    <tr>
+      <td><strong>${r.code}</strong></td>
+      <td>${r.name}</td>
+      <td>${r.baseline}</td>
+      <td><strong>${r.extracted}</strong></td>
+      <td>${r.wave3}</td>
+      <td>${r.blocked}</td>
+      <td>${r.filtered}</td>
+      <td>${r.no_cov}</td>
+    </tr>`).join('') + `
+    <tr style="font-weight:800;background:#eef2ff;">
+      <td>جمع</td><td>کل ۷ منطقه</td><td>153</td><td>16</td><td>12</td><td>3</td><td>55</td><td>96</td>
+    </tr>`;
+
+  document.getElementById('baselineTableBody').innerHTML = BASELINE.map((b, i) => `
+    <tr><td>${i+1}</td><td>${b.region_code}</td><td class="ltr">${escapeHtml(b.domain)}</td><td>${escapeHtml(b.outlet)}</td><td>${escapeHtml(b.wave)}</td><td>${escapeHtml(b.status)}</td><td>${b.arts_count}</td></tr>`).join('');
+
+  document.getElementById('wave3TableBody').innerHTML = WAVE3.map((w, i) => `
+    <tr><td>${i+1}</td><td>${w.region_code}</td><td class="ltr">${escapeHtml(w.domain)}</td><td>${escapeHtml(w.outlet)}</td><td>${escapeHtml(w.status)}</td><td>${w.arts_count}</td></tr>`).join('');
+}
+
+function copyCard(id) {
+  const c = CARDS.find(x => x.id === id);
+  if (!c) return;
+  const txt = `${c.id} | ${c.outlet} (${c.region} - ${c.date})\nعنوان: ${c.title}\nلینک: ${c.url}\nامتیاز: ${c.total_score}/18 (${c.qual_label})\nنقل‌قول اصلی: ${c.quote_orig}\nترجمه فارسی: ${c.translation_fa}\nمضامین: ${c.themes.join('، ')}`;
+  navigator.clipboard.writeText(txt).then(() => alert('فیش ' + id + ' کپی شد.'));
+}
+
+function toggleBasket(id) {
+  if (basket.includes(id)) basket = basket.filter(x => x !== id);
+  else basket.push(id);
+  localStorage.setItem(BASKET_KEY, JSON.stringify(basket));
+  updateBasketUI();
+  renderCards();
+}
+function updateBasketUI() {
+  const bar = document.getElementById('basketBar');
+  document.getElementById('basketCount').textContent = basket.length;
+  bar.classList.toggle('show', basket.length > 0);
+}
+function copyBasket() {
+  const txt = basket.map(id => {
+    const c = CARDS.find(x => x.id === id);
+    return c ? `${c.id} | ${c.outlet}\n${c.url}\n${c.translation_fa}\n` : '';
+  }).join('\n---\n');
+  navigator.clipboard.writeText(txt).then(() => alert('سبد منتخب کپی شد.'));
+}
+function clearBasket() {
+  basket = [];
+  localStorage.removeItem(BASKET_KEY);
+  updateBasketUI();
+  renderCards();
+}
+
+// Word Export (.doc UTF-8 BOM, RTL, Vazirmatn) per selected region
+function exportCurrentRegionWord() {
+  const list = activeRegion === 'ALL' ? CARDS : CARDS.filter(c => c.region === activeRegion);
+  const regLabel = activeRegion === 'ALL' ? 'همه مناطق' : activeRegion;
+  const rows = list.map(c => `
+    <div style="border:1px solid #cbd5e1;padding:12px;margin-bottom:14px;border-right:4px solid #1B365D;">
+      <h3 style="margin:0 0 6px;color:#1B365D;">${c.id} — ${escapeHtml(c.outlet)} (${c.region} | ${c.jalali})</h3>
+      <p><strong>عنوان:</strong> ${escapeHtml(c.title)}</p>
+      <p><strong>امتیاز:</strong> ${c.total_score} از ۱۸ (${escapeHtml(c.qual_label)}) — ${escapeHtml(c.score_reason)}</p>
+      <p><strong>کارکرد تحریریه‌ای:</strong> ${escapeHtml(c.editorial_role)}</p>
+      <p><strong>نقل‌قول اصلی:</strong> ${escapeHtml(c.quote_orig)}</p>
+      <p><strong>ترجمه وفادار فارسی:</strong> ${escapeHtml(c.translation_fa)}</p>
+      <p><strong>مضامین:</strong> ${c.themes.join('، ')} | <strong>لینک:</strong> <a href="${c.url}">${c.url}</a></p>
+    </div>`).join('');
+  const docHtml = `<!DOCTYPE html><html dir="rtl" lang="fa"><head><meta charset="UTF-8"><style>body{font-family:'Vazirmatn','Tahoma',sans-serif;direction:rtl;text-align:right;line-height:1.8;}</style></head><body><h1>گزارش پژوهشی پیام ۲۶۵۸ — ${regLabel}</h1><p>میلاد حضرت زهرا سلام الله علیها، روز زن و روز مادر | تعداد فیش: ${list.length}</p>${rows}</body></html>`;
+  const blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `M2658_Research_${activeRegion}.doc`;
+  a.click();
+}
+
+// Full in-page Edit Mode + localStorage + Read-only Published Export
+function applyEditable(on) {
+  document.querySelectorAll('.editable-text').forEach((el, idx) => {
+    if (!el.dataset.editId) el.dataset.editId = 'ed_' + idx;
+    el.setAttribute('contenteditable', on ? 'true' : 'false');
+  });
+}
+function saveAllEdits() {
+  const payload = {};
+  document.querySelectorAll('.editable-text[data-edit-id]').forEach(el => {
+    payload[el.dataset.editId] = el.innerHTML;
+  });
+  localStorage.setItem(EDIT_STORAGE_KEY, JSON.stringify(payload));
+}
+function loadSavedEdits() {
+  const raw = localStorage.getItem(EDIT_STORAGE_KEY);
+  if (!raw) return;
+  try {
+    const payload = JSON.parse(raw);
+    document.querySelectorAll('.editable-text').forEach((el, idx) => {
+      const k = el.dataset.editId || ('ed_' + idx);
+      el.dataset.editId = k;
+      if (payload[k] !== undefined) el.innerHTML = payload[k];
+    });
+  } catch (e) {}
+}
+function toggleEditMode() {
+  editMode = !editMode;
+  document.body.classList.toggle('editing-on', editMode);
+  document.getElementById('editorToolbar').classList.toggle('active', editMode);
+  document.getElementById('fullEditToggleBtn').textContent = editMode ? 'ذخیره و پایان ویرایش' : 'ویرایش کل گزارش';
+  applyEditable(editMode);
+  if (!editMode) saveAllEdits();
+}
+document.addEventListener('input', (e) => {
+  if (editMode && e.target.classList && e.target.classList.contains('editable-text')) {
+    saveAllEdits();
+  }
+});
+function resetEdits() {
+  if (!confirm('تمام ویرایش‌های ذخیره‌شده در مرورگر پاک و به نسخه اولیه بازگردانده شود؟')) return;
+  localStorage.removeItem(EDIT_STORAGE_KEY);
+  location.reload();
+}
+function exportPublishedHtml() {
+  saveAllEdits();
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector('body').classList.remove('editing-on');
+  clone.querySelector('body').classList.add('readonly-published');
+  const badge = clone.querySelector('#statusBadge');
+  if (badge) { badge.textContent = 'نسخه نهایی مصوب انتشار (فقط‌خواندنی)'; badge.classList.add('final'); }
+  clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+  clone.querySelectorAll('.edit-only').forEach(el => el.remove());
+  const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'M2658_Research_Panel_FINAL_Published.html';
+  a.click();
+}
+
+renderRegionTabs();
+renderCards();
+renderStaticTables();
+loadSavedEdits();
+updateBasketUI();
+</script>
+</body>
+</html>
